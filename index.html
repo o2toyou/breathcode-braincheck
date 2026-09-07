@@ -1,0 +1,2041 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- 起動前のプレースホルダ。実際のアプリ名は appName.title から入れ替える -->
+<title>Breath Code</title>
+<style>
+  :root {
+    --bg: #FAFBF9;
+    --bg-2: #F1F3EE;
+    --card: #FFFFFF;
+    --ink: #1F2B29;
+    --ink-soft: #45524F;
+    --muted: #7C8884;
+    --teal: #2E7D74;
+    --teal-deep: #1F5A53;
+    --amber: #B07C3F;
+    --gold: #C9A227;
+    --rule: #E3E7E2;
+    --warn: #B0432F;
+    --warn-bg: #FBECE8;
+    --ring-bg: #ECEFEA;
+    --shadow: 0 10px 40px rgba(31,43,41,.10);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #12201D; --bg-2: #182722; --card: #1B2926;
+      --ink: #EAF0EC; --ink-soft: #C3CDC8; --muted: #8B9895;
+      --teal: #4FB3A6; --teal-deep: #2E7D74; --amber: #D9A868; --gold: #D8BE64;
+      --rule: #2A3733; --warn: #E2836B; --warn-bg: #2C201C;
+      --ring-bg: #1F2E2A; --shadow: 0 10px 40px rgba(0,0,0,.35);
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #12201D; --bg-2: #182722; --card: #1B2926;
+    --ink: #EAF0EC; --ink-soft: #C3CDC8; --muted: #8B9895;
+    --teal: #4FB3A6; --teal-deep: #2E7D74; --amber: #D9A868; --gold: #D8BE64;
+    --rule: #2A3733; --warn: #E2836B; --warn-bg: #2C201C;
+    --ring-bg: #1F2E2A; --shadow: 0 10px 40px rgba(0,0,0,.35);
+  }
+  :root[data-theme="light"] {
+    --bg: #FAFBF9; --bg-2: #F1F3EE; --card: #FFFFFF;
+    --ink: #1F2B29; --ink-soft: #45524F; --muted: #7C8884;
+    --teal: #2E7D74; --teal-deep: #1F5A53; --amber: #B07C3F; --gold: #C9A227;
+    --rule: #E3E7E2; --warn: #B0432F; --warn-bg: #FBECE8;
+    --ring-bg: #ECEFEA; --shadow: 0 10px 40px rgba(31,43,41,.10);
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: var(--bg); color: var(--ink);
+    font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif;
+    line-height: 1.8; -webkit-font-smoothing: antialiased;
+    max-width: 560px; margin: 0 auto; min-height: 100vh;
+    padding-bottom: 88px;
+  }
+  body.in-task { padding-bottom: 20px; }
+  .hidden { display: none !important; }
+  /* 数字はすべて等幅（tabular-nums） */
+  .num, .tnum { font-variant-numeric: tabular-nums; font-feature-settings: "tnum" 1; }
+
+  header { padding: 20px 20px 8px; display: flex; align-items: center; justify-content: space-between; }
+  header .brand { font-size: 11px; letter-spacing: .06em; color: var(--teal); font-weight: 700; }
+  header .brand .ttl { display: block; font-size: 17px; color: var(--ink); letter-spacing: .02em; margin-top: 2px; font-weight: 700; }
+  header .brand .sub { display: block; font-size: 12px; color: var(--muted); font-weight: 400; margin-top: 2px; line-height: 1.6; }
+  header .theme { border: 1px solid var(--rule); background: var(--card); color: var(--ink-soft);
+    width: 38px; height: 38px; border-radius: 999px; font-size: 16px; cursor: pointer; flex-shrink: 0; }
+
+  .btn { border: none; border-radius: 12px; padding: 13px 22px; font-size: 15px; font-weight: 700; cursor: pointer; letter-spacing: .02em; font-family: inherit; }
+  .btn-primary { background: var(--teal); color: #fff; }
+  .btn-ghost { background: var(--card); color: var(--ink-soft); border: 1px solid var(--rule); }
+  .btn-block { display: block; width: calc(100% - 40px); margin: 16px 20px; }
+  .btn:disabled { opacity: .45; cursor: default; }
+
+  .card { background: var(--card); border: 1px solid var(--rule); border-radius: 14px; padding: 18px 20px; margin: 16px 20px; }
+  .card h3 { font-size: 14px; font-weight: 800; color: var(--teal-deep); margin: 0 0 10px; letter-spacing: .02em; }
+  .card p { margin: 0 0 12px; font-size: 13.8px; line-height: 1.95; color: var(--ink-soft); }
+  .card p:last-child { margin-bottom: 0; }
+  .card ul { margin: 0; padding-left: 20px; }
+  .card li { font-size: 13.6px; line-height: 1.9; color: var(--ink-soft); margin-bottom: 9px; }
+  .card li:last-child { margin-bottom: 0; }
+
+  .disclaimer { background: var(--warn-bg); border: 1px solid var(--warn); color: var(--ink);
+    border-radius: 12px; padding: 12px 16px; font-size: 13px; line-height: 1.75; margin: 16px 20px 0; font-weight: 700; }
+  .note { margin: 14px 20px 0; font-size: 12.5px; color: var(--muted); line-height: 1.85; }
+  .section-title { font-size: 12px; font-weight: 700; color: var(--teal); letter-spacing: .08em; margin: 24px 20px 0; }
+  .view.hidden { display: none; }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  /* ===== タブバー ===== */
+  .tabbar { position: fixed; left: 0; right: 0; bottom: 0; background: var(--card); border-top: 1px solid var(--rule);
+    display: flex; max-width: 560px; margin: 0 auto; z-index: 40; }
+  .tabbar button { flex: 1; background: none; border: none; color: var(--muted); font-size: 12px; font-weight: 700;
+    padding: 12px 4px calc(12px + env(safe-area-inset-bottom, 0px)); cursor: pointer; font-family: inherit; }
+  .tabbar button.on { color: var(--teal); }
+
+  /* ===== 課題の共通枠 ===== */
+  .task-head { padding: 18px 20px 0; }
+  .task-step { font-size: 11px; letter-spacing: .12em; color: var(--teal); font-weight: 700; }
+  .task-name { font-size: 22px; font-weight: 800; margin: 4px 0 0; }
+  .task-phase { font-size: 12px; color: var(--amber); font-weight: 700; letter-spacing: .06em; margin-top: 2px; }
+  .task-remaining { font-size: 13px; color: var(--muted); text-align: center; margin: 10px 0 0; min-height: 20px; }
+  .task-lines { padding: 0 20px; }
+  .task-lines p { font-size: 14.2px; line-height: 1.95; color: var(--ink-soft); margin: 12px 0 0; }
+  .countdown { text-align: center; font-size: 72px; font-weight: 800; color: var(--teal); padding: 80px 0; }
+
+  /* ===== 1 コンディションVAS ===== */
+  .vas-item { margin: 22px 20px 0; }
+  .vas-label { font-size: 15px; font-weight: 700; display: flex; justify-content: space-between; align-items: baseline; }
+  .vas-value { font-size: 17px; color: var(--teal); font-weight: 800; }
+  .vas-ends { display: flex; justify-content: space-between; font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+  input[type="range"] { -webkit-appearance: none; appearance: none; width: 100%; height: 30px; background: none; margin: 4px 0 0; }
+  input[type="range"]::-webkit-slider-runnable-track { height: 6px; border-radius: 999px; background: var(--ring-bg); }
+  input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 28px; height: 28px; border-radius: 50%;
+    background: var(--teal); border: 3px solid var(--card); box-shadow: 0 1px 6px rgba(0,0,0,.2); margin-top: -11px; }
+  input[type="range"]::-moz-range-track { height: 6px; border-radius: 999px; background: var(--ring-bg); }
+  input[type="range"]::-moz-range-thumb { width: 24px; height: 24px; border-radius: 50%; background: var(--teal); border: 3px solid var(--card); }
+  .vas-item.untouched input[type="range"]::-webkit-slider-thumb { background: var(--muted); }
+  .vas-item.untouched input[type="range"]::-moz-range-thumb { background: var(--muted); }
+
+  /* ===== 2 反応スピード ===== */
+  .rt-stage { position: relative; margin: 16px 20px 0; height: 300px; border-radius: 16px;
+    background: var(--card); border: 1px solid var(--rule); display: flex; align-items: center; justify-content: center;
+    cursor: pointer; user-select: none; touch-action: manipulation; overflow: hidden; }
+  .rt-stage .rt-hint { color: var(--muted); font-size: 15px; font-weight: 700; letter-spacing: .1em; }
+  .rt-box { display: none; width: 190px; height: 130px; border-radius: 14px; background: var(--teal); color: #fff;
+    align-items: center; justify-content: center; font-size: 34px; font-weight: 800; }
+  .rt-stage.on .rt-hint { display: none; }
+  .rt-stage.on .rt-box { display: flex; }
+  .rt-stage.fb .rt-hint { display: none; }
+  .rt-fb { display: none; font-size: 20px; font-weight: 800; color: var(--amber); text-align: center; line-height: 1.6; }
+  .rt-stage.fb .rt-fb { display: block; }
+  .rt-stage.fb .rt-box { display: none; }
+  .rt-fb .rt-fb-ms { display: block; font-size: 32px; color: var(--teal-deep); }
+
+  /* ===== 3 色よみチャレンジ ===== */
+  .cw-stage { margin: 16px 20px 0; height: 170px; border-radius: 16px; background: var(--card); border: 1px solid var(--rule);
+    display: flex; align-items: center; justify-content: center; }
+  .cw-word { font-size: 52px; font-weight: 800; letter-spacing: .08em; opacity: 0; }
+  .cw-word.on { opacity: 1; }
+  .cw-fb { font-size: 44px; font-weight: 800; }
+  .cw-fb.ok { color: var(--teal); }
+  .cw-fb.ng { color: var(--warn); }
+  .cw-keys { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 14px 20px 0; }
+  .cw-keys button { border: 1px solid var(--rule); background: var(--card); color: var(--ink); border-radius: 12px;
+    padding: 20px 6px; font-size: 18px; font-weight: 800; cursor: pointer; font-family: inherit; touch-action: manipulation; }
+  .cw-keys button:active { background: var(--ring-bg); }
+
+  /* ===== 4 引き算マラソン ===== */
+  .sm-stage { margin: 16px 20px 0; padding: 18px 20px; border-radius: 16px; background: var(--card); border: 1px solid var(--rule); text-align: center; }
+  .sm-prompt { font-size: 15px; color: var(--muted); }
+  .sm-current { font-size: 40px; font-weight: 800; color: var(--ink); line-height: 1.2; }
+  .sm-input { font-size: 34px; font-weight: 800; color: var(--teal); min-height: 48px; letter-spacing: .08em; }
+  .sm-input .caret { color: var(--muted); font-weight: 400; }
+  .sm-fb { min-height: 24px; font-size: 20px; font-weight: 800; }
+  .sm-fb.ok { color: var(--teal); }
+  .sm-fb.ng { color: var(--warn); }
+  .sm-keys { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; margin: 14px 20px 0; }
+  .sm-keys button { border: 1px solid var(--rule); background: var(--card); color: var(--ink); border-radius: 12px;
+    padding: 16px 0; font-size: 22px; font-weight: 800; cursor: pointer; font-family: inherit;
+    font-variant-numeric: tabular-nums; touch-action: manipulation; }
+  .sm-keys button.wide { grid-column: span 1; font-size: 15px; }
+  .sm-keys button:active { background: var(--ring-bg); }
+
+  /* ===== 結果 ===== */
+  .total-wrap { text-align: center; margin: 18px 20px 0; padding: 22px 20px; background: var(--card);
+    border: 1px solid var(--rule); border-radius: 16px; }
+  .total-label { font-size: 12px; letter-spacing: .1em; color: var(--teal); font-weight: 700; }
+  .total-num { font-size: 60px; font-weight: 800; color: var(--ink); line-height: 1.1; }
+  .total-base { font-size: 20px; font-weight: 800; color: var(--teal-deep); line-height: 1.4; }
+  .delta-row { display: flex; justify-content: center; gap: 18px; margin-top: 6px; flex-wrap: wrap; }
+  .delta { font-size: 13px; color: var(--muted); }
+  .delta b { font-size: 16px; margin-left: 4px; }
+  .delta b.up { color: var(--teal); }
+  .delta b.down { color: var(--amber); }
+  .delta b.flat { color: var(--muted); }
+
+  .score-row { display: flex; align-items: center; gap: 12px; margin-top: 14px; }
+  .score-row:first-of-type { margin-top: 0; }
+  .score-name { flex: 0 0 96px; font-size: 13px; font-weight: 700; color: var(--ink); line-height: 1.4; }
+  .score-bar { flex: 1; height: 10px; border-radius: 999px; background: var(--ring-bg); position: relative; overflow: hidden; }
+  .score-bar i { position: absolute; top: 0; bottom: 0; background: var(--teal); border-radius: 999px; }
+  .score-bar .base-mark { position: absolute; top: -3px; bottom: -3px; width: 2px; background: var(--muted); opacity: .7; }
+  .score-val { flex: 0 0 62px; text-align: right; font-size: 16px; font-weight: 800; color: var(--ink); }
+  .score-val small { display: block; font-size: 11.5px; font-weight: 700; color: var(--muted); }
+  .score-raw { margin: 6px 0 0 108px; font-size: 12px; color: var(--muted); line-height: 1.8; }
+  .score-row.skipped .score-val { color: var(--muted); font-size: 12.5px; font-weight: 700; }
+
+  .kv { display: flex; justify-content: space-between; gap: 12px; font-size: 13.2px; color: var(--ink-soft);
+    padding: 7px 0; border-bottom: 1px dashed var(--rule); }
+  .kv:last-child { border-bottom: none; }
+  .kv b { font-weight: 800; color: var(--ink); }
+
+  .next-date { font-size: 22px; font-weight: 800; color: var(--teal-deep); }
+  .practice-word { margin: 9px 0 0; font-size: 15.5px; line-height: 1.7; color: var(--teal-deep); }
+  .past-note { margin: 10px 0 14px; padding: 11px 13px; border-left: 3px solid var(--teal);
+    background: var(--card-alt, rgba(46,125,116,.06)); border-radius: 0 10px 10px 0;
+    font-size: 15px; line-height: 1.75; }
+  .past-note cite { display: block; margin-top: 7px; font-style: normal;
+    font-size: 12px; color: var(--muted); }
+  textarea { width: 100%; border: 1px solid var(--rule); border-radius: 10px; padding: 11px; font-size: 14px;
+    color: var(--ink); background: var(--bg); font-family: inherit; line-height: 1.8; min-height: 92px; resize: vertical; }
+
+  /* ===== これまで ===== */
+  .chart { margin: 16px 20px 0; background: var(--card); border: 1px solid var(--rule); border-radius: 14px; padding: 14px; }
+  .chart svg { display: block; width: 100%; height: 150px; }
+  .hist-item { margin: 12px 20px 0; padding: 14px 16px; background: var(--card); border: 1px solid var(--rule); border-radius: 12px; }
+  .hist-top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+  .hist-date { font-size: 13.5px; font-weight: 700; color: var(--ink); }
+  .hist-total { font-size: 18px; font-weight: 800; color: var(--teal-deep); }
+  .hist-tag { font-size: 11px; font-weight: 700; color: var(--amber); border: 1px solid var(--amber); border-radius: 999px; padding: 1px 8px; }
+  .hist-note { font-size: 12.5px; color: var(--muted); line-height: 1.8; margin-top: 6px; white-space: pre-wrap; }
+  .empty-note { color: var(--muted); font-size: 12.5px; text-align: center; padding: 26px 0; }
+  .danger-link { display: block; width: calc(100% - 40px); margin: 26px 20px 34px; background: none;
+    border: 1px solid var(--rule); color: var(--muted); padding: 10px 0; border-radius: 10px; font-size: 12.5px;
+    cursor: pointer; text-align: center; font-family: inherit; }
+  .quit-link { display: block; margin: 22px auto 8px; background: none; border: none; color: var(--muted);
+    font-size: 12.5px; cursor: pointer; font-family: inherit; text-decoration: underline; text-underline-offset: 3px; }
+
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+
+  /* ---- usability-review 2026-09-05: 本文15px以上・タップ領域44px以上・ラベル結合 ---- */
+  .card p, .card li, .task-lines p, .note, .ob-text { font-size: 15px; line-height: 1.75; }
+  .theme, .link-btn, .danger-link, .btn { min-height: 44px; }
+  .link-btn, .danger-link { padding: 12px 14px; display: inline-block; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">BREATH CODE
+    <span class="ttl" id="appTitle"></span>
+    <span class="sub" id="appSubtitle"></span>
+  </div>
+  <button class="theme" id="themeBtn" type="button" aria-label="">◐</button>
+</header>
+
+<main>
+
+  <!-- ========== データ読み込みエラー ========== -->
+  <section class="view hidden" id="viewError">
+    <div class="card">
+      <h3 id="errTitle"></h3>
+      <p id="errBody"></p>
+      <button class="btn btn-primary" id="errReload" type="button"></button>
+    </div>
+  </section>
+
+  <!-- ========== メイン（タブ） ========== -->
+  <section class="view hidden" id="viewMain">
+
+    <div class="tab-panel" id="tab-measure">
+      <div class="disclaimer" id="introDisclaimer"></div>
+      <div class="card">
+        <h3 id="introTitle"></h3>
+        <div id="introParagraphs"></div>
+        <p class="tnum" id="introTime" style="color:var(--teal-deep);font-weight:700"></p>
+      </div>
+      <div class="card">
+        <h3 id="introPrepTitle"></h3>
+        <ul id="introChecklist"></ul>
+      </div>
+      <div class="card">
+        <p id="introCadence"></p>
+      </div>
+      <button class="btn btn-primary btn-block" id="startBtn" type="button"></button>
+      <p class="note" id="introMedical"></p>
+    </div>
+
+    <div class="tab-panel" id="tab-history">
+      <div class="section-title" id="histTitle"></div>
+      <div id="histChart"></div>
+      <div id="histNotes" hidden></div>
+      <div id="histList"></div>
+      <button class="btn btn-ghost btn-block" id="histExport" type="button"></button>
+      <div class="card hidden" id="histExportBox">
+        <h3 id="histExportHeading"></h3>
+        <p id="histExportNote"></p>
+        <textarea id="histExportText" readonly rows="10" aria-label="書き出し"></textarea>
+        <button class="btn btn-ghost btn-block" id="histExportCopy" type="button"></button>
+        <button class="btn btn-ghost btn-block" id="histExportSave" type="button"></button>
+        <button class="btn btn-ghost btn-block" id="histExportClose" type="button"></button>
+      </div>
+      <button class="danger-link" id="histReset" type="button"></button>
+    </div>
+
+    <div class="tab-panel" id="tab-more">
+      <div class="disclaimer" id="moreDisclaimer"></div>
+      <div class="section-title" id="moreTitle"></div>
+      <div id="moreSections"></div>
+    </div>
+
+  </section>
+
+  <!-- ========== 測定中 ========== -->
+  <section class="view hidden" id="viewTask">
+    <div class="task-head">
+      <div class="task-step tnum" id="taskStep"></div>
+      <h2 class="task-name" id="taskName"></h2>
+      <div class="task-phase" id="taskPhase"></div>
+    </div>
+    <div class="task-remaining tnum" id="taskRemaining"></div>
+    <div id="taskBody"></div>
+    <button class="quit-link" id="quitBtn" type="button"></button>
+  </section>
+
+  <!-- ========== 結果 ========== -->
+  <section class="view hidden" id="viewResult">
+    <div class="disclaimer" id="resDisclaimer"></div>
+    <div id="resBody"></div>
+  </section>
+
+</main>
+
+<nav class="tabbar hidden" id="tabbar">
+  <button type="button" data-tab="tab-measure" class="on"></button>
+  <button type="button" data-tab="tab-history"></button>
+  <button type="button" data-tab="tab-more"></button>
+</nav>
+
+<!-- BEGIN EMBEDDED DATA (embed_data.py が自動生成。手で編集しない) -->
+<script id="bcEmbeddedData" type="application/json">{"version":"1.0","appName":{"title":"Breath Code ブレインチェック","subtitle":"いまの頭の働きを測って、前のあなたと見くらべる"},"disclaimer":"これは医療機器ではありません。診断のための道具でもありません。ここで出る数字は、同じ端末で同じ人が測ったときに、前回とどう違うかを見るためのものです。","medicalNote":"気になる状態が続くときや、暮らしに差し支えているときは、医療機関に相談してみてください。この結果を、いま受けている治療の判断に使わないでください。","deviceNote":"反応の速さを測る部分には、端末とブラウザによる誤差が20〜50ミリ秒ほど乗ります。違う端末で測った回どうしは、比べないほうがいいと思います。","cadenceNote":"これは、毎日つける1分の記録とは別のものです。毎日の記録は毎日、ブレインチェックは節目に。次に測る日は、終わったときに画面に出ます。","flowOrder":["intro","vas","rt","color","math","result"],"intro":{"title":"はじめに","paragraphs":["4つの課題を続けて行います。全部で8分ほどです。","測っているのは、いまの頭の働きです。上手い下手を見るものではありません。同じやり方で何度か測ると、自分の中の変わり方が見えてきます。","他の人の点数とは比べません。年齢ごとの平均も出しません。比べる相手は、前に測ったあなただけです。"],"checklist":["静かなところで、座って行ってみてください。","通知が鳴らないようにしておくと、途中で切れずに済みます。","コーヒーやお酒のとり方、前の晩に寝た時間でも結果は動きます。できるだけ毎回、近い時間帯に測ってみてください。","途中でやめても大丈夫です。やめた回の記録は残りません。"],"startLabel":"はじめる"},"tasks":[{"id":"vas","name":"コンディションVAS","order":1,"approxSec":40,"intro":["いまの感じを、4本のつまみで表してみてください。","正解はありません。考え込まずに、置いてみてください。","4本とも動かすと、次に進めます。"],"items":[{"id":"clarity","label":"頭のスッキリ感","low":"もやがかかっている","high":"澄んでいる","reverse":false},{"id":"focus","label":"集中できる感じ","low":"気が散る","high":"入り込める","reverse":false},{"id":"calm","label":"落ち着き","low":"そわそわする","high":"静かでいられる","reverse":false},{"id":"fatigue","label":"疲労感","low":"疲れていない","high":"とても疲れている","reverse":true}],"introWord":"だいたいこのぐらいかな〜で大丈夫！","untouchedLabel":"—","hint":"つまみを動かすと、数字が出ます。"},{"id":"rt","name":"反応スピード","order":2,"approxSec":180,"intro":["四角が出たら、できるだけ早く画面をタップしてみてください。","四角が出るまでの間隔はばらばらです。出る前に押すと、その回は数えません。","3分あります。長く感じるかもしれません。どれくらい集中が続くかを、そこで見ています。"],"practiceDone":"ついつい気を抜いちゃいますよね","practiceLead":"まず3回、練習します。","config":{"durationSec":180,"isiMinMs":2000,"isiMaxMs":10000,"practiceTrials":3,"practiceIsiMinMs":1500,"practiceIsiMaxMs":3500,"timeoutMs":3000,"feedbackMs":900},"strings":{"wait":"待つ","tapNow":"いま","falseStart":"早すぎました","timeout":"見のがしました","unit":"ミリ秒"}},{"id":"color","name":"色よみチャレンジ","order":3,"approxSec":120,"intro":["画面に、色のついた文字が出ます。","書いてある言葉ではなく、文字の色を選んでみてください。","たとえば「あお」と書いてある文字が赤なら、選ぶのは「あか」です。","2分あります。速さと正しさの、どちらも見ています。"],"practiceDone":"おっとっと！文字に引っ張られないようにね","practiceLead":"まず6回、練習します。合っているかどうかが出ます。","skipNote":"色の見え方に違いがある方は、この課題だけ飛ばして構いません。飛ばしても、残りの3つで記録は残ります。","skipLabel":"この課題を飛ばす","colors":[{"id":"red","word":"あか","ink":{"light":"#C0392B","dark":"#E8695A"}},{"id":"blue","word":"あお","ink":{"light":"#2D6CB5","dark":"#7BB0E4"}},{"id":"green","word":"みどり","ink":{"light":"#2E7D4F","dark":"#5FC08A"}},{"id":"yellow","word":"きいろ","ink":{"light":"#A2790C","dark":"#E0B84A"}}],"config":{"durationSec":120,"practiceTrials":6,"congruentRatio":0.5,"maxRunSameType":3,"blankMs":300,"feedbackMs":550,"minValidMs":200,"maxValidMs":5000,"poolTrials":240},"strings":{"correct":"○","wrong":"×","practiceHint":"文字の色を選びます。"}},{"id":"math","name":"引き算マラソン","order":4,"approxSec":120,"intro":["出てきた数から、3を引き続けてみてください。","答えを入れると、次はその答えから3を引きます。","2分あります。間違えても止まりません。そのまま続けてみてください。"],"practiceDone":"途中でわからなくなりがち…がんばれ！","practiceLead":"まず4回、練習します。","config":{"durationSec":120,"step":3,"startMin":800,"startMax":999,"practiceTrials":4,"practiceStartMin":300,"practiceStartMax":499,"feedbackMs":450},"strings":{"minus":"から3を引くと","clear":"消す","enter":"決定","correct":"○","wrong":"×"}}],"scoring":{"weights":{"vas":0.2,"rt":0.3,"color":0.25,"math":0.25},"baseValue":100,"clamp":{"min":40,"max":200},"baselineWindowDays":7,"rt":{"lapseMs":500,"minValidMs":100,"maxValidMs":3000,"lapsePenalty":1.0},"color":{"errorPenalty":2.0},"internalNote":"反応スピードの指数は 中央反応時間×(1+遅れの割合) の逆比。色よみは 不一致の中央反応時間×(1+2×誤りの割合) の逆比（干渉量そのものは0に近づくと比が暴れるので指数には使わず、生の数値として別に出す）。引き算は正答数の比。コンディションVASは逆転項目を反転したうえでの平均の比。"},"schedule":{"points":[{"day":0,"label":"初回"},{"day":21,"label":"21日目"},{"day":90,"label":"90日目"},{"day":180,"label":"180日目"}],"secondBaselineDay":3,"secondBaselineLabel":"基準づくりの2回目","secondBaselineOptionalHeading":"もう一度測れる方へ（任意です）","secondBaselineOptionalNote":"{date}ごろまでにもう一度測ると、基準がすこし確かになります。1回目と2回目の差には、やり方に慣れた分がかなり混ざるからです。測らなくても大丈夫です。そのまま次の節目に進んでください。","afterLastLabel":"そのあとは、およそ90日ごとに","afterLastIntervalDays":90,"nextFormat":"{date}（{label}）","nextNote":"その日ちょうどでなくても大丈夫です。2〜3日の前後は、気にしなくて構いません。"},"result":{"firstHeading":"これはあなたの出発点です","firstBody":["良い悪いはありません。ここからの変わり方を見ていきます。","今日の数字は、そのまま基準（100）になります。"],"secondBaselineHeading":"基準が、これで確かになりました","secondBaselineBody":["1回目との差は、その多くが「やり方に慣れたこと」から来ます。ですから、この2回の平均をあなたの基準にします。","今日の数字も、その基準と見くらべたものです。"],"singleBaselineNote":"基準は1回ぶんです。この数字には、やり方に慣れた分がいくらか混ざっています。回を重ねるほど、その分は薄まっていきます。","changeHeading":"前のあなたと、くらべると","changeBody":["100が、あなたの基準です。100より大きければ、基準のときより速い、あるいは多い、ということになります。","1回の数字には、その日の眠り方や時間帯の分も混ざっています。1回で決めずに、何回か並べて見てみてください。"],"totalLabel":"総合","baseLabel":"基準","vsBaseLabel":"はじめから","vsPrevLabel":"前回から","rawHeading":"今日の中身","nextHeading":"次に測る日","reflection":{"heading":"どの場面で使えましたか","questionFirst":"次に測るまでのあいだに、呼吸を使えた場面があれば、あとでここに書き留めてみてください。","questionLater":"この期間、どの場面で呼吸を使えましたか。","placeholder":"たとえば、会議の前／寝つけない夜／子どもと話しているとき","optionalLabel":"任意です。空のままでも保存できます。","saveLabel":"書き留める","savedLabel":"書き留めました","previousHeading":"前に、こう書いていらっしゃいました","previousBridge":"あれから、どうでしたか。"},"metricLabels":{"vas_mean":"コンディション（4項目の平均）","rt_median":"反応の速さ（中央値）","rt_lapses":"遅れた回","rt_trials":"測れた回","color_interference":"色と言葉のぶつかり（不一致−一致）","color_accuracy":"正しく選べた割合","color_trials":"答えた回","math_correct":"正しく引けた回","math_errors":"ずれた回"},"units":{"ms":"ミリ秒","times":"回","percent":"%","points":"点"},"skippedLabel":"飛ばしました","totalUnavailable":["今日は総合の数字を出せませんでした。課題ごとの変化は、下に出ています。"],"totalDifferentSet":["今日は、基準のときと課題の組み合わせが違います。総合は、両方にそろっている課題だけで出しています。","厳密には同じものさしではありません。課題ごとの変化のほうを、先に見てみてください。"]},"history":{"title":"これまで","empty":"まだ、記録はありません。1回目を測ると、ここに残っていきます。","chartLabel":"総合","columns":{"date":"日","total":"総合","note":"書き留めたこと"},"notesHeading":"これまでに書き留めたこと","notesNote":"測るたびに書き留めた言葉が、上から順に並びます。","deleteLabel":"記録を全部消す","deleteConfirm":"これまでの記録を全部消します。元には戻せません。よろしいですか。","exportLabel":"記録を書き出す","exportHeading":"書き出し","exportNote":"これまでの記録を、そのまま文字にしたものです。コピーするか、ファイルに保存して、お手元に置いておけます。どこにも送られません。送り先を決めるのは、いつもあなたです。","exportCopyLabel":"コピーする","exportCopiedLabel":"コピーしました","exportSaveLabel":"ファイルに保存する","exportCloseLabel":"閉じる","exportFileName":"brain-check"},"more":{"title":"この測定について","sections":[{"id":"what","heading":"何を測っているか","lines":["4つの課題は、それぞれ違うところを見ています。いまの感じ方、集中がどれくらい続くか、余計なものを抑える力、頭の中に数を置いたまま作業する力です。","サプリメントの研究で使われてきた課題と、同じ土俵の課題を選んでいます。呼吸の変化を、同じものさしに乗せて見るためです。"]},{"id":"howoften","heading":"どれくらいの間隔で測るか","lines":["初回・21日目・90日目・180日目を目安にしています。","初回から3日以内にもう一度測れると、基準がすこし確かになります。1回目と2回目の差には、やり方に慣れた分がかなり混ざるからです。","これは、毎日つける1分の記録とは別のものです。毎日の記録は毎日、ブレインチェックは節目に。次に測る日は、終わったときに画面に出ます。"]},{"id":"limits","heading":"この数字にできないこと","lines":["これは医療機器ではありません。診断のための道具でもありません。ここで出る数字は、同じ端末で同じ人が測ったときに、前回とどう違うかを見るためのものです。","反応の速さを測る部分には、端末とブラウザによる誤差が20〜50ミリ秒ほど乗ります。違う端末で測った回どうしは、比べないほうがいいと思います。","その日の眠り方、時間帯、飲みもの、体調で数字は動きます。1回の上下で判断しないほうが、たぶん安全です。","気になる状態が続くときや、暮らしに差し支えているときは、医療機関に相談してみてください。この結果を、いま受けている治療の判断に使わないでください。"]},{"id":"privacy","heading":"記録の置き場所","lines":["記録は、お使いの端末の中にだけ残ります。どこにも送られません。ブラウザのデータを消すと、記録も一緒に消えます。"]}]},"uiStrings":{"btn_next":"次へ","btn_back":"戻る","btn_start":"はじめる","btn_reload":"もう一度読み込む","btn_quit":"やめる","btn_close":"閉じる","theme_toggle":"表示を切り替える","unit_sec":"秒","unit_min":"分","confirm_quit":"ここでやめると、今日の記録は残りません。やめますか。","tab_measure":"測る","tab_history":"これまで","tab_more":"この測定について","intro_prep_heading":"はじめる前に","intro_time_format":"{count}つの課題・およそ{minutes}分","task_step_format":"{index} / {total}","task_practice_label":"練習","task_real_label":"本番","btn_practice_start":"練習をはじめる","btn_real_start":"本番をはじめる","task_practice_done":"練習はここまでです。","task_done":"終わりました。","btn_task_next":"次の課題へ","btn_to_result":"結果を見る","task_remaining":"のこり {sec} 秒","task_countdown":"はじまります","result_heading":"結果","result_saved":"この回を記録しました。","btn_result_history":"これまでの記録を見る","btn_result_again":"もう一度測る","history_count_format":"{count}回","history_baseline_tag":"基準","err_data_title":"データを読み込めませんでした","err_data_body":"画面に出す文言と、スコアの決まりごとが確認できませんでした。読み込み直してみてください。"}}</script>
+<!-- END EMBEDDED DATA -->
+<script>
+(function () {
+  'use strict';
+
+  var root = document.documentElement;
+  var DATA = null;
+  var BOOT_STRINGS = null;
+
+  var TASK_ORDER = ['vas', 'rt', 'color', 'math'];
+
+  var SESSIONS_KEY = 'bc_brain_sessions';
+  var STATE_KEY = 'bc_brain_state';
+  var MAX_SESSIONS = 60;
+
+  /* 画面に絶対に出さない語。
+     ①元のパラダイム名（名称は自社ブランド名だけを使う）
+     ②判定ラベル・他人との比較（絶対値比較・診断表示はしない）
+     データ側の assert と二重にする。 */
+  var FORBIDDEN_UI_WORDS = [
+    'PVT', 'Stroop', 'ストループ',
+    '優秀', '要注意', '偏差値', '平均点', '同年代', '年齢平均', '正常範囲'
+  ];
+
+  /* uiStrings のうち、UIが実際に読むキー。1つでも欠けたら validateData で弾く。 */
+  var REQUIRED_UI_STRINGS = [
+    'btn_next', 'btn_back', 'btn_start', 'btn_reload', 'btn_quit', 'theme_toggle',
+    'unit_sec', 'unit_min', 'confirm_quit',
+    'tab_measure', 'tab_history', 'tab_more',
+    'intro_prep_heading', 'intro_time_format',
+    'task_step_format', 'task_practice_label', 'task_real_label',
+    'btn_practice_start', 'btn_real_start', 'task_practice_done', 'task_done',
+    'btn_task_next', 'btn_to_result', 'task_remaining', 'task_countdown',
+    'result_heading', 'result_saved', 'btn_result_history', 'btn_result_again',
+    'history_count_format', 'history_baseline_tag',
+    'err_data_title', 'err_data_body'
+  ];
+
+  /* データが1文字も読めなかったときだけ使う最後の砦。
+     これ以外の日本語はHTML/JSに書かず、すべてデータから読む。 */
+  var LAST_RESORT = {
+    err_data_title: 'データを読み込めませんでした',
+    err_data_body: '画面に出す文言と、スコアの決まりごとが確認できませんでした。読み込み直してみてください。',
+    btn_reload: 'もう一度読み込む'
+  };
+
+  /* ---------- 文言 ---------- */
+  function t(key) {
+    var s = DATA && DATA.uiStrings ? DATA.uiStrings[key] : null;
+    if (typeof s !== 'string') {
+      if (BOOT_STRINGS && typeof BOOT_STRINGS[key] === 'string') return BOOT_STRINGS[key];
+      if (LAST_RESORT[key]) return LAST_RESORT[key];
+      console.error('uiStrings に "' + key + '" がありません');
+      return '';
+    }
+    return s;
+  }
+  function fmt(str, vars) {
+    return String(str).replace(/\{(\w+)\}/g, function (m, k) {
+      return (vars && vars[k] !== undefined) ? vars[k] : m;
+    });
+  }
+  function esc(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+  function el(id) { return document.getElementById(id); }
+  function paras(list) {
+    return (list || []).map(function (x) { return '<p>' + esc(x) + '</p>'; }).join('');
+  }
+
+  /* 画面に出してはいけない語が描かれていないかを、実際のDOMで毎回確認する。
+     見つけたらその場で消し、コンソールに出す。 */
+  function guardForbiddenText(rootEl) {
+    var target = rootEl || document.body;
+    var walker = document.createTreeWalker(target, NodeFilter.SHOW_TEXT, {
+      acceptNode: function (n) {
+        var tag = n.parentNode && n.parentNode.nodeName;
+        if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'TEMPLATE') return NodeFilter.FILTER_REJECT;
+        return NodeFilter.FILTER_ACCEPT;
+      }
+    }, false);
+    var hits = 0, node;
+    while ((node = walker.nextNode())) {
+      for (var i = 0; i < FORBIDDEN_UI_WORDS.length; i++) {
+        if (node.nodeValue.indexOf(FORBIDDEN_UI_WORDS[i]) >= 0) { hits++; node.nodeValue = ''; }
+      }
+    }
+    if (hits) console.error('画面に出してはいけない語が描かれようとしたため、除去しました（' + hits + '件）');
+    return hits;
+  }
+
+  /* ---------- storage ----------
+     記録は端末の中にだけ置く。localStorage が使えない状況（プライベートウィンドウ、
+     端末の設定、file:// を許していないブラウザ）でも、その場の1回ぶんは
+     メモリの中に持っておく。読み終わったら消えるが、行き止まりにはならない。 */
+  var memStore = {};
+  function rawGet(k) {
+    try { var v = localStorage.getItem(k); return v === null ? (memStore[k] || null) : v; }
+    catch (e) { return memStore[k] || null; }
+  }
+  function rawSet(k, v) {
+    memStore[k] = v;
+    try { localStorage.setItem(k, v); } catch (e) {}
+  }
+  function loadSessions() {
+    try { var a = JSON.parse(rawGet(SESSIONS_KEY)); return Array.isArray(a) ? a : []; }
+    catch (e) { return []; }
+  }
+  function saveSessions(a) { rawSet(SESSIONS_KEY, JSON.stringify(a.slice(-MAX_SESSIONS))); }
+  function loadState() { try { return JSON.parse(rawGet(STATE_KEY)) || {}; } catch (e) { return {}; } }
+  function saveState(s) { rawSet(STATE_KEY, JSON.stringify(s)); }
+
+  function applyStoredTheme() {
+    var th = loadState().theme;
+    if (th === 'dark' || th === 'light') root.setAttribute('data-theme', th);
+  }
+  function toggleTheme() {
+    var cur = root.getAttribute('data-theme');
+    var next = cur === 'dark' ? 'light' : (cur === 'light' ? '' : 'dark');
+    if (next) root.setAttribute('data-theme', next); else root.removeAttribute('data-theme');
+    var st = loadState(); st.theme = next || null; saveState(st);
+  }
+
+  /* ==========================================================================
+     BEGIN SCORING CORE
+     ここから END SCORING CORE までは、DOMにもDATAにも触れない純関数だけを置く。
+     test_braincheck.js がこの区間をそのまま抜き出して node で検証する。
+     （＝テストされているコードと出荷されるコードが同一であることを担保する）
+     ========================================================================== */
+
+  function median(arr) {
+    if (!arr || !arr.length) return null;
+    var a = arr.slice().sort(function (x, y) { return x - y; });
+    var m = Math.floor(a.length / 2);
+    return a.length % 2 ? a[m] : (a[m - 1] + a[m]) / 2;
+  }
+  function mean(arr) {
+    if (!arr || !arr.length) return null;
+    var s = 0; for (var i = 0; i < arr.length; i++) s += arr[i];
+    return s / arr.length;
+  }
+  function clamp(v, lo, hi) { return Math.min(hi, Math.max(lo, v)); }
+  function round1(v) { return Math.round(v * 10) / 10; }
+
+  /* --- 1 コンディションVAS ------------------------------------------------
+     items: [{id, reverse}] / values: {id: 0-100}
+     疲労感だけ逆転（高いほど疲れている＝望ましくない）ので 100-x にしてから平均する。 */
+  function vasMetrics(items, values) {
+    var per = {}, list = [];
+    for (var i = 0; i < items.length; i++) {
+      var it = items[i];
+      var raw = values[it.id];
+      if (typeof raw !== 'number' || isNaN(raw)) return null;
+      var v = clamp(raw, 0, 100);
+      var scored = it.reverse ? (100 - v) : v;
+      per[it.id] = { raw: v, scored: scored };
+      list.push(scored);
+    }
+    return { per: per, mean: round1(mean(list)) };
+  }
+
+  /* --- 2 反応スピード ----------------------------------------------------
+     trials: [{type:'response', rt} | {type:'falseStart'} | {type:'timeout'}]
+     遅れ（lapse）= 有効な反応のうち lapseMs を超えたもの。 */
+  function rtMetrics(trials, cfg) {
+    var valid = [], lapses = 0, falseStarts = 0, timeouts = 0, tooFast = 0;
+    for (var i = 0; i < trials.length; i++) {
+      var tr = trials[i];
+      if (tr.type === 'falseStart') { falseStarts++; continue; }
+      if (tr.type === 'timeout') { timeouts++; continue; }
+      if (typeof tr.rt !== 'number' || isNaN(tr.rt)) continue;
+      if (tr.rt < cfg.minValidMs) { tooFast++; continue; }
+      if (tr.rt > cfg.maxValidMs) { timeouts++; continue; }
+      valid.push(tr.rt);
+      if (tr.rt > cfg.lapseMs) lapses++;
+    }
+    if (!valid.length) return null;
+    // 見のがしは「いちばん遅い反応」と同じ重さで遅れに数える
+    var lapseCount = lapses + timeouts;
+    var denom = valid.length + timeouts;
+    return {
+      median: Math.round(median(valid)),
+      mean: Math.round(mean(valid)),
+      fastest: Math.round(Math.min.apply(null, valid)),
+      valid: valid.length,
+      lapses: lapseCount,
+      lapseRate: denom ? lapseCount / denom : 0,
+      falseStarts: falseStarts,
+      timeouts: timeouts,
+      tooFast: tooFast
+    };
+  }
+
+  /* --- 3 色よみチャレンジ ------------------------------------------------
+     trials: [{congruent:bool, correct:bool, rt}] */
+  function colorMetrics(trials, cfg) {
+    var cong = [], incong = [], answered = 0, correct = 0;
+    for (var i = 0; i < trials.length; i++) {
+      var tr = trials[i];
+      if (typeof tr.rt !== 'number' || isNaN(tr.rt)) continue;
+      answered++;
+      if (tr.correct) correct++;
+      if (tr.rt < cfg.minValidMs || tr.rt > cfg.maxValidMs) continue;
+      if (!tr.correct) continue;                 // 反応時間は正答のみで見る（誤答のRTは意味が違う）
+      (tr.congruent ? cong : incong).push(tr.rt);
+    }
+    if (!answered || !incong.length) return null;
+    var cm = cong.length ? median(cong) : null;
+    var im = median(incong);
+    return {
+      congruentMedian: cm === null ? null : Math.round(cm),
+      incongruentMedian: Math.round(im),
+      interference: cm === null ? null : Math.round(im - cm),
+      accuracy: correct / answered,
+      errorRate: 1 - correct / answered,
+      trials: answered,
+      correct: correct,
+      congruentTrials: cong.length,
+      incongruentTrials: incong.length
+    };
+  }
+
+  /* --- 4 引き算マラソン --------------------------------------------------
+     entries: [{expected, entered}]
+     間違えたあとは、入力した数からさらに3を引く連鎖として続ける（研究の採点と同じ）。
+     ここでは呼び出し側がすでにその連鎖で expected を作っている前提で、正誤だけ数える。 */
+  function mathMetrics(entries) {
+    var correct = 0, errors = 0;
+    for (var i = 0; i < entries.length; i++) {
+      if (entries[i].entered === entries[i].expected) correct++; else errors++;
+    }
+    return {
+      correct: correct,
+      errors: errors,
+      total: entries.length,
+      accuracy: entries.length ? correct / entries.length : 0
+    };
+  }
+
+  /* --- 課題ごとの「良さ」（大きいほど良い） -------------------------------
+     指数は、この良さの比で出す。式と重みの根拠は README.md「スコアの出し方」。 */
+  function goodnessOf(taskId, m, scoring) {
+    if (!m) return null;
+    if (taskId === 'vas') {
+      return m.mean > 0 ? m.mean : 0.1;
+    }
+    if (taskId === 'rt') {
+      // 中央反応時間を、遅れの割合で重くしたもの。速いほど・遅れが少ないほど大きくなる。
+      var penal = m.median * (1 + scoring.rt.lapsePenalty * m.lapseRate);
+      return penal > 0 ? 1000 / penal : 0;
+    }
+    if (taskId === 'color') {
+      // 干渉量そのものは0に近づくと比が暴れるので指数には使わない。
+      // 不一致の中央反応時間を誤りの割合で重くしたものを使う（干渉量は生の数値として別に出す）。
+      var p = m.incongruentMedian * (1 + scoring.color.errorPenalty * m.errorRate);
+      return p > 0 ? 1000 / p : 0;
+    }
+    if (taskId === 'math') {
+      return m.correct > 0 ? m.correct : 0.1;
+    }
+    return null;
+  }
+
+  function goodnessBundle(metrics, scoring) {
+    var out = {};
+    for (var i = 0; i < TASK_ORDER.length; i++) {
+      var id = TASK_ORDER[i];
+      out[id] = goodnessOf(id, metrics[id] || null, scoring);
+    }
+    return out;
+  }
+
+  /* 複数のベースライン回を平均して、ひとつの基準にする。
+     （確定構成「可能ならベースライン2回」。1回目と2回目の差には慣れの分が混ざるため） */
+  function averageGoodness(list) {
+    var out = {};
+    for (var i = 0; i < TASK_ORDER.length; i++) {
+      var id = TASK_ORDER[i], vals = [];
+      for (var j = 0; j < list.length; j++) {
+        var v = list[j] ? list[j][id] : null;
+        if (typeof v === 'number' && isFinite(v) && v > 0) vals.push(v);
+      }
+      out[id] = vals.length ? mean(vals) : null;
+    }
+    return out;
+  }
+
+  /* 指数 = 100 × 良さ ÷ 基準の良さ。極端な1回が全体を支配しないよう上下で止める。 */
+  function computeIndices(good, baseGood, scoring) {
+    var out = {};
+    for (var i = 0; i < TASK_ORDER.length; i++) {
+      var id = TASK_ORDER[i];
+      var g = good[id], b = baseGood ? baseGood[id] : null;
+      if (typeof g !== 'number' || !isFinite(g) || typeof b !== 'number' || !isFinite(b) || b <= 0) {
+        out[id] = null; continue;
+      }
+      out[id] = round1(clamp(scoring.baseValue * g / b, scoring.clamp.min, scoring.clamp.max));
+    }
+    return out;
+  }
+
+  /* 総合 = 4つの指数の重みつき平均。飛ばした課題があれば、残りで重みを割り直す。 */
+  function computeTotal(indices, weights) {
+    var sum = 0, wsum = 0, used = [];
+    for (var i = 0; i < TASK_ORDER.length; i++) {
+      var id = TASK_ORDER[i];
+      if (typeof indices[id] !== 'number') continue;
+      sum += indices[id] * weights[id];
+      wsum += weights[id];
+      used.push(id);
+    }
+    if (!wsum) return null;
+    return { value: round1(sum / wsum), used: used };
+  }
+
+  /* --- 日付 -------------------------------------------------------------- */
+  function dayNumber(dateStr) {
+    var p = String(dateStr).split('-');
+    return Math.floor(Date.UTC(+p[0], +p[1] - 1, +p[2]) / 86400000);
+  }
+  function addDays(dateStr, n) {
+    var d = new Date((dayNumber(dateStr) + n) * 86400000);
+    return d.getUTCFullYear() + '-' + ('0' + (d.getUTCMonth() + 1)).slice(-2) + '-' + ('0' + d.getUTCDate()).slice(-2);
+  }
+  function daysBetween(a, b) { return dayNumber(b) - dayNumber(a); }
+
+  /* ベースラインに数える回を決める。
+     1回目は必ず基準。2回目も、1回目から windowDays 以内なら基準に入れる。 */
+  function baselineFlags(dateStrs, windowDays) {
+    var flags = [];
+    for (var i = 0; i < dateStrs.length; i++) {
+      if (i === 0) { flags.push(true); continue; }
+      if (i === 1 && daysBetween(dateStrs[0], dateStrs[1]) <= windowDays) { flags.push(true); continue; }
+      flags.push(false);
+    }
+    return flags;
+  }
+
+  /* 次に測る日。いつも節目（21日目→90日目→180日目）を返す。
+     基準づくりの2回目は義務ではないので「次に測る日」には出さず、
+     まだ間に合う人にだけ optionalSecond として添える（測らなくても記録は成立する）。 */
+  function nextMeasure(dateStrs, schedule, windowDays) {
+    if (!dateStrs.length) return null;
+    var first = dateStrs[0];
+    var last = dateStrs[dateStrs.length - 1];
+    var flags = baselineFlags(dateStrs, windowDays);
+    var baseCount = flags.filter(function (f) { return f; }).length;
+    var optionalSecond = null;
+    if (baseCount === 1 && dateStrs.length === 1) {
+      optionalSecond = { date: addDays(first, schedule.secondBaselineDay), label: schedule.secondBaselineLabel };
+    }
+    var elapsed = daysBetween(first, last);
+    for (var i = 0; i < schedule.points.length; i++) {
+      if (schedule.points[i].day > elapsed) {
+        return { date: addDays(first, schedule.points[i].day), label: schedule.points[i].label,
+                 optionalSecond: optionalSecond };
+      }
+    }
+    return { date: addDays(last, schedule.afterLastIntervalDays), label: schedule.afterLastLabel,
+             optionalSecond: optionalSecond };
+  }
+
+  /* --- 刺激の作り方（すべて自作。乱数は差し替えられるようにして検証する） --- */
+  function makeIsi(cfg, rnd) {
+    return Math.round(cfg.isiMinMs + (rnd()) * (cfg.isiMaxMs - cfg.isiMinMs));
+  }
+
+  /* 色よみの刺激列。一致/不一致を半々にし、同じ種類が maxRunSameType を超えて続かないようにする。
+     不一致では、文字の色は「その言葉の色」以外から選ぶ。 */
+  function makeColorSequence(colors, n, cfg, rnd) {
+    var seq = [], run = 0, prevType = null;
+    var wantCong = Math.round(n * cfg.congruentRatio);
+    var pool = [];
+    for (var i = 0; i < n; i++) pool.push(i < wantCong);
+    // シャッフル
+    for (var j = pool.length - 1; j > 0; j--) {
+      var k = Math.floor(rnd() * (j + 1));
+      var tmp = pool[j]; pool[j] = pool[k]; pool[k] = tmp;
+    }
+    // 同じ種類が続きすぎる箇所を、あとの違う種類と入れ替えてほどく
+    for (var a = 0; a < pool.length; a++) {
+      if (pool[a] === prevType) run++; else { run = 1; prevType = pool[a]; }
+      if (run > cfg.maxRunSameType) {
+        for (var b = a + 1; b < pool.length; b++) {
+          if (pool[b] !== pool[a]) { var s = pool[a]; pool[a] = pool[b]; pool[b] = s; break; }
+        }
+        prevType = pool[a]; run = 1;
+      }
+    }
+    var lastWord = -1;
+    for (var c = 0; c < n; c++) {
+      var wi = Math.floor(rnd() * colors.length);
+      if (wi === lastWord) wi = (wi + 1 + Math.floor(rnd() * (colors.length - 1))) % colors.length;
+      lastWord = wi;
+      var ii;
+      if (pool[c]) {
+        ii = wi;
+      } else {
+        ii = Math.floor(rnd() * (colors.length - 1));
+        if (ii >= wi) ii++;
+      }
+      // 選択肢の並びも毎回入れ替える（位置を覚えさせない）
+      var order = colors.map(function (x, idx) { return idx; });
+      for (var d = order.length - 1; d > 0; d--) {
+        var e = Math.floor(rnd() * (d + 1));
+        var tt = order[d]; order[d] = order[e]; order[e] = tt;
+      }
+      seq.push({ wordIndex: wi, inkIndex: ii, congruent: wi === ii, order: order });
+    }
+    return seq;
+  }
+
+  function makeMathStart(cfg, rnd, practice) {
+    var lo = practice ? cfg.practiceStartMin : cfg.startMin;
+    var hi = practice ? cfg.practiceStartMax : cfg.startMax;
+    var v = lo + Math.floor(rnd() * (hi - lo + 1));
+    // 3の倍数だと途中でぴったり0に向かう並びになるので、余りが出る数から始める
+    if (v % cfg.step === 0) v += 1;
+    return v;
+  }
+
+  var SCORING_CORE = {
+    median: median, mean: mean, clamp: clamp,
+    vasMetrics: vasMetrics, rtMetrics: rtMetrics, colorMetrics: colorMetrics, mathMetrics: mathMetrics,
+    goodnessOf: goodnessOf, goodnessBundle: goodnessBundle, averageGoodness: averageGoodness,
+    computeIndices: computeIndices, computeTotal: computeTotal,
+    dayNumber: dayNumber, addDays: addDays, daysBetween: daysBetween,
+    baselineFlags: baselineFlags, nextMeasure: nextMeasure,
+    makeIsi: makeIsi, makeColorSequence: makeColorSequence, makeMathStart: makeMathStart,
+    TASK_ORDER: TASK_ORDER
+  };
+  /* ==========================================================================
+     END SCORING CORE
+     ========================================================================== */
+
+  if (typeof module === 'object' && module && module.exports) { module.exports = SCORING_CORE; }
+
+  /* ==========================================================================
+     ここから下は画面。時間の計測は必ず performance.now() を使う。
+     setTimeout のずれは「いつ刺激が出るか」にしか効かず、測った反応時間には入らない。
+     ========================================================================== */
+
+  var now = (window.performance && window.performance.now)
+    ? function () { return window.performance.now(); }
+    : function () { return Date.now(); };
+
+  function rnd() { return Math.random(); }
+
+  function todayStr() {
+    var d = new Date();
+    return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
+  }
+  function jpDate(str) {
+    var p = String(str).split('-');
+    return p[0] + '/' + (+p[1]) + '/' + (+p[2]);
+  }
+
+  /* 刺激をDOMに出したあと、その最初の1フレームが描かれた時刻を出現時刻にする。
+     反応が先に来た場合は、暫定の時刻（DOMを変えた直後）をそのまま使う。 */
+  function markOnset(setter) {
+    setter(now());                                // 暫定
+    var raf = window.requestAnimationFrame;
+    if (!raf) return function () {};
+    var cancelled = false;
+    var id1 = raf(function () {
+      if (cancelled) return;
+      // 2枚目のフレームの開始時刻（＝1枚目が描かれたあと）を出現時刻として採る
+      var id2 = raf(function (ts) { if (!cancelled) setter(typeof ts === 'number' ? ts : now()); });
+      cancel = function () { cancelled = true; window.cancelAnimationFrame(id2); };
+    });
+    var cancel = function () { cancelled = true; window.cancelAnimationFrame(id1); };
+    return function () { cancel(); };
+  }
+
+  /* タップ/クリックを、1回の操作につき1回だけ拾う。
+     pointerdown があるときはそれだけを使う（二重には発火しない）。
+     無い端末では touchstart と mousedown が両方来るので、短い間隔の2回目を捨てる。
+     判定には performance.now() を使う（反応時間と同じ時計で見るため）。 */
+  function onTap(node, fn) {
+    if (window.PointerEvent) {
+      node.addEventListener('pointerdown', function (e) { if (e.preventDefault) e.preventDefault(); fn(e); });
+      return;
+    }
+    var last = -1e9;
+    var h = function (e) {
+      if (e.preventDefault) e.preventDefault();
+      var ts = now();
+      if (ts - last < 60) return;
+      last = ts;
+      fn(e);
+    };
+    node.addEventListener('touchstart', h);
+    node.addEventListener('mousedown', h);
+  }
+
+  /* ---------- セッションの進行 ---------- */
+  var session = null;   // { startedAt, dateStr, metrics:{}, skipped:[] }
+  var taskIndex = 0;
+  var timers = [];
+  var activeCleanup = null;
+
+  function later(fn, ms) { var id = setTimeout(fn, ms); timers.push(id); return id; }
+  function clearTimers() { timers.forEach(clearTimeout); timers = []; }
+  function stopTask() {
+    clearTimers();
+    if (activeCleanup) { try { activeCleanup(); } catch (e) {} activeCleanup = null; }
+  }
+
+  function taskDef(id) {
+    for (var i = 0; i < DATA.tasks.length; i++) if (DATA.tasks[i].id === id) return DATA.tasks[i];
+    return null;
+  }
+
+  function showView(id) {
+    ['viewError', 'viewMain', 'viewTask', 'viewResult'].forEach(function (v) {
+      el(v).classList.toggle('hidden', v !== id);
+    });
+    el('tabbar').classList.toggle('hidden', id !== 'viewMain');
+    document.body.classList.toggle('in-task', id === 'viewTask');
+    window.scrollTo(0, 0);
+  }
+
+  function setTab(id) {
+    ['tab-measure', 'tab-history', 'tab-more'].forEach(function (x) {
+      el(x).classList.toggle('active', x === id);
+    });
+    Array.prototype.forEach.call(el('tabbar').children, function (b) {
+      b.classList.toggle('on', b.getAttribute('data-tab') === id);
+    });
+    if (id === 'tab-history') renderHistory();
+    showView('viewMain');
+  }
+
+  function startSession() {
+    session = { startedAt: Date.now(), dateStr: todayStr(), metrics: {}, skipped: [] };
+    taskIndex = 0;
+    renderTask();
+  }
+
+  function abortSession() {
+    if (!window.confirm(t('confirm_quit'))) return;
+    stopTask();
+    session = null;
+    setTab('tab-measure');
+  }
+
+  function nextTask() {
+    stopTask();
+    taskIndex++;
+    if (taskIndex >= TASK_ORDER.length) finishSession();
+    else renderTask();
+  }
+
+  /* ---------- 課題の枠 ---------- */
+  function renderTaskHead(def, phaseKey) {
+    el('taskStep').textContent = fmt(t('task_step_format'), { index: taskIndex + 1, total: TASK_ORDER.length });
+    el('taskName').textContent = def.name;
+    el('taskPhase').textContent = phaseKey ? t(phaseKey) : '';
+    el('taskRemaining').textContent = '';
+  }
+
+  function taskIntroHtml(def, opts) {
+    var html = '<div class="task-lines">' + paras(def.intro) + '</div>';
+    if (def.skipNote) {
+      html += '<div class="card"><p>' + esc(def.skipNote) + '</p></div>';
+    }
+    if (def.practiceLead) {
+      html += '<p class="note">' + esc(def.practiceLead) + '</p>';
+    }
+    html += '<button class="btn btn-primary btn-block" id="taskGo" type="button">' +
+      esc(def.practiceLead ? t('btn_practice_start') : t('btn_real_start')) + '</button>';
+    if (def.skipLabel) {
+      html += '<button class="quit-link" id="taskSkip" type="button">' + esc(def.skipLabel) + '</button>';
+    }
+    return html;
+  }
+
+  function showTaskIntro(def, onGo) {
+    renderTaskHead(def, null);
+    el('taskBody').innerHTML = taskIntroHtml(def);
+    el('taskGo').onclick = onGo;
+    var sk = el('taskSkip');
+    if (sk) sk.onclick = function () {
+      session.skipped.push(def.id);
+      session.metrics[def.id] = null;
+      nextTask();
+    };
+    guardForbiddenText(el('viewTask'));
+  }
+
+  function showTaskDone(def, lead, onNext) {
+    stopTask();
+    renderTaskHead(def, null);
+    var last = taskIndex >= TASK_ORDER.length - 1;
+    el('taskBody').innerHTML =
+      '<div class="card"><p>' + esc(lead) + '</p></div>' +
+      '<button class="btn btn-primary btn-block" id="taskGo" type="button">' +
+      esc(last ? t('btn_to_result') : t('btn_task_next')) + '</button>';
+    el('taskGo').onclick = onNext;
+    guardForbiddenText(el('viewTask'));
+  }
+
+  /* 3・2・1 のカウントダウンを挟んでから本番に入る */
+  function countdownThen(def, fn) {
+    renderTaskHead(def, 'task_real_label');
+    el('taskBody').innerHTML = '<div class="countdown tnum" id="cd">3</div>' +
+      '<p class="note" style="text-align:center">' + esc(t('task_countdown')) + '</p>';
+    var n = 3;
+    (function step() {
+      el('cd').textContent = n;
+      if (n === 0) { fn(); return; }
+      n--;
+      later(step, 800);
+    })();
+  }
+
+  /* 残り時間の表示。刺激が出ている最中は書き換えない（描画のゆらぎを反応時間に混ぜないため）。 */
+  function makeRemaining(durationSec, isBusy, onEnd) {
+    var start = now();
+    var last = -1;
+    var id = setInterval(function () {
+      var left = Math.max(0, Math.ceil(durationSec - (now() - start) / 1000));
+      if (left !== last && !isBusy()) {
+        el('taskRemaining').textContent = fmt(t('task_remaining'), { sec: left });
+        last = left;
+      }
+      if (now() - start >= durationSec * 1000) { clearInterval(id); onEnd(); }
+    }, 200);
+    timers.push(id);
+    return {
+      stop: function () { clearInterval(id); },
+      elapsed: function () { return now() - start; }
+    };
+  }
+
+  /* ======================================================
+     課題 1 — コンディションVAS
+     ====================================================== */
+  function runVas(def) {
+    renderTaskHead(def, null);
+    // この課題には練習が無いので、一言はつまみと同じ画面に置く（迷っている最中に目に入る）
+    var html = '<div class="task-lines">' + paras(def.intro) +
+      (def.introWord ? '<p class="practice-word">' + esc(def.introWord) + '</p>' : '') + '</div>';
+    def.items.forEach(function (it, i) {
+      html +=
+        '<div class="vas-item untouched" data-item="' + esc(it.id) + '">' +
+          '<div class="vas-label"><span>' + esc(it.label) + '</span>' +
+            '<span class="vas-value tnum" data-val="' + i + '">' + esc(def.untouchedLabel) + '</span></div>' +
+          '<input type="range" min="0" max="100" step="1" value="50" data-idx="' + i + '" ' +
+            'aria-label="' + esc(it.label) + '">' +
+          '<div class="vas-ends"><span>' + esc(it.low) + '</span><span>' + esc(it.high) + '</span></div>' +
+        '</div>';
+    });
+    html += '<p class="note">' + esc(def.hint) + '</p>';
+    html += '<button class="btn btn-primary btn-block" id="taskGo" type="button" disabled>' + esc(t('btn_next')) + '</button>';
+    el('taskBody').innerHTML = html;
+
+    var values = {}, touched = 0;
+    var inputs = el('taskBody').querySelectorAll('input[type="range"]');
+    Array.prototype.forEach.call(inputs, function (inp) {
+      var i = +inp.getAttribute('data-idx');
+      var item = def.items[i];
+      function upd() {
+        var v = +inp.value;
+        if (values[item.id] === undefined) {
+          touched++;
+          inp.parentNode.classList.remove('untouched');
+        }
+        values[item.id] = v;
+        el('taskBody').querySelector('[data-val="' + i + '"]').textContent = v;
+        el('taskGo').disabled = touched < def.items.length;
+      }
+      inp.addEventListener('input', upd);
+      inp.addEventListener('change', upd);
+    });
+
+    el('taskGo').onclick = function () {
+      session.metrics.vas = vasMetrics(def.items, values);
+      showTaskDone(def, t('task_done'), nextTask);
+    };
+    guardForbiddenText(el('viewTask'));
+  }
+
+  /* ======================================================
+     課題 2 — 反応スピード（自作の刺激・間隔はランダム）
+     ====================================================== */
+  function runRtBlock(def, isPractice, onDone) {
+    var cfg = def.config;
+    var S = def.strings;
+    renderTaskHead(def, isPractice ? 'task_practice_label' : 'task_real_label');
+    el('taskBody').innerHTML =
+      '<div class="rt-stage" id="rtStage">' +
+        '<div class="rt-hint">' + esc(S.wait) + '</div>' +
+        '<div class="rt-box tnum" id="rtBox">0</div>' +
+        '<div class="rt-fb" id="rtFb"></div>' +
+      '</div>';
+
+    var stage = el('rtStage'), box = el('rtBox'), fb = el('rtFb');
+    var trials = [];
+    var phase = 'idle';       // idle(待ち) | armed(刺激中) | feedback
+    var onset = 0;
+    var cancelOnset = null;
+    var rafId = null;
+    var finished = false;
+    var practiceLeft = cfg.practiceTrials;
+    var clock = null;
+    /* この課題の中のタイマーは、まとめてではなく1本ずつ止める。
+       残り時間の時計まで一緒に止めてしまわないため。 */
+    var stimTimer = null, respTimer = null, fbTimer = null;
+
+    function busy() { return phase !== 'idle'; }
+    function clearStim() { if (stimTimer) { clearTimeout(stimTimer); stimTimer = null; } }
+    function clearResp() { if (respTimer) { clearTimeout(respTimer); respTimer = null; } }
+    function clearFb() { if (fbTimer) { clearTimeout(fbTimer); fbTimer = null; } }
+    function stopRaf() { if (rafId) { window.cancelAnimationFrame(rafId); rafId = null; } }
+    function stopOnset() { if (cancelOnset) { cancelOnset(); cancelOnset = null; } }
+
+    function paintCounter() {
+      if (phase !== 'armed') { rafId = null; return; }
+      box.textContent = Math.round(now() - onset);
+      rafId = window.requestAnimationFrame(paintCounter);
+    }
+
+    function scheduleNext() {
+      if (finished) return;
+      phase = 'idle';
+      stage.classList.remove('on', 'fb');
+      var isi = isPractice
+        ? Math.round(cfg.practiceIsiMinMs + rnd() * (cfg.practiceIsiMaxMs - cfg.practiceIsiMinMs))
+        : makeIsi(cfg, rnd);
+      clearStim();
+      stimTimer = setTimeout(function () { stimTimer = null; showStim(); }, isi);
+    }
+
+    function showStim() {
+      if (finished) return;
+      phase = 'armed';
+      box.textContent = '0';
+      stage.classList.add('on');
+      stage.classList.remove('fb');
+      // 刺激を出した最初のフレームが描かれた時刻を出現時刻にする（setTimeout のずれは入らない）
+      cancelOnset = markOnset(function (ts) { onset = ts; });
+      stopRaf();
+      rafId = window.requestAnimationFrame(paintCounter);
+      clearResp();
+      respTimer = setTimeout(function () {
+        respTimer = null;
+        if (phase !== 'armed') return;
+        record({ type: 'timeout' });
+        feedback(S.timeout, null);
+      }, cfg.timeoutMs);
+    }
+
+    function record(tr) {
+      if (isPractice) return;
+      trials.push(tr);
+    }
+
+    function feedback(text, ms) {
+      stopRaf();
+      stopOnset();
+      clearResp();
+      clearStim();
+      phase = 'feedback';
+      stage.classList.remove('on');
+      stage.classList.add('fb');
+      fb.innerHTML = (ms !== null && ms !== undefined)
+        ? '<span class="rt-fb-ms tnum">' + Math.round(ms) + '</span>' + esc(S.unit)
+        : esc(text);
+      if (isPractice) {
+        practiceLeft--;
+        if (practiceLeft <= 0) { clearFb(); fbTimer = setTimeout(end, cfg.feedbackMs); return; }
+      }
+      clearFb();
+      fbTimer = setTimeout(function () { fbTimer = null; scheduleNext(); }, cfg.feedbackMs);
+    }
+
+    function onPress() {
+      if (finished) return;
+      if (phase === 'armed') {
+        var rt = now() - onset;
+        record({ type: 'response', rt: rt });
+        feedback(null, rt);
+      } else if (phase === 'idle') {
+        // 刺激が出る前に押した回。数えたうえで、間隔を引き直してやり直す
+        record({ type: 'falseStart' });
+        feedback(S.falseStart, null);
+      }
+      // feedback 中の連打は無視する
+    }
+
+    onTap(stage, onPress);
+
+    function end() {
+      if (finished) return;
+      finished = true;
+      stopRaf(); stopOnset(); clearStim(); clearResp(); clearFb();
+      if (clock) clock.stop();
+      onDone(trials);
+    }
+
+    activeCleanup = function () {
+      finished = true;
+      stopRaf(); stopOnset(); clearStim(); clearResp(); clearFb();
+      if (clock) clock.stop();
+    };
+
+    if (!isPractice) clock = makeRemaining(cfg.durationSec, busy, end);
+    scheduleNext();
+    guardForbiddenText(el('viewTask'));
+  }
+
+  function runRt(def) {
+    showTaskIntro(def, function () {
+      runRtBlock(def, true, function () {
+        stopTask();
+        renderTaskHead(def, null);
+        el('taskBody').innerHTML =
+          '<div class="card"><p>' + esc(t('task_practice_done')) + '</p>' +
+            (def.practiceDone ? '<p class="practice-word">' + esc(def.practiceDone) + '</p>' : '') + '</div>' +
+          '<button class="btn btn-primary btn-block" id="taskGo" type="button">' + esc(t('btn_real_start')) + '</button>';
+        el('taskGo').onclick = function () {
+          countdownThen(def, function () {
+            runRtBlock(def, false, function (trials) {
+              session.metrics.rt = rtMetrics(trials, DATA.scoring.rt);
+              showTaskDone(def, t('task_done'), nextTask);
+            });
+          });
+        };
+      });
+    });
+  }
+
+  /* ======================================================
+     課題 3 — 色よみチャレンジ（刺激は自作・並びは毎回入れ替え）
+     ====================================================== */
+  function inkOf(color) {
+    var dark = root.getAttribute('data-theme') === 'dark' ||
+      (!root.getAttribute('data-theme') && window.matchMedia &&
+        window.matchMedia('(prefers-color-scheme: dark)').matches);
+    return dark ? color.ink.dark : color.ink.light;
+  }
+
+  function runColorBlock(def, isPractice, onDone) {
+    var cfg = def.config, S = def.strings, colors = def.colors;
+    renderTaskHead(def, isPractice ? 'task_practice_label' : 'task_real_label');
+    el('taskBody').innerHTML =
+      '<div class="cw-stage"><div class="cw-word" id="cwWord"></div><div class="cw-fb hidden" id="cwFb"></div></div>' +
+      '<div class="cw-keys" id="cwKeys"></div>' +
+      (isPractice ? '<p class="note" style="text-align:center">' + esc(S.practiceHint) + '</p>' : '');
+
+    var wordEl = el('cwWord'), fbEl = el('cwFb'), keysEl = el('cwKeys');
+    var n = isPractice ? cfg.practiceTrials : cfg.poolTrials;
+    var seq = makeColorSequence(colors, n, cfg, rnd);
+    var i = 0, trials = [], onset = 0, cancelOnset = null, armed = false, finished = false, clock = null;
+
+    function busy() { return armed; }
+
+    function showTrial() {
+      if (finished) return;
+      if (i >= seq.length) { end(); return; }
+      var s = seq[i];
+      fbEl.classList.add('hidden');
+      wordEl.textContent = colors[s.wordIndex].word;
+      wordEl.style.color = inkOf(colors[s.inkIndex]);
+      // 選択肢の並びを毎回入れ替える
+      keysEl.innerHTML = s.order.map(function (ci) {
+        return '<button type="button" data-ci="' + ci + '">' + esc(colors[ci].word) + '</button>';
+      }).join('');
+      Array.prototype.forEach.call(keysEl.children, function (b) {
+        onTap(b, function () { answer(+b.getAttribute('data-ci')); });
+      });
+      wordEl.classList.add('on');
+      armed = true;
+      cancelOnset = markOnset(function (ts) { onset = ts; });
+    }
+
+    function answer(ci) {
+      if (!armed || finished) return;
+      var rt = now() - onset;
+      armed = false;
+      if (cancelOnset) { cancelOnset(); cancelOnset = null; }
+      var s = seq[i];
+      var ok = ci === s.inkIndex;
+      if (!isPractice) trials.push({ congruent: s.congruent, correct: ok, rt: rt });
+      i++;
+      wordEl.classList.remove('on');
+      keysEl.innerHTML = '';
+      if (isPractice) {
+        fbEl.className = 'cw-fb ' + (ok ? 'ok' : 'ng');
+        fbEl.textContent = ok ? S.correct : S.wrong;
+        later(showTrial, cfg.feedbackMs);   // 練習の最後は showTrial が end() を呼ぶ
+      } else {
+        later(showTrial, cfg.blankMs);
+      }
+    }
+
+    function end() {
+      if (finished) return;
+      finished = true;
+      armed = false;
+      if (cancelOnset) cancelOnset();
+      if (clock) clock.stop();
+      clearTimers();
+      onDone(trials);
+    }
+
+    activeCleanup = function () {
+      finished = true; armed = false;
+      if (cancelOnset) cancelOnset();
+      if (clock) clock.stop();
+    };
+
+    if (!isPractice) clock = makeRemaining(cfg.durationSec, busy, end);
+    later(showTrial, cfg.blankMs);
+    guardForbiddenText(el('viewTask'));
+  }
+
+  function runColor(def) {
+    showTaskIntro(def, function () {
+      runColorBlock(def, true, function () {
+        stopTask();
+        renderTaskHead(def, null);
+        el('taskBody').innerHTML =
+          '<div class="card"><p>' + esc(t('task_practice_done')) + '</p>' +
+            (def.practiceDone ? '<p class="practice-word">' + esc(def.practiceDone) + '</p>' : '') + '</div>' +
+          '<button class="btn btn-primary btn-block" id="taskGo" type="button">' + esc(t('btn_real_start')) + '</button>';
+        el('taskGo').onclick = function () {
+          countdownThen(def, function () {
+            runColorBlock(def, false, function (trials) {
+              session.metrics.color = colorMetrics(trials, def.config);
+              showTaskDone(def, t('task_done'), nextTask);
+            });
+          });
+        };
+      });
+    });
+  }
+
+  /* ======================================================
+     課題 4 — 引き算マラソン（3を引き続ける・テンキー）
+     ====================================================== */
+  function runMathBlock(def, isPractice, onDone) {
+    var cfg = def.config, S = def.strings;
+    renderTaskHead(def, isPractice ? 'task_practice_label' : 'task_real_label');
+    var keys = ['7', '8', '9', '4', '5', '6', '1', '2', '3', 'clear', '0', 'enter'];
+    el('taskBody').innerHTML =
+      '<div class="sm-stage">' +
+        '<div class="sm-current tnum" id="smCur"></div>' +
+        '<div class="sm-prompt" id="smPrompt"></div>' +
+        '<div class="sm-input tnum" id="smIn"></div>' +
+        '<div class="sm-fb" id="smFb"></div>' +
+      '</div>' +
+      '<div class="sm-keys" id="smKeys">' +
+        keys.map(function (k) {
+          if (k === 'clear') return '<button type="button" class="wide" data-k="clear">' + esc(S.clear) + '</button>';
+          if (k === 'enter') return '<button type="button" class="wide" data-k="enter">' + esc(S.enter) + '</button>';
+          return '<button type="button" class="tnum" data-k="' + k + '">' + k + '</button>';
+        }).join('') +
+      '</div>';
+
+    el('smPrompt').textContent = S.minus;
+    var curEl = el('smCur'), inEl = el('smIn'), fbEl = el('smFb');
+    var current = makeMathStart(cfg, rnd, isPractice);
+    var buf = '', entries = [], finished = false, clock = null, locked = false;
+    var left = isPractice ? cfg.practiceTrials : Infinity;
+
+    function draw() {
+      curEl.textContent = current;
+      inEl.innerHTML = buf ? esc(buf) : '<span class="caret">_</span>';
+    }
+
+    function press(k) {
+      if (finished || locked) return;
+      if (k === 'clear') { buf = buf.slice(0, -1); draw(); return; }
+      if (k === 'enter') { submit(); return; }
+      if (buf.length >= 4) return;
+      buf += k;
+      draw();
+      // 期待される答えと同じ桁数になったら自動で確定する（テンポを落とさないため）
+      if (buf.length === String(Math.max(0, current - cfg.step)).length) later(submit, 0);
+    }
+
+    function submit() {
+      if (finished || locked || !buf.length) return;
+      var entered = parseInt(buf, 10);
+      var expected = current - cfg.step;
+      entries.push({ expected: expected, entered: entered });
+      var ok = entered === expected;
+      // 間違えても止めない。入力した数から、さらに3を引く連鎖として続ける
+      current = entered;
+      buf = '';
+      locked = true;
+      fbEl.className = 'sm-fb ' + (ok ? 'ok' : 'ng');
+      fbEl.textContent = ok ? S.correct : S.wrong;
+      later(function () {
+        locked = false;
+        fbEl.textContent = '';
+        if (current <= cfg.step) current = makeMathStart(cfg, rnd, isPractice);   // 底をついたら引き直す
+        draw();
+        left--;
+        if (left <= 0) end();
+      }, cfg.feedbackMs);
+      draw();
+    }
+
+    Array.prototype.forEach.call(el('smKeys').children, function (b) {
+      var k = b.getAttribute('data-k');
+      onTap(b, function () { press(k); });
+    });
+
+    function end() {
+      if (finished) return;
+      finished = true;
+      if (clock) clock.stop();
+      clearTimers();
+      onDone(entries);
+    }
+
+    activeCleanup = function () { finished = true; if (clock) clock.stop(); };
+
+    if (!isPractice) clock = makeRemaining(cfg.durationSec, function () { return false; }, end);
+    draw();
+    guardForbiddenText(el('viewTask'));
+  }
+
+  function runMath(def) {
+    showTaskIntro(def, function () {
+      runMathBlock(def, true, function () {
+        stopTask();
+        renderTaskHead(def, null);
+        el('taskBody').innerHTML =
+          '<div class="card"><p>' + esc(t('task_practice_done')) + '</p>' +
+            (def.practiceDone ? '<p class="practice-word">' + esc(def.practiceDone) + '</p>' : '') + '</div>' +
+          '<button class="btn btn-primary btn-block" id="taskGo" type="button">' + esc(t('btn_real_start')) + '</button>';
+        el('taskGo').onclick = function () {
+          countdownThen(def, function () {
+            runMathBlock(def, false, function (entries) {
+              session.metrics.math = mathMetrics(entries);
+              showTaskDone(def, t('task_done'), nextTask);
+            });
+          });
+        };
+      });
+    });
+  }
+
+  var RUNNERS = { vas: runVas, rt: runRt, color: runColor, math: runMath };
+
+  function renderTask() {
+    stopTask();
+    showView('viewTask');
+    var id = TASK_ORDER[taskIndex];
+    var def = taskDef(id);
+    el('quitBtn').textContent = t('btn_quit');
+    el('quitBtn').onclick = abortSession;
+    RUNNERS[id](def);
+  }
+
+  /* ======================================================
+     結果
+     ====================================================== */
+  function finishSession() {
+    stopTask();
+    var sessions = loadSessions();
+    var rec = {
+      ts: Date.now(),
+      date: session.dateStr,
+      metrics: session.metrics,
+      skipped: session.skipped.slice(),
+      note: ''
+    };
+    sessions.push(rec);
+    saveSessions(sessions);
+    session = null;
+    renderResult(loadSessions().length - 1);
+  }
+
+  /* いま何回目か・基準はどれか・指数はいくつかをまとめて出す */
+  function analyse(sessions, idx) {
+    var sc = DATA.scoring;
+    var dates = sessions.map(function (s) { return s.date; });
+    var flags = baselineFlags(dates, sc.baselineWindowDays);
+    var goods = sessions.map(function (s) { return goodnessBundle(s.metrics || {}, sc); });
+
+    var baseList = [];
+    for (var i = 0; i < sessions.length; i++) if (flags[i]) baseList.push(goods[i]);
+    var baseGood = averageGoodness(baseList);
+
+    var cur = goods[idx];
+    var indices = computeIndices(cur, baseGood, sc);
+    var total = computeTotal(indices, sc.weights);
+
+    // 前回（＝ひとつ前の回）
+    var prevIndices = null, prevTotal = null;
+    if (idx > 0) {
+      prevIndices = computeIndices(goods[idx - 1], baseGood, sc);
+      prevTotal = computeTotal(prevIndices, sc.weights);
+    }
+
+    // 総合を出してよいのは、課題の組み合わせが基準と同じときだけ
+    var baseUsed = computeTotal(computeIndices(goods[0], baseGood, sc), sc.weights);
+    var sameSet = total && baseUsed && total.used.join(',') === baseUsed.used.join(',');
+
+    return {
+      isBaseline: flags[idx],
+      baselineCount: flags.filter(function (f) { return f; }).length,
+      order: idx + 1,
+      indices: indices,
+      total: total,
+      prevIndices: prevIndices,
+      prevTotal: prevTotal,
+      sameSet: !!sameSet,
+      next: nextMeasure(dates.slice(0, idx + 1), DATA.schedule, sc.baselineWindowDays)
+    };
+  }
+
+  function deltaHtml(label, value) {
+    if (value === null || value === undefined) return '';
+    var v = round1(value);
+    var cls = v > 0.5 ? 'up' : (v < -0.5 ? 'down' : 'flat');
+    var sign = v > 0 ? '+' : '';
+    return '<span class="delta">' + esc(label) + '<b class="' + cls + ' tnum">' + sign + v + '</b></span>';
+  }
+
+  function rawLinesFor(taskId, m) {
+    var L = DATA.result.metricLabels, U = DATA.result.units, out = [];
+    if (!m) return out;
+    if (taskId === 'vas') out.push([L.vas_mean, m.mean + ' ' + U.points]);
+    if (taskId === 'rt') {
+      out.push([L.rt_median, m.median + ' ' + U.ms]);
+      out.push([L.rt_lapses, m.lapses + ' ' + U.times]);
+      out.push([L.rt_trials, m.valid + ' ' + U.times]);
+    }
+    if (taskId === 'color') {
+      if (m.interference !== null) out.push([L.color_interference, m.interference + ' ' + U.ms]);
+      out.push([L.color_accuracy, Math.round(m.accuracy * 100) + ' ' + U.percent]);
+      out.push([L.color_trials, m.trials + ' ' + U.times]);
+    }
+    if (taskId === 'math') {
+      out.push([L.math_correct, m.correct + ' ' + U.times]);
+      out.push([L.math_errors, m.errors + ' ' + U.times]);
+    }
+    return out;
+  }
+
+  function renderResult(idx) {
+    var sessions = loadSessions();
+    var rec = sessions[idx];
+    if (!rec) { setTab('tab-measure'); return; }
+    var R = DATA.result;
+    var a = analyse(sessions, idx);
+    var sc = DATA.scoring;
+
+    var html = '';
+
+    // --- 見出し（初回・基準づくり2回目・それ以降で書き分ける）
+    if (a.order === 1) {
+      html += '<div class="card"><h3>' + esc(R.firstHeading) + '</h3>' + paras(R.firstBody) + '</div>';
+    } else if (a.isBaseline) {
+      html += '<div class="card"><h3>' + esc(R.secondBaselineHeading) + '</h3>' + paras(R.secondBaselineBody) + '</div>';
+    } else {
+      html += '<div class="card"><h3>' + esc(R.changeHeading) + '</h3>' + paras(R.changeBody) + '</div>';
+    }
+
+    // --- 総合
+    html += '<div class="total-wrap">';
+    html += '<div class="total-label">' + esc(R.totalLabel) + '</div>';
+    if (a.order === 1) {
+      html += '<div class="total-base">' + esc(R.baseLabel) + '</div>';
+    } else if (!a.total) {
+      html += '<div class="total-base">—</div>';
+    } else {
+      // 課題を飛ばした回でも総合は出す。そろっている課題だけで重みを割り直したもの。
+      html += '<div class="total-num tnum">' + a.total.value + '</div>';
+      html += '<div class="delta-row">';
+      html += deltaHtml(R.vsBaseLabel, a.total.value - sc.baseValue);
+      // 「前回から」は、前回と同じ課題の組み合わせのときだけ。違う中身どうしの引き算は出さない。
+      if (a.prevTotal && a.prevTotal.used.join(',') === a.total.used.join(',')) {
+        html += deltaHtml(R.vsPrevLabel, a.total.value - a.prevTotal.value);
+      }
+      html += '</div>';
+    }
+    html += '</div>';
+
+    if (a.order !== 1 && !a.total) {
+      html += '<div class="card">' + paras(R.totalUnavailable) + '</div>';
+    } else if (a.order !== 1 && !a.sameSet) {
+      html += '<div class="card">' + paras(R.totalDifferentSet) + '</div>';
+    }
+    // 基準が1回ぶんしかない回は、慣れの分が数字に乗っていることを断る
+    if (a.order !== 1 && a.baselineCount === 1) {
+      html += '<p class="note">' + esc(R.singleBaselineNote) + '</p>';
+    }
+
+    // --- 課題ごと
+    html += '<div class="card">';
+    TASK_ORDER.forEach(function (id) {
+      var def = taskDef(id);
+      var m = rec.metrics ? rec.metrics[id] : null;
+      var skipped = (rec.skipped || []).indexOf(id) >= 0 || !m;
+      var ix = a.indices[id];
+      html += '<div class="score-row' + (skipped ? ' skipped' : '') + '">';
+      html += '<div class="score-name">' + esc(def.name) + '</div>';
+      if (skipped) {
+        html += '<div class="score-bar"></div><div class="score-val">' + esc(R.skippedLabel) + '</div>';
+      } else if (a.order === 1 || ix === null) {
+        html += '<div class="score-bar"><span class="base-mark" style="left:50%"></span></div>' +
+          '<div class="score-val" style="font-size:13px;color:var(--teal-deep)">' + esc(R.baseLabel) + '</div>';
+      } else {
+        // 40〜200 を幅に写す。基準（100）の位置に目印を置く
+        var pct = clamp((ix - sc.clamp.min) / (sc.clamp.max - sc.clamp.min) * 100, 0, 100);
+        var basePct = (sc.baseValue - sc.clamp.min) / (sc.clamp.max - sc.clamp.min) * 100;
+        var dPrev = (a.prevIndices && typeof a.prevIndices[id] === 'number')
+          ? round1(ix - a.prevIndices[id]) : null;
+        html += '<div class="score-bar"><i style="left:0;width:' + pct.toFixed(1) + '%"></i>' +
+          '<span class="base-mark" style="left:' + basePct.toFixed(1) + '%"></span></div>';
+        html += '<div class="score-val tnum">' + ix +
+          (dPrev === null ? '' : '<small>' + (dPrev > 0 ? '+' : '') + dPrev + '</small>') + '</div>';
+      }
+      html += '</div>';
+      if (!skipped) {
+        var lines = rawLinesFor(id, m).map(function (kv) { return esc(kv[0]) + ' ' + esc(kv[1]); });
+        if (lines.length) html += '<div class="score-raw tnum">' + lines.join('　／　') + '</div>';
+      }
+    });
+    html += '</div>';
+
+    // --- 次に測る日
+    if (a.next) {
+      html += '<div class="card"><h3>' + esc(R.nextHeading) + '</h3>' +
+        '<p class="next-date tnum">' + esc(fmt(DATA.schedule.nextFormat, { date: jpDate(a.next.date), label: a.next.label })) + '</p>' +
+        '<p>' + esc(DATA.schedule.nextNote) + '</p>' +
+        '<p>' + esc(DATA.cadenceNote) + '</p></div>';
+      if (a.next.optionalSecond) {
+        html += '<div class="card"><h3>' + esc(DATA.schedule.secondBaselineOptionalHeading) + '</h3>' +
+          '<p>' + esc(fmt(DATA.schedule.secondBaselineOptionalNote,
+            { date: jpDate(a.next.optionalSecond.date) })) + '</p></div>';
+      }
+    }
+
+    // --- どの場面で使えたか（自由記述・任意）
+    // ひとつ前に書き留めた言葉があれば、問う前にそれを返す。
+    // 「覚えていた」ということが、点数より効く。
+    var prevNote = null;
+    for (var pn = idx - 1; pn >= 0; pn--) {
+      if (sessions[pn] && sessions[pn].note) { prevNote = sessions[pn]; break; }
+    }
+    html += '<div class="card"><h3>' + esc(R.reflection.heading) + '</h3>';
+    if (prevNote) {
+      html += '<p>' + esc(R.reflection.previousHeading) + '</p>' +
+        '<blockquote class="past-note">' + esc(prevNote.note) +
+        '<cite class="tnum">' + esc(jpDate(prevNote.date)) + '</cite></blockquote>' +
+        '<p>' + esc(R.reflection.previousBridge) + '</p>';
+    }
+    html += '<p>' + esc(a.order === 1 ? R.reflection.questionFirst : R.reflection.questionLater) + '</p>' +
+      '<textarea id="reflectBox" aria-label="' + esc(R.reflection.heading) + '" placeholder="' + esc(R.reflection.placeholder) + '">' + esc(rec.note || '') + '</textarea>' +
+      '<p class="note" style="margin-left:0">' + esc(R.reflection.optionalLabel) + '</p>' +
+      '<button class="btn btn-ghost" id="reflectSave" type="button" style="width:100%;margin-top:8px">' +
+        esc(R.reflection.saveLabel) + '</button></div>';
+
+    // --- 注記（端末誤差・医療でないこと）
+    html += '<p class="note">' + esc(DATA.deviceNote) + '</p>';
+    html += '<p class="note">' + esc(DATA.medicalNote) + '</p>';
+
+    html += '<button class="btn btn-primary btn-block" id="resHistory" type="button">' + esc(t('btn_result_history')) + '</button>';
+    html += '<button class="btn btn-ghost btn-block" id="resAgain" type="button" style="margin-bottom:34px">' + esc(t('btn_result_again')) + '</button>';
+
+    el('resDisclaimer').textContent = DATA.disclaimer;
+    el('resBody').innerHTML = html;
+
+    el('reflectSave').onclick = function () {
+      var all = loadSessions();
+      if (all[idx]) { all[idx].note = el('reflectBox').value.slice(0, 600); saveSessions(all); }
+      el('reflectSave').textContent = R.reflection.savedLabel;
+    };
+    el('resHistory').onclick = function () { setTab('tab-history'); };
+    el('resAgain').onclick = function () { setTab('tab-measure'); };
+
+    showView('viewResult');
+    guardForbiddenText(el('viewResult'));
+  }
+
+  /* ======================================================
+     これまで
+     ====================================================== */
+  /* これまでの記録を、そのまま読める文字にする。送信はしない。
+     本人がコピーするか、ファイルに保存して持ち出すためだけのもの。 */
+  function buildExportText() {
+    var sc = DATA.scoring, H = DATA.history, R = DATA.result;
+    var sessions = loadSessions();
+    var lines = [];
+    lines.push(DATA.appName.title);
+    lines.push(DATA.appName.subtitle);
+    lines.push('');
+    lines.push(DATA.disclaimer);
+    lines.push(DATA.deviceNote);
+    lines.push('');
+    if (!sessions.length) { lines.push(H.empty); return lines.join('\n'); }
+
+    var dates = sessions.map(function (x) { return x.date; });
+    var flags = baselineFlags(dates, sc.baselineWindowDays);
+    var goods = sessions.map(function (x) { return goodnessBundle(x.metrics || {}, sc); });
+    var baseList = [];
+    for (var i = 0; i < sessions.length; i++) if (flags[i]) baseList.push(goods[i]);
+    var baseGood = averageGoodness(baseList);
+    var baseCount = flags.filter(function (f) { return f; }).length;
+
+    lines.push('記録 ' + sessions.length + '件（基準にした回 ' + baseCount + '件）');
+    if (baseCount === 1) lines.push(R.singleBaselineNote);
+    lines.push('');
+
+    for (var k = 0; k < sessions.length; k++) {
+      var rec = sessions[k];
+      var ix = computeIndices(goods[k], baseGood, sc);
+      var tot = computeTotal(ix, sc.weights);
+      lines.push('── ' + jpDate(rec.date) + (flags[k] ? '（' + R.baseLabel + '）' : ''));
+      lines.push('  ' + R.totalLabel + ': ' + (k === 0 || !tot ? '—' : tot.value));
+      for (var j = 0; j < TASK_ORDER.length; j++) {
+        var id = TASK_ORDER[j];
+        var m = rec.metrics ? rec.metrics[id] : null;
+        var skipped = (rec.skipped || []).indexOf(id) >= 0 || !m;
+        if (skipped) { lines.push('  ' + taskDef(id).name + ': ' + R.skippedLabel); continue; }
+        var v = (k === 0 || typeof ix[id] !== 'number') ? '—' : ix[id];
+        var raw = rawLinesFor(id, m).map(function (kv) { return kv[0] + ' ' + kv[1]; }).join(' / ');
+        lines.push('  ' + taskDef(id).name + ': ' + v + (raw ? '（' + raw + '）' : ''));
+      }
+      if (rec.note) lines.push('  ' + R.reflection.heading + ': ' + rec.note);
+      lines.push('');
+    }
+    lines.push(DATA.medicalNote);
+    return lines.join('\n');
+  }
+
+  function renderHistory() {
+    var H = DATA.history, sc = DATA.scoring;
+    var sessions = loadSessions();
+    el('histTitle').textContent = H.title + '　' + fmt(t('history_count_format'), { count: sessions.length });
+    // --- 書き出し（送信はしない。本人が手元に取り出すためだけの口）
+    el('histExport').textContent = H.exportLabel;
+    el('histExportHeading').textContent = H.exportHeading;
+    el('histExportNote').textContent = H.exportNote;
+    el('histExportCopy').textContent = H.exportCopyLabel;
+    el('histExportSave').textContent = H.exportSaveLabel;
+    el('histExportClose').textContent = H.exportCloseLabel;
+    el('histExport').hidden = !sessions.length;
+    el('histExport').onclick = function () {
+      el('histExportText').value = buildExportText();
+      el('histExportBox').classList.remove('hidden');
+      el('histExportCopy').textContent = H.exportCopyLabel;
+    };
+    el('histExportClose').onclick = function () { el('histExportBox').classList.add('hidden'); };
+    el('histExportCopy').onclick = function () {
+      var ta = el('histExportText');
+      ta.select(); ta.setSelectionRange(0, ta.value.length);
+      var done = false;
+      try { done = document.execCommand('copy'); } catch (e) { done = false; }
+      if (!done && navigator.clipboard) {
+        navigator.clipboard.writeText(ta.value).then(function () {
+          el('histExportCopy').textContent = H.exportCopiedLabel;
+        }, function () {});
+        return;
+      }
+      if (done) el('histExportCopy').textContent = H.exportCopiedLabel;
+    };
+    el('histExportSave').onclick = function () {
+      // 端末の中で組み立てて、そのまま保存するだけ。通信はしない。
+      try {
+        var blob = new Blob([el('histExportText').value], { type: 'text/plain;charset=utf-8' });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        a.href = url;
+        a.download = H.exportFileName + '_' + (sessions[sessions.length - 1] || {}).date + '.txt';
+        document.body.appendChild(a); a.click(); document.body.removeChild(a);
+        setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+      } catch (e) {
+        // 保存が使えない環境では、コピーで持ち出してもらう
+        el('histExportText').select();
+      }
+    };
+
+    el('histReset').textContent = H.deleteLabel;
+    el('histReset').onclick = function () {
+      if (!window.confirm(H.deleteConfirm)) return;
+      saveSessions([]);
+      renderHistory();
+    };
+
+    if (!sessions.length) {
+      el('histNotes').innerHTML = ''; el('histNotes').hidden = true;
+      el('histChart').innerHTML = '';
+      el('histList').innerHTML = '<p class="empty-note">' + esc(H.empty) + '</p>';
+      return;
+    }
+
+    var dates = sessions.map(function (s) { return s.date; });
+    var flags = baselineFlags(dates, sc.baselineWindowDays);
+    var goods = sessions.map(function (s) { return goodnessBundle(s.metrics || {}, sc); });
+    var baseList = [];
+    for (var i = 0; i < sessions.length; i++) if (flags[i]) baseList.push(goods[i]);
+    var baseGood = averageGoodness(baseList);
+    var totals = goods.map(function (g) { return computeTotal(computeIndices(g, baseGood, sc), sc.weights); });
+
+    // 折れ線（自前SVG。外部ライブラリは使わない）
+    var pts = [], W = 320, Hh = 130, pad = 26;
+    var vals = totals.map(function (x) { return x ? x.value : null; }).filter(function (x) { return x !== null; });
+    if (vals.length >= 2) {
+      var lo = Math.min.apply(null, vals.concat([sc.baseValue])) - 5;
+      var hi = Math.max.apply(null, vals.concat([sc.baseValue])) + 5;
+      var span = Math.max(10, hi - lo);
+      totals.forEach(function (x, i2) {
+        if (!x) return;
+        var px = pad + (W - pad * 2) * (totals.length === 1 ? 0.5 : i2 / (totals.length - 1));
+        var py = Hh - pad - (Hh - pad * 2) * ((x.value - lo) / span);
+        pts.push([px, py]);
+      });
+      var baseY = Hh - pad - (Hh - pad * 2) * ((sc.baseValue - lo) / span);
+      var d = pts.map(function (p, i3) { return (i3 ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1); }).join(' ');
+      el('histChart').innerHTML =
+        '<div class="chart"><svg viewBox="0 0 ' + W + ' ' + Hh + '" preserveAspectRatio="none" role="img">' +
+          '<line x1="' + pad + '" y1="' + baseY.toFixed(1) + '" x2="' + (W - pad) + '" y2="' + baseY.toFixed(1) +
+            '" stroke="var(--muted)" stroke-width="1" stroke-dasharray="4 4"/>' +
+          '<path d="' + d + '" fill="none" stroke="var(--teal)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>' +
+          pts.map(function (p) { return '<circle cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="4" fill="var(--teal)"/>'; }).join('') +
+        '</svg></div>';
+    } else {
+      el('histChart').innerHTML = '';
+    }
+
+    // 書き留めてきた言葉。数字の折れ線より、こちらを読み返す方が多いはず。
+    var noted = [];
+    for (var nk = sessions.length - 1; nk >= 0; nk--) {
+      if (sessions[nk].note) noted.push(sessions[nk]);
+    }
+    if (noted.length) {
+      el('histNotes').innerHTML =
+        '<div class="section-title">' + esc(H.notesHeading) + '</div>' +
+        '<p class="note" style="margin-left:0">' + esc(H.notesNote) + '</p>' +
+        noted.map(function (n) {
+          return '<blockquote class="past-note">' + esc(n.note) +
+            '<cite class="tnum">' + esc(jpDate(n.date)) + '</cite></blockquote>';
+        }).join('');
+      el('histNotes').hidden = false;
+    } else {
+      el('histNotes').innerHTML = '';
+      el('histNotes').hidden = true;
+    }
+
+    var html = '';
+    for (var k = sessions.length - 1; k >= 0; k--) {
+      var s = sessions[k];
+      var tot = totals[k];
+      html += '<div class="hist-item" data-idx="' + k + '" style="cursor:pointer">' +
+        '<div class="hist-top"><span class="hist-date tnum">' + esc(jpDate(s.date)) + '</span>' +
+        (flags[k] ? '<span class="hist-tag">' + esc(t('history_baseline_tag')) + '</span>' : '') +
+        '<span class="hist-total tnum">' + (flags[k] || !tot ? '—' : tot.value) + '</span></div>' +
+        (s.note ? '<div class="hist-note">' + esc(s.note) + '</div>' : '') +
+        '</div>';
+    }
+    el('histList').innerHTML = html;
+    Array.prototype.forEach.call(el('histList').children, function (node) {
+      node.onclick = function () { renderResult(+node.getAttribute('data-idx')); };
+    });
+    guardForbiddenText(el('viewMain'));
+  }
+
+  /* ======================================================
+     はじめに・この測定について
+     ====================================================== */
+  function buildStatic() {
+    document.title = DATA.appName.title;
+    el('appTitle').textContent = DATA.appName.title;
+    el('appSubtitle').textContent = DATA.appName.subtitle;
+    el('themeBtn').setAttribute('aria-label', t('theme_toggle'));
+
+    Array.prototype.forEach.call(el('tabbar').children, function (b) {
+      var map = { 'tab-measure': 'tab_measure', 'tab-history': 'tab_history', 'tab-more': 'tab_more' };
+      b.textContent = t(map[b.getAttribute('data-tab')]);
+      b.onclick = function () { setTab(b.getAttribute('data-tab')); };
+    });
+
+    el('introDisclaimer').textContent = DATA.disclaimer;
+    el('introTitle').textContent = DATA.intro.title;
+    el('introParagraphs').innerHTML = paras(DATA.intro.paragraphs);
+    var totalSec = DATA.tasks.reduce(function (a, x) { return a + x.approxSec; }, 0);
+    el('introTime').textContent = fmt(t('intro_time_format'), {
+      count: DATA.tasks.length, minutes: Math.round(totalSec / 60)
+    });
+    el('introPrepTitle').textContent = t('intro_prep_heading');
+    el('introChecklist').innerHTML = DATA.intro.checklist.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('');
+    el('introCadence').textContent = DATA.cadenceNote;
+    el('introMedical').textContent = DATA.medicalNote;
+    el('startBtn').textContent = DATA.intro.startLabel;
+    el('startBtn').onclick = startSession;
+
+    el('moreDisclaimer').textContent = DATA.disclaimer;
+    el('moreTitle').textContent = DATA.more.title;
+    el('moreSections').innerHTML = DATA.more.sections.map(function (s) {
+      return '<div class="card"><h3>' + esc(s.heading) + '</h3>' + paras(s.lines) + '</div>';
+    }).join('');
+
+    el('themeBtn').onclick = toggleTheme;
+    el('errReload').textContent = t('btn_reload');
+    el('errReload').onclick = function () { location.reload(); };
+  }
+
+  function showDataError() {
+    el('errTitle').textContent = t('err_data_title');
+    el('errBody').textContent = t('err_data_body');
+    el('errReload').textContent = t('btn_reload');
+    el('errReload').onclick = function () { location.reload(); };
+    showView('viewError');
+    el('tabbar').classList.add('hidden');
+  }
+
+  /* ======================================================
+     データの検査（形が契約と違えば、動かさずに止める）
+     ====================================================== */
+  function isStrArray(a) {
+    return Array.isArray(a) && a.length && a.every(function (x) { return typeof x === 'string' && x.length; });
+  }
+
+  function validateData(json) {
+    try {
+      if (!json) return false;
+      if (!json.appName || typeof json.appName.title !== 'string' || !json.appName.title) return false;
+      if (typeof json.disclaimer !== 'string' || !json.disclaimer) return false;
+      if (typeof json.medicalNote !== 'string' || !json.medicalNote) return false;
+      if (typeof json.deviceNote !== 'string' || !json.deviceNote) return false;
+      if (typeof json.cadenceNote !== 'string' || !json.cadenceNote) return false;
+
+      // 免責は開始前と結果画面の両方に出す。文言そのものが無いなら動かさない。
+      if (json.disclaimer.indexOf('医療機器') < 0) return false;
+
+      var expectedFlow = ['intro'].concat(TASK_ORDER).concat(['result']);
+      if (!Array.isArray(json.flowOrder) || json.flowOrder.length !== expectedFlow.length ||
+          json.flowOrder.some(function (v, i) { return v !== expectedFlow[i]; })) return false;
+
+      if (!json.intro || !isStrArray(json.intro.paragraphs) || !isStrArray(json.intro.checklist) ||
+          typeof json.intro.title !== 'string' || typeof json.intro.startLabel !== 'string') return false;
+
+      if (!Array.isArray(json.tasks) || json.tasks.length !== TASK_ORDER.length) return false;
+        // 練習のある課題には、練習の終わりに出す一言を必ず持たせる（アキ先生の言葉）。
+        // 空にすると、いちばん心細い瞬間が事務的な一文だけに戻る。
+        for (var pw = 0; pw < json.tasks.length; pw++) {
+          var tk = json.tasks[pw];
+          if (tk.config && tk.config.practiceTrials > 0 &&
+              (typeof tk.practiceDone !== 'string' || !tk.practiceDone)) {
+            console.error('練習のある課題 "' + tk.id + '" に practiceDone がありません');
+            return false;
+          }
+          // どの課題にも、どこかに一言がある状態を保つ。
+          // 練習のある課題は practiceDone、無い課題（コンディションVAS）は introWord。
+          if ((typeof tk.practiceDone !== 'string' || !tk.practiceDone) &&
+              (typeof tk.introWord !== 'string' || !tk.introWord)) {
+            console.error('課題 "' + tk.id + '" に声をかける一言がありません');
+            return false;
+          }
+        }
+      for (var i = 0; i < TASK_ORDER.length; i++) {
+        var d = json.tasks[i];
+        if (!d || d.id !== TASK_ORDER[i]) return false;
+        if (typeof d.name !== 'string' || !d.name) return false;
+        if (typeof d.approxSec !== 'number' || d.approxSec <= 0) return false;
+        if (!isStrArray(d.intro)) return false;
+      }
+
+      var vas = json.tasks[0];
+      if (!Array.isArray(vas.items) || vas.items.length !== 4) return false;
+      for (var v = 0; v < vas.items.length; v++) {
+        var it = vas.items[v];
+        if (!it || typeof it.id !== 'string' || typeof it.label !== 'string' ||
+            typeof it.low !== 'string' || typeof it.high !== 'string' ||
+            typeof it.reverse !== 'boolean') return false;
+      }
+
+      var rt = json.tasks[1].config;
+      if (!rt || rt.durationSec !== 180) return false;
+      // 確定構成: 刺激間隔はランダム2〜10秒
+      if (rt.isiMinMs !== 2000 || rt.isiMaxMs !== 10000) return false;
+      if (!(rt.practiceTrials >= 1)) return false;
+
+      var cw = json.tasks[2];
+      if (!Array.isArray(cw.colors) || cw.colors.length !== 4) return false;
+      for (var c = 0; c < cw.colors.length; c++) {
+        var col = cw.colors[c];
+        if (!col || typeof col.word !== 'string' || !col.ink ||
+            typeof col.ink.light !== 'string' || typeof col.ink.dark !== 'string') return false;
+      }
+      if (!cw.config || cw.config.durationSec !== 120 || !(cw.config.practiceTrials >= 1)) return false;
+
+      var sm = json.tasks[3].config;
+      if (!sm || sm.durationSec !== 120 || sm.step !== 3 || !(sm.practiceTrials >= 1)) return false;
+
+      // スコアの決まりごと
+      var sc = json.scoring;
+      if (!sc || !sc.weights || !sc.clamp || !sc.rt || !sc.color) return false;
+      var wsum = 0;
+      for (var w = 0; w < TASK_ORDER.length; w++) {
+        var wv = sc.weights[TASK_ORDER[w]];
+        if (typeof wv !== 'number' || !(wv > 0)) return false;
+        wsum += wv;
+      }
+      if (Math.abs(wsum - 1) > 1e-6) return false;
+      if (typeof sc.baseValue !== 'number' || sc.baseValue <= 0) return false;
+      if (!(sc.clamp.min < sc.baseValue && sc.baseValue < sc.clamp.max)) return false;
+      if (typeof sc.baselineWindowDays !== 'number' || sc.baselineWindowDays < 0) return false;
+      if (typeof sc.rt.lapseMs !== 'number' || typeof sc.rt.minValidMs !== 'number' ||
+          typeof sc.rt.maxValidMs !== 'number' || typeof sc.rt.lapsePenalty !== 'number') return false;
+      if (typeof sc.color.errorPenalty !== 'number') return false;
+
+      // 4時点（初回・21日・90日・180日）
+      var sch = json.schedule;
+      if (!sch || !Array.isArray(sch.points) || sch.points.length < 2) return false;
+      for (var p = 0; p < sch.points.length; p++) {
+        if (typeof sch.points[p].day !== 'number' || typeof sch.points[p].label !== 'string') return false;
+      }
+      if (typeof sch.secondBaselineDay !== 'number' || typeof sch.secondBaselineLabel !== 'string') return false;
+      // 2回目の基準は任意。その案内文がないと、測らない人に何も説明できない
+      if (typeof sch.secondBaselineOptionalHeading !== 'string' ||
+          typeof sch.secondBaselineOptionalNote !== 'string') return false;
+      if (typeof sch.nextFormat !== 'string' || typeof sch.nextNote !== 'string') return false;
+      if (typeof sch.afterLastIntervalDays !== 'number' || typeof sch.afterLastLabel !== 'string') return false;
+
+      var R = json.result;
+      if (!R || typeof R.firstHeading !== 'string' || !isStrArray(R.firstBody)) return false;
+      // 「これはあなたの出発点です／良い悪いはありません」は初回画面の必須表示
+      var firstJoined = R.firstHeading + R.firstBody.join('');
+      if (firstJoined.indexOf('出発点') < 0) return false;
+      if (!isStrArray(R.secondBaselineBody) || !isStrArray(R.changeBody) ||
+          !isStrArray(R.totalUnavailable) || !isStrArray(R.totalDifferentSet)) return false;
+      // 基準が1回ぶんのときの断り書き。これが無いと上振れした数字を無言で出すことになる
+      if (typeof R.singleBaselineNote !== 'string' || !R.singleBaselineNote) return false;
+      if (!R.reflection || typeof R.reflection.heading !== 'string' ||
+          typeof R.reflection.questionFirst !== 'string' || typeof R.reflection.questionLater !== 'string') return false;
+      // 前に書いたことを返すための文言。これが無いと、書かせるだけで返さない作りに戻る
+      if (typeof R.reflection.previousHeading !== 'string' ||
+          typeof R.reflection.previousBridge !== 'string') return false;
+      if (!R.metricLabels || !R.units) return false;
+
+      if (!json.history || typeof json.history.title !== 'string') return false;
+      if (typeof json.history.notesHeading !== 'string' || typeof json.history.notesNote !== 'string') return false;
+      // 書き出しの文言。記録を送らない代わりに、本人が持ち出せる口は必ず用意する
+      var HX = ['exportLabel', 'exportHeading', 'exportNote', 'exportCopyLabel',
+                'exportCopiedLabel', 'exportSaveLabel', 'exportCloseLabel', 'exportFileName'];
+      for (var hx = 0; hx < HX.length; hx++) {
+        if (typeof json.history[HX[hx]] !== 'string' || !json.history[HX[hx]]) {
+          console.error('history に "' + HX[hx] + '" がありません');
+          return false;
+        }
+      }
+      if (!json.more || !Array.isArray(json.more.sections) || !json.more.sections.length) return false;
+      for (var s2 = 0; s2 < json.more.sections.length; s2++) {
+        if (typeof json.more.sections[s2].heading !== 'string' || !isStrArray(json.more.sections[s2].lines)) return false;
+      }
+
+      if (!json.uiStrings) return false;
+      for (var u = 0; u < REQUIRED_UI_STRINGS.length; u++) {
+        if (typeof json.uiStrings[REQUIRED_UI_STRINGS[u]] !== 'string' || !json.uiStrings[REQUIRED_UI_STRINGS[u]]) {
+          console.error('uiStrings に "' + REQUIRED_UI_STRINGS[u] + '" がありません');
+          return false;
+        }
+      }
+      return true;
+    } catch (e) {
+      console.error('データの検査で例外:', e);
+      return false;
+    }
+  }
+
+  function loadData() {
+    // 埋め込みデータを最優先で使う。file:// で直接開いても動かすため。
+    // 埋め込みでも validateData() は必ず通すので、形の確認は省略されない。
+    try {
+      var node = document.getElementById('bcEmbeddedData');
+      if (node && node.textContent.trim()) {
+        var embedded = JSON.parse(node.textContent);
+        if (embedded && embedded.uiStrings) BOOT_STRINGS = embedded.uiStrings;
+        if (validateData(embedded)) return Promise.resolve(embedded);
+        console.error('埋め込みデータの形が確認できませんでした。fetch を試みます。');
+      }
+    } catch (e) {
+      console.error('埋め込みデータを解釈できませんでした。fetch を試みます:', e);
+    }
+
+    // 埋め込みが無い/壊れている場合のみ、同階層のJSONを取りにいく（HTTP配信時）
+    return fetch('braincheck_data.json', { cache: 'no-store' }).then(function (res) {
+      if (!res.ok) throw new Error('status ' + res.status);
+      return res.json();
+    }).then(function (json) {
+      if (json && json.uiStrings) BOOT_STRINGS = json.uiStrings;
+      if (!validateData(json)) throw new Error('shape mismatch');
+      return json;
+    }).catch(function (err) {
+      console.error('braincheck_data.json を読み込めなかった、または必須の形が確認できませんでした:', err);
+      return null;
+    });
+  }
+
+  function boot() {
+    applyStoredTheme();
+    loadData().then(function (json) {
+      if (!json) { showDataError(); return; }
+      DATA = json;
+      buildStatic();
+      setTab('tab-measure');
+      guardForbiddenText(document.body);
+    });
+  }
+
+  boot();
+})();
+</script>
+</body>
+</html>
