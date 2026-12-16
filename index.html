@@ -352,7 +352,7 @@
 </nav>
 
 <!-- BEGIN EMBEDDED DATA (embed_data.py が自動生成。手で編集しない) -->
-<script id="bcEmbeddedData" type="application/json">{"version":"1.0","appName":{"title":"Breath Code ブレインチェック","subtitle":"いまの頭の働きを測って、前のあなたと見くらべる"},"disclaimer":"これは医療機器ではありません。診断のための道具でもありません。ここで出る数字は、同じ端末で同じ人が測ったときに、前回とどう違うかを見るためのものです。","medicalNote":"気になる状態が続くときや、暮らしに差し支えているときは、医療機関に相談してみてください。この結果を、いま受けている治療の判断に使わないでください。","deviceNote":"反応の速さを測る部分には、端末とブラウザによる誤差が20〜50ミリ秒ほど乗ります。違う端末で測った回どうしは、比べないほうがいいと思います。","cadenceNote":"これは、毎日つける1分の記録とは別のものです。毎日の記録は毎日、ブレインチェックは節目に。次に測る日は、終わったときに画面に出ます。","flowOrder":["intro","vas","rt","color","math","result"],"intro":{"title":"はじめに","paragraphs":["4つの課題を続けて行います。全部で8分ほどです。","測っているのは、いまの頭の働きです。上手い下手を見るものではありません。同じやり方で何度か測ると、自分の中の変わり方が見えてきます。","他の人の点数とは比べません。年齢ごとの平均も出しません。比べる相手は、前に測ったあなただけです。"],"checklist":["静かなところで、座って行ってみてください。","通知が鳴らないようにしておくと、途中で切れずに済みます。","コーヒーやお酒のとり方、前の晩に寝た時間でも結果は動きます。できるだけ毎回、近い時間帯に測ってみてください。","途中でやめても大丈夫です。やめた回の記録は残りません。"],"startLabel":"はじめる"},"tasks":[{"id":"vas","name":"コンディションVAS","order":1,"approxSec":40,"intro":["いまの感じを、4本のつまみで表してみてください。","正解はありません。考え込まずに、置いてみてください。","4本とも動かすと、次に進めます。"],"items":[{"id":"clarity","label":"頭のスッキリ感","low":"もやがかかっている","high":"澄んでいる","reverse":false},{"id":"focus","label":"集中できる感じ","low":"気が散る","high":"入り込める","reverse":false},{"id":"calm","label":"落ち着き","low":"そわそわする","high":"静かでいられる","reverse":false},{"id":"fatigue","label":"疲労感","low":"疲れていない","high":"とても疲れている","reverse":true}],"introWord":"だいたいこのぐらいかな〜で大丈夫！","untouchedLabel":"—","hint":"つまみを動かすと、数字が出ます。"},{"id":"rt","name":"反応スピード","order":2,"approxSec":180,"intro":["四角が出たら、できるだけ早く画面をタップしてみてください。","四角が出るまでの間隔はばらばらです。出る前に押すと、その回は数えません。","3分あります。長く感じるかもしれません。どれくらい集中が続くかを、そこで見ています。"],"practiceDone":"ついつい気を抜いちゃいますよね","practiceLead":"まず3回、練習します。","config":{"durationSec":180,"isiMinMs":2000,"isiMaxMs":10000,"practiceTrials":3,"practiceIsiMinMs":1500,"practiceIsiMaxMs":3500,"timeoutMs":3000,"feedbackMs":900},"strings":{"wait":"待つ","tapNow":"いま","falseStart":"早すぎました","timeout":"見のがしました","unit":"ミリ秒"}},{"id":"color","name":"色よみチャレンジ","order":3,"approxSec":120,"intro":["画面に、色のついた文字が出ます。","書いてある言葉ではなく、文字の色を選んでみてください。","たとえば「あお」と書いてある文字が赤なら、選ぶのは「あか」です。","2分あります。速さと正しさの、どちらも見ています。"],"practiceDone":"おっとっと！文字に引っ張られないようにね","practiceLead":"まず6回、練習します。合っているかどうかが出ます。","skipNote":"色の見え方に違いがある方は、この課題だけ飛ばして構いません。飛ばしても、残りの3つで記録は残ります。","skipLabel":"この課題を飛ばす","colors":[{"id":"red","word":"あか","ink":{"light":"#C0392B","dark":"#E8695A"}},{"id":"blue","word":"あお","ink":{"light":"#2D6CB5","dark":"#7BB0E4"}},{"id":"green","word":"みどり","ink":{"light":"#2E7D4F","dark":"#5FC08A"}},{"id":"yellow","word":"きいろ","ink":{"light":"#A2790C","dark":"#E0B84A"}}],"config":{"durationSec":120,"practiceTrials":6,"congruentRatio":0.5,"maxRunSameType":3,"blankMs":300,"feedbackMs":550,"minValidMs":200,"maxValidMs":5000,"poolTrials":240},"strings":{"correct":"○","wrong":"×","practiceHint":"文字の色を選びます。"}},{"id":"math","name":"引き算マラソン","order":4,"approxSec":120,"intro":["出てきた数から、3を引き続けてみてください。","答えを入れると、次はその答えから3を引きます。","2分あります。間違えても止まりません。そのまま続けてみてください。"],"practiceDone":"途中でわからなくなりがち…がんばれ！","practiceLead":"まず4回、練習します。","config":{"durationSec":120,"step":3,"startMin":800,"startMax":999,"practiceTrials":4,"practiceStartMin":300,"practiceStartMax":499,"feedbackMs":450},"strings":{"minus":"から3を引くと","clear":"消す","enter":"決定","correct":"○","wrong":"×"}}],"scoring":{"weights":{"vas":0.2,"rt":0.3,"color":0.25,"math":0.25},"baseValue":100,"clamp":{"min":40,"max":200},"baselineWindowDays":7,"rt":{"lapseMs":500,"minValidMs":100,"maxValidMs":3000,"lapsePenalty":1.0},"color":{"errorPenalty":2.0},"internalNote":"反応スピードの指数は 中央反応時間×(1+遅れの割合) の逆比。色よみは 不一致の中央反応時間×(1+2×誤りの割合) の逆比（干渉量そのものは0に近づくと比が暴れるので指数には使わず、生の数値として別に出す）。引き算は正答数の比。コンディションVASは逆転項目を反転したうえでの平均の比。"},"schedule":{"points":[{"day":0,"label":"初回"},{"day":21,"label":"21日目"},{"day":90,"label":"90日目"},{"day":180,"label":"180日目"}],"secondBaselineDay":3,"secondBaselineLabel":"基準づくりの2回目","secondBaselineOptionalHeading":"もう一度測れる方へ（任意です）","secondBaselineOptionalNote":"{date}ごろまでにもう一度測ると、基準がすこし確かになります。1回目と2回目の差には、やり方に慣れた分がかなり混ざるからです。測らなくても大丈夫です。そのまま次の節目に進んでください。","afterLastLabel":"そのあとは、およそ90日ごとに","afterLastIntervalDays":90,"nextFormat":"{date}（{label}）","nextNote":"その日ちょうどでなくても大丈夫です。2〜3日の前後は、気にしなくて構いません。"},"result":{"firstHeading":"これはあなたの出発点です","firstBody":["良い悪いはありません。ここからの変わり方を見ていきます。","今日の数字は、そのまま基準（100）になります。"],"secondBaselineHeading":"基準が、これで確かになりました","secondBaselineBody":["1回目との差は、その多くが「やり方に慣れたこと」から来ます。ですから、この2回の平均をあなたの基準にします。","今日の数字も、その基準と見くらべたものです。"],"singleBaselineNote":"基準は1回ぶんです。この数字には、やり方に慣れた分がいくらか混ざっています。回を重ねるほど、その分は薄まっていきます。","changeHeading":"前のあなたと、くらべると","changeBody":["100が、あなたの基準です。100より大きければ、基準のときより速い、あるいは多い、ということになります。","1回の数字には、その日の眠り方や時間帯の分も混ざっています。1回で決めずに、何回か並べて見てみてください。"],"totalLabel":"総合","baseLabel":"基準","vsBaseLabel":"はじめから","vsPrevLabel":"前回から","rawHeading":"今日の中身","nextHeading":"次に測る日","reflection":{"heading":"どの場面で使えましたか","questionFirst":"次に測るまでのあいだに、呼吸を使えた場面があれば、あとでここに書き留めてみてください。","questionLater":"この期間、どの場面で呼吸を使えましたか。","placeholder":"たとえば、会議の前／寝つけない夜／子どもと話しているとき","optionalLabel":"任意です。空のままでも保存できます。","saveLabel":"書き留める","savedLabel":"書き留めました","previousHeading":"前に、こう書いていらっしゃいました","previousBridge":"あれから、どうでしたか。"},"metricLabels":{"vas_mean":"コンディション（4項目の平均）","rt_median":"反応の速さ（中央値）","rt_lapses":"遅れた回","rt_trials":"測れた回","color_interference":"色と言葉が食い違ったときの遅れ","color_accuracy":"正しく選べた割合","color_trials":"答えた回","math_correct":"正しく引けた回","math_errors":"ずれた回"},"units":{"ms":"ミリ秒","times":"回","percent":"%","points":"点"},"skippedLabel":"飛ばしました","totalUnavailable":["今日は総合の数字を出せませんでした。課題ごとの変化は、下に出ています。"],"totalDifferentSet":["今日は、基準のときと課題の組み合わせが違います。総合は、両方にそろっている課題だけで出しています。","厳密には同じものさしではありません。課題ごとの変化のほうを、先に見てみてください。"]},"history":{"title":"これまで","empty":"まだ、記録はありません。1回目を測ると、ここに残っていきます。","chartLabel":"総合","columns":{"date":"日","total":"総合","note":"書き留めたこと"},"notesHeading":"これまでに書き留めたこと","notesNote":"測るたびに書き留めた言葉が、上から順に並びます。","deleteLabel":"記録を全部消す","deleteConfirm":"これまでの記録を全部消します。元には戻せません。よろしいですか。","exportLabel":"記録を書き出す","exportHeading":"書き出し","exportNote":"これまでの記録を、そのまま文字にしたものです。コピーするか、ファイルに保存して、お手元に置いておけます。どこにも送られません。送り先を決めるのは、いつもあなたです。","exportCopyLabel":"コピーする","exportCopiedLabel":"コピーしました","exportSaveLabel":"ファイルに保存する","exportCloseLabel":"閉じる","exportFileName":"brain-check"},"more":{"title":"この測定について","sections":[{"id":"what","heading":"何を測っているか","lines":["4つの課題は、それぞれ違うところを見ています。いまの感じ方、集中がどれくらい続くか、余計なものを抑える力、頭の中に数を置いたまま作業する力です。","サプリメントの研究で使われてきた課題と、同じ土俵の課題を選んでいます。呼吸の変化を、同じものさしに乗せて見るためです。"]},{"id":"howoften","heading":"どれくらいの間隔で測るか","lines":["初回・21日目・90日目・180日目を目安にしています。","初回から3日以内にもう一度測れると、基準がすこし確かになります。1回目と2回目の差には、やり方に慣れた分がかなり混ざるからです。","これは、毎日つける1分の記録とは別のものです。毎日の記録は毎日、ブレインチェックは節目に。次に測る日は、終わったときに画面に出ます。"]},{"id":"limits","heading":"この数字にできないこと","lines":["これは医療機器ではありません。診断のための道具でもありません。ここで出る数字は、同じ端末で同じ人が測ったときに、前回とどう違うかを見るためのものです。","反応の速さを測る部分には、端末とブラウザによる誤差が20〜50ミリ秒ほど乗ります。違う端末で測った回どうしは、比べないほうがいいと思います。","その日の眠り方、時間帯、飲みもの、体調で数字は動きます。1回の上下で判断しないほうが、たぶん安全です。","気になる状態が続くときや、暮らしに差し支えているときは、医療機関に相談してみてください。この結果を、いま受けている治療の判断に使わないでください。"]},{"id":"privacy","heading":"記録の置き場所","lines":["記録は、お使いの端末の中にだけ残ります。どこにも送られません。ブラウザのデータを消すと、記録も一緒に消えます。"]}]},"feedback":{"showChart":false,"heading":"今日の中身を、目安と並べると","intro":[],"legend":["ゆっくりめ・少なめ","目安どおり","速め・多め"],"strongHeading":"得意なところ","growHeading":"伸びしろ","noneLine":"とくにありません","refNote":"","explainHeading":"4つの課題が見ているもの","papersLabel":"下になっている研究","items":[{"task":"vas","title":"コンディションVAS","short":"コンディション","what":["いまの頭のスッキリ感、集中できる感じ、落ち着き、疲れを、自分の感覚でつまみに置きます。","数字は、そのときの自分の状態の目もりです。同じ人が同じつまみで答えるから、前の回と比べられます。"],"papers":[{"cite":"Bond & Lader (1974) British Journal of Medical Psychology 47:211-218","doi":"10.1111/j.2044-8341.1974.tb02285.x"}]},{"task":"rt","title":"反応スピード","short":"反応スピード","what":["合図が出たら、どれだけ速く押せるかを測ります。合図の間隔がばらばらなので、気を抜いた瞬間が「遅れ」として出ます。","眠気や疲れがあると、遅れが出やすい課題です。3分のあいだ、集中がどれくらい続くかを見ています。"],"papers":[{"cite":"Basner, Mollicone & Dinges (2011) Acta Astronautica","doi":"10.1016/j.actaastro.2011.07.015"}]},{"task":"color","title":"色よみチャレンジ","short":"色よみ","what":["文字の意味につられずに、色だけを答えられるかを測ります。","「あお」と書いた赤い文字のように、意味と色が食い違うと、人はどうしても少し遅れます。その遅れ方と、正しく選べた割合を見ています。"],"papers":[{"cite":"Hedge, Powell & Sumner (2018) Behavior Research Methods","doi":"10.3758/s13428-017-0935-1"}]},{"task":"math","title":"引き算マラソン","short":"引き算","what":["頭の中に数を置いたまま、3ずつ引き続けられるかを測ります。","覚えておくことと、計算することを同時に続ける課題です。2分のあいだに、正しく引けた回とずれた回を数えています。"],"papers":[{"cite":"Kennedy & Scholey (2004) Appetite","doi":"10.1016/j.appet.2004.03.001"}]}]},"uiStrings":{"btn_next":"次へ","btn_back":"戻る","btn_start":"はじめる","btn_reload":"もう一度読み込む","btn_quit":"やめる","btn_close":"閉じる","theme_toggle":"表示を切り替える","unit_sec":"秒","unit_min":"分","confirm_quit":"ここでやめると、今日の記録は残りません。やめますか。","tab_measure":"測る","tab_history":"これまで","tab_more":"この測定について","intro_prep_heading":"はじめる前に","intro_time_format":"{count}つの課題・およそ{minutes}分","task_step_format":"{index} / {total}","task_practice_label":"練習","task_real_label":"本番","btn_practice_start":"練習をはじめる","btn_real_start":"本番をはじめる","task_practice_done":"練習はここまでです。","task_done":"終わりました。","btn_task_next":"次の課題へ","btn_to_result":"結果を見る","task_remaining":"のこり {sec} 秒","task_countdown":"はじまります","result_heading":"結果","result_saved":"この回を記録しました。","btn_result_history":"これまでの記録を見る","btn_result_again":"もう一度測る","history_count_format":"{count}回","history_baseline_tag":"基準","err_data_title":"データを読み込めませんでした","err_data_body":"画面に出す文言と、スコアの決まりごとが確認できませんでした。読み込み直してみてください。"}}</script>
+<script id="bcEmbeddedData" type="application/json">{"version":"1.0","appName":{"title":"Breath Code ブレインチェック","subtitle":"いまの頭の働きを測って、前のあなたと見くらべる"},"disclaimer":"これは医療機器ではありません。診断のための道具でもありません。ここで出る数字は、同じ端末で同じ人が測ったときに、前回とどう違うかを見るためのものです。","medicalNote":"気になる状態が続くときや、暮らしに差し支えているときは、医療機関に相談してみてください。この結果を、いま受けている治療の判断に使わないでください。","deviceNote":"反応の速さを測る部分には、端末とブラウザによる誤差が20〜50ミリ秒ほど乗ります。違う端末で測った回どうしは、比べないほうがいいと思います。","cadenceNote":"これは、毎日つける1分の記録とは別のものです。毎日の記録は毎日、ブレインチェックは節目に。次に測る日は、終わったときに画面に出ます。","flowOrder":["intro","vas","rt","color","math","result"],"intro":{"title":"はじめに","paragraphs":["4つの課題を続けて行います。全部で8分ほどです。","測っているのは、いまの頭の働きです。上手い下手を見るものではありません。同じやり方で何度か測ると、自分の中の変わり方が見えてきます。","他の人の点数とは比べません。年齢ごとの平均も出しません。比べる相手は、前に測ったあなただけです。"],"checklist":["静かなところで、座って行ってみてください。","通知が鳴らないようにしておくと、途中で切れずに済みます。","コーヒーやお酒のとり方、前の晩に寝た時間でも結果は動きます。できるだけ毎回、近い時間帯に測ってみてください。","途中でやめても大丈夫です。やめた回の記録は残りません。"],"startLabel":"はじめる"},"tasks":[{"id":"vas","name":"コンディションVAS","order":1,"approxSec":40,"intro":["いまの感じを、4本のつまみで表してみてください。","正解はありません。考え込まずに、置いてみてください。","4本とも動かすと、次に進めます。"],"items":[{"id":"clarity","label":"頭のスッキリ感","low":"もやがかかっている","high":"澄んでいる","reverse":false},{"id":"focus","label":"集中できる感じ","low":"気が散る","high":"入り込める","reverse":false},{"id":"calm","label":"落ち着き","low":"そわそわする","high":"静かでいられる","reverse":false},{"id":"fatigue","label":"疲労感","low":"疲れていない","high":"とても疲れている","reverse":true}],"introWord":"だいたいこのぐらいかな〜で大丈夫！","untouchedLabel":"—","hint":"つまみを動かすと、数字が出ます。"},{"id":"rt","name":"反応スピード","order":2,"approxSec":180,"intro":["四角が出たら、できるだけ早く画面をタップしてみてください。","四角が出るまでの間隔はばらばらです。出る前に押すと、その回は数えません。","3分あります。長く感じるかもしれません。どれくらい集中が続くかを、そこで見ています。"],"practiceDone":"ついつい気を抜いちゃいますよね","practiceLead":"まず3回、練習します。","config":{"durationSec":180,"isiMinMs":2000,"isiMaxMs":10000,"practiceTrials":3,"practiceIsiMinMs":1500,"practiceIsiMaxMs":3500,"timeoutMs":3000,"feedbackMs":900},"strings":{"wait":"待つ","tapNow":"いま","falseStart":"早すぎました","timeout":"見のがしました","unit":"ミリ秒"}},{"id":"color","name":"色よみチャレンジ","order":3,"approxSec":120,"intro":["画面に、色のついた文字が出ます。","書いてある言葉ではなく、文字の色を選んでみてください。","たとえば「あお」と書いてある文字が赤なら、選ぶのは「あか」です。","2分あります。速さと正しさの、どちらも見ています。"],"practiceDone":"おっとっと！文字に引っ張られないようにね","practiceLead":"まず6回、練習します。合っているかどうかが出ます。","skipNote":"色の見え方に違いがある方は、この課題だけ飛ばして構いません。飛ばしても、残りの3つで記録は残ります。","skipLabel":"この課題を飛ばす","colors":[{"id":"red","word":"あか","ink":{"light":"#C0392B","dark":"#E8695A"}},{"id":"blue","word":"あお","ink":{"light":"#2D6CB5","dark":"#7BB0E4"}},{"id":"green","word":"みどり","ink":{"light":"#2E7D4F","dark":"#5FC08A"}},{"id":"yellow","word":"きいろ","ink":{"light":"#A2790C","dark":"#E0B84A"}}],"config":{"durationSec":120,"practiceTrials":6,"congruentRatio":0.5,"maxRunSameType":3,"blankMs":300,"feedbackMs":550,"minValidMs":200,"maxValidMs":5000,"poolTrials":240},"strings":{"correct":"○","wrong":"×","practiceHint":"文字の色を選びます。"}},{"id":"math","name":"引き算マラソン","order":4,"approxSec":120,"intro":["出てきた数から、3を引き続けてみてください。","答えを入れると、次はその答えから3を引きます。","2分あります。間違えても止まりません。そのまま続けてみてください。"],"practiceDone":"途中でわからなくなりがち…がんばれ！","practiceLead":"まず4回、練習します。","config":{"durationSec":120,"step":3,"startMin":800,"startMax":999,"practiceTrials":4,"practiceStartMin":300,"practiceStartMax":499,"feedbackMs":450},"strings":{"minus":"から3を引くと","clear":"消す","enter":"決定","correct":"○","wrong":"×"}}],"scoring":{"weights":{"vas":0.2,"rt":0.3,"color":0.25,"math":0.25},"baseValue":100,"clamp":{"min":40,"max":200},"baselineWindowDays":7,"rt":{"lapseMs":500,"minValidMs":100,"maxValidMs":3000,"lapsePenalty":1.0},"color":{"errorPenalty":2.0},"internalNote":"反応スピードの指数は 中央反応時間×(1+遅れの割合) の逆比。色よみは 不一致の中央反応時間×(1+2×誤りの割合) の逆比（干渉量そのものは0に近づくと比が暴れるので指数には使わず、生の数値として別に出す）。引き算は正答数の比。コンディションVASは逆転項目を反転したうえでの平均の比。"},"schedule":{"points":[{"day":0,"label":"初回"},{"day":21,"label":"21日目"},{"day":90,"label":"90日目"},{"day":180,"label":"180日目"}],"secondBaselineDay":3,"secondBaselineLabel":"基準づくりの2回目","secondBaselineOptionalHeading":"もう一度測れる方へ（任意です）","secondBaselineOptionalNote":"{date}ごろまでにもう一度測ると、基準がすこし確かになります。1回目と2回目の差には、やり方に慣れた分がかなり混ざるからです。測らなくても大丈夫です。そのまま次の節目に進んでください。","afterLastLabel":"そのあとは、およそ90日ごとに","afterLastIntervalDays":90,"nextFormat":"{date}（{label}）","nextNote":"その日ちょうどでなくても大丈夫です。2〜3日の前後は、気にしなくて構いません。"},"result":{"firstHeading":"これはあなたの出発点です","firstBody":["良い悪いはありません。ここからの変わり方を見ていきます。","今日の数字は、そのまま基準（100）になります。"],"secondBaselineHeading":"基準が、これで確かになりました","secondBaselineBody":["1回目との差は、その多くが「やり方に慣れたこと」から来ます。ですから、この2回の平均をあなたの基準にします。","今日の数字も、その基準と見くらべたものです。"],"singleBaselineNote":"基準は1回ぶんです。この数字には、やり方に慣れた分がいくらか混ざっています。回を重ねるほど、その分は薄まっていきます。","changeHeading":"前のあなたと、くらべると","changeBody":["100が、あなたの基準です。100より大きければ、基準のときより速い、あるいは多い、ということになります。","1回の数字には、その日の眠り方や時間帯の分も混ざっています。1回で決めずに、何回か並べて見てみてください。"],"totalLabel":"総合","baseLabel":"基準","vsBaseLabel":"はじめから","vsPrevLabel":"前回から","rawHeading":"今日の中身","nextHeading":"次に測る日","reflection":{"heading":"どの場面で使えましたか","questionFirst":"次に測るまでのあいだに、呼吸を使えた場面があれば、あとでここに書き留めてみてください。","questionLater":"この期間、どの場面で呼吸を使えましたか。","placeholder":"たとえば、会議の前／寝つけない夜／子どもと話しているとき","optionalLabel":"任意です。空のままでも保存できます。","saveLabel":"書き留める","savedLabel":"書き留めました","previousHeading":"前に、こう書いていらっしゃいました","previousBridge":"あれから、どうでしたか。"},"metricLabels":{"vas_clarity":"頭のスッキリ感","vas_focus":"集中できる感じ","vas_calm":"落ち着き","vas_fatigue":"疲労感（高いほど疲れている）","rt_median":"反応の速さ（中央値）","rt_lapses":"遅れた回","rt_trials":"測れた回","color_cong_median":"反応の速さ（色と言葉が同じとき）","color_incong_median":"反応の速さ（色と言葉が食い違うとき）","color_interference":"色と言葉が食い違ったときの遅れ","color_accuracy":"正しく選べた割合","color_trials":"答えた回","math_correct":"正しく引けた回","math_errors":"ずれた回","math_rt_median":"1問に答えるまでの時間（中央値）"},"units":{"ms":"ミリ秒","times":"回","percent":"%","points":"点"},"skippedLabel":"飛ばしました","totalUnavailable":["今日は総合の数字を出せませんでした。課題ごとの変化は、下に出ています。"],"totalDifferentSet":["今日は、基準のときと課題の組み合わせが違います。総合は、両方にそろっている課題だけで出しています。","厳密には同じものさしではありません。課題ごとの変化のほうを、先に見てみてください。"]},"history":{"title":"これまで","empty":"まだ、記録はありません。1回目を測ると、ここに残っていきます。","chartLabel":"総合","columns":{"date":"日","total":"総合","note":"書き留めたこと"},"notesHeading":"これまでに書き留めたこと","notesNote":"測るたびに書き留めた言葉が、上から順に並びます。","deleteLabel":"記録を全部消す","deleteConfirm":"これまでの記録を全部消します。元には戻せません。よろしいですか。","exportLabel":"記録を書き出す","exportHeading":"書き出し","exportNote":"これまでの記録を、そのまま文字にしたものです。コピーするか、ファイルに保存して、お手元に置いておけます。どこにも送られません。送り先を決めるのは、いつもあなたです。","exportCopyLabel":"コピーする","exportCopiedLabel":"コピーしました","exportSaveLabel":"ファイルに保存する","exportCloseLabel":"閉じる","exportFileName":"brain-check","exportRawHeading":"生データ（あとで調べるための素の記録。1行が1回分）"},"more":{"title":"この測定について","sections":[{"id":"what","heading":"何を測っているか","lines":["4つの課題は、それぞれ違うところを見ています。いまの感じ方、集中がどれくらい続くか、余計なものを抑える力、頭の中に数を置いたまま作業する力です。","サプリメントの研究で使われてきた課題と、同じ土俵の課題を選んでいます。呼吸の変化を、同じものさしに乗せて見るためです。"]},{"id":"howoften","heading":"どれくらいの間隔で測るか","lines":["初回・21日目・90日目・180日目を目安にしています。","初回から3日以内にもう一度測れると、基準がすこし確かになります。1回目と2回目の差には、やり方に慣れた分がかなり混ざるからです。","これは、毎日つける1分の記録とは別のものです。毎日の記録は毎日、ブレインチェックは節目に。次に測る日は、終わったときに画面に出ます。"]},{"id":"limits","heading":"この数字にできないこと","lines":["これは医療機器ではありません。診断のための道具でもありません。ここで出る数字は、同じ端末で同じ人が測ったときに、前回とどう違うかを見るためのものです。","反応の速さを測る部分には、端末とブラウザによる誤差が20〜50ミリ秒ほど乗ります。違う端末で測った回どうしは、比べないほうがいいと思います。","その日の眠り方、時間帯、飲みもの、体調で数字は動きます。1回の上下で判断しないほうが、たぶん安全です。","気になる状態が続くときや、暮らしに差し支えているときは、医療機関に相談してみてください。この結果を、いま受けている治療の判断に使わないでください。"]},{"id":"privacy","heading":"記録の置き場所","lines":["記録は、お使いの端末の中にだけ残ります。どこにも送られません。ブラウザのデータを消すと、記録も一緒に消えます。"]}]},"feedback":{"showChart":false,"heading":"今日の中身を、目安と並べると","intro":[],"legend":["ゆっくりめ・少なめ","目安どおり","速め・多め"],"strongHeading":"得意なところ","growHeading":"伸びしろ","noneLine":"とくにありません","refNote":"","explainHeading":"4つの課題が見ているもの","papersLabel":"下になっている研究","items":[{"task":"vas","title":"コンディションVAS","short":"コンディション","what":["いまの頭のスッキリ感、集中できる感じ、落ち着き、疲れを、自分の感覚でつまみに置きます。","数字は、そのときの自分の状態の目もりです。同じ人が同じつまみで答えるから、前の回と比べられます。","4つは1つにまとめず、項目ごとに出します。疲労感は、数字が高いほど疲れていることを表します。"],"papers":[{"cite":"Bond & Lader (1974) British Journal of Medical Psychology 47:211-218","doi":"10.1111/j.2044-8341.1974.tb02285.x"}]},{"task":"rt","title":"反応スピード","short":"反応スピード","what":["合図が出たら、どれだけ速く押せるかを測ります。合図の間隔がばらばらなので、気を抜いた瞬間が「遅れ」として出ます。","眠気や疲れがあると、遅れが出やすい課題です。3分のあいだ、集中がどれくらい続くかを見ています。"],"papers":[{"cite":"Basner, Mollicone & Dinges (2011) Acta Astronautica","doi":"10.1016/j.actaastro.2011.07.015"}]},{"task":"color","title":"色よみチャレンジ","short":"色よみ","what":["文字の意味につられずに、色だけを答えられるかを測ります。","「あお」と書いた赤い文字のように、意味と色が食い違うと、人はどうしても少し遅れます。その遅れ方と、正しく選べた割合を見ています。"],"papers":[{"cite":"Hedge, Powell & Sumner (2018) Behavior Research Methods","doi":"10.3758/s13428-017-0935-1"}]},{"task":"math","title":"引き算マラソン","short":"引き算","what":["頭の中に数を置いたまま、3ずつ引き続けられるかを測ります。","覚えておくことと、計算することを同時に続ける課題です。2分のあいだに、正しく引けた回とずれた回を数えています。"],"papers":[{"cite":"Kennedy & Scholey (2004) Appetite","doi":"10.1016/j.appet.2004.03.001"}]}]},"uiStrings":{"btn_next":"次へ","btn_back":"戻る","btn_start":"はじめる","btn_reload":"もう一度読み込む","btn_quit":"やめる","btn_close":"閉じる","theme_toggle":"表示を切り替える","unit_sec":"秒","unit_min":"分","confirm_quit":"ここでやめると、今日の記録は残りません。やめますか。","tab_measure":"測る","tab_history":"これまで","tab_more":"この測定について","intro_prep_heading":"はじめる前に","intro_time_format":"{count}つの課題・およそ{minutes}分","task_step_format":"{index} / {total}","task_practice_label":"練習","task_real_label":"本番","btn_practice_start":"練習をはじめる","btn_real_start":"本番をはじめる","task_practice_done":"練習はここまでです。","task_done":"終わりました。","btn_task_next":"次の課題へ","btn_to_result":"結果を見る","task_remaining":"のこり {sec} 秒","task_countdown":"はじまります","result_heading":"結果","result_saved":"この回を記録しました。","btn_result_history":"これまでの記録を見る","btn_result_again":"もう一度測る","history_count_format":"{count}回","history_baseline_tag":"基準","err_data_title":"データを読み込めませんでした","err_data_body":"画面に出す文言と、スコアの決まりごとが確認できませんでした。読み込み直してみてください。"}}</script>
 <!-- END EMBEDDED DATA -->
 <script>
 (function () {
@@ -581,11 +581,16 @@
      間違えたあとは、入力した数からさらに3を引く連鎖として続ける（研究の採点と同じ）。
      ここでは呼び出し側がすでにその連鎖で expected を作っている前提で、正誤だけ数える。 */
   function mathMetrics(entries) {
-    var correct = 0, errors = 0;
+    var correct = 0, errors = 0, okRt = [];
     for (var i = 0; i < entries.length; i++) {
-      if (entries[i].entered === entries[i].expected) correct++; else errors++;
+      if (entries[i].entered === entries[i].expected) {
+        correct++;
+        // 答えるまでの時間（問題が出てから確定まで）。正しく引けた回だけで見る（2026-12-16 追加）
+        if (typeof entries[i].rt === 'number' && isFinite(entries[i].rt) && entries[i].rt > 0) okRt.push(entries[i].rt);
+      } else errors++;
     }
     return {
+      rtMedian: okRt.length ? Math.round(median(okRt)) : null,
       correct: correct,
       errors: errors,
       total: entries.length,
@@ -834,7 +839,7 @@
      判定には performance.now() を使う（反応時間と同じ時計で見るため）。 */
   function onTap(node, fn) {
     if (window.PointerEvent) {
-      node.addEventListener('pointerdown', function (e) { if (e.preventDefault) e.preventDefault(); fn(e); });
+      node.addEventListener('pointerdown', function (e) { if (e.preventDefault) e.preventDefault(); fn(e); if (e.pointerType) rawInputs[e.pointerType] = 1; });
       return;
     }
     var last = -1e9;
@@ -850,7 +855,54 @@
   }
 
   /* ---------- セッションの進行 ---------- */
-  var session = null;   // { startedAt, dateStr, metrics:{}, skipped:[] }
+  var session = null;   // { startedAt, dateStr, metrics:{}, skipped:[], raw:{} }
+
+  /* --- 生データ（2026-12-16 先生の決定: あとで別の見方ができるよう、1回分の素の記録を残す）---
+     結果画面・総合スコアには使わない。名前・メールなど人を特定する値は入れない。
+     t は測定を始めてからのミリ秒。版は RAW_SCHEMA_VERSION。上限 RAW_MAX_CHARS を超えたら各表の後ろを切り、truncated に印。 */
+  var RAW_SCHEMA_VERSION = 1, RAW_MAX_CHARS = 30000, RAW_MAX_ROWS = 400;
+  var rawT0 = 0, rawInputs = {};
+  function rawRel() { return Math.round(now() - rawT0); }
+  function r1(v) { return typeof v === 'number' && isFinite(v) ? Math.round(v * 10) / 10 : null; }
+  function rawNew() {
+    rawT0 = now(); rawInputs = {};
+    var d = new Date();
+    return {
+      raw_schema_version: RAW_SCHEMA_VERSION,
+      startedLocal: d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2) +
+        'T' + ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2),
+      tzOffsetMin: -d.getTimezoneOffset(),
+      vas: { fields: ['t', 'item', 'value'], rows: [] },
+      rt: { fields: ['t', 'isi', 'type', 'rt'], rows: [] },
+      color: { fields: ['t', 'word', 'ink', 'congruent', 'chosen', 'correct', 'rt'], rows: [] },
+      math: { fields: ['t', 'shown', 'entered', 'correct', 'rt'], rows: [] }
+    };
+  }
+  function rawPush(task, row) {
+    if (!session || !session.raw || !session.raw[task]) return;
+    var rows = session.raw[task].rows;
+    if (rows.length < RAW_MAX_ROWS) rows.push(row); else session.raw[task].truncated = true;
+  }
+  function rawFinish(raw) {
+    if (!raw) return null;
+    var ua = navigator.userAgent || '';
+    raw.conditions = {
+      dataVersion: String(DATA.version || ''),
+      config: { rt: taskDef('rt').config, color: taskDef('color').config, math: taskDef('math').config },
+      screen: { w: window.innerWidth || 0, h: window.innerHeight || 0, dpr: r1(window.devicePixelRatio || 1) },
+      // 端末は大まかな種類だけ（機種名・ブラウザの細かい版は入れない）
+      device: /iPad|Tablet/i.test(ua) ? 'tablet' : (/Mobi|iPhone|Android/i.test(ua) ? 'phone' : 'desktop'),
+      os: /iPhone|iPad|iPod/.test(ua) ? 'ios' : (/Android/.test(ua) ? 'android' : (/Mac/.test(ua) ? 'mac' : (/Win/.test(ua) ? 'windows' : 'other'))),
+      input: Object.keys(rawInputs).sort(),
+      durationMs: rawRel()
+    };
+    var cut = ['color', 'math', 'rt', 'vas'], i = 0;
+    while (JSON.stringify(raw).length > RAW_MAX_CHARS && i < 400) {
+      var k = cut[i % cut.length]; i++;
+      if (raw[k].rows.length > 20) { raw[k].rows = raw[k].rows.slice(0, Math.floor(raw[k].rows.length * 0.8)); raw[k].truncated = true; }
+    }
+    return raw;
+  }
   var taskIndex = 0;
   var timers = [];
   var activeCleanup = null;
@@ -888,7 +940,7 @@
   }
 
   function startSession() {
-    session = { startedAt: Date.now(), dateStr: todayStr(), metrics: {}, skipped: [] };
+    session = { startedAt: Date.now(), dateStr: todayStr(), metrics: {}, skipped: [], raw: rawNew() };
     taskIndex = 0;
     renderTask();
   }
@@ -1022,6 +1074,7 @@
           touched++;
           inp.parentNode.classList.remove('untouched');
         }
+        if (values[item.id] !== v) rawPush('vas', [rawRel(), item.id, v]);
         values[item.id] = v;
         el('taskBody').querySelector('[data-val="' + i + '"]').textContent = v;
         el('taskGo').disabled = touched < def.items.length;
@@ -1058,7 +1111,7 @@
     var cancelOnset = null;
     var rafId = null;
     var finished = false;
-    var practiceLeft = cfg.practiceTrials;
+    var practiceLeft = cfg.practiceTrials, curIsi = null;
     var clock = null;
     /* この課題の中のタイマーは、まとめてではなく1本ずつ止める。
        残り時間の時計まで一緒に止めてしまわないため。 */
@@ -1084,6 +1137,7 @@
       var isi = isPractice
         ? Math.round(cfg.practiceIsiMinMs + rnd() * (cfg.practiceIsiMaxMs - cfg.practiceIsiMinMs))
         : makeIsi(cfg, rnd);
+      curIsi = isi;
       clearStim();
       stimTimer = setTimeout(function () { stimTimer = null; showStim(); }, isi);
     }
@@ -1110,6 +1164,7 @@
     function record(tr) {
       if (isPractice) return;
       trials.push(tr);
+      rawPush('rt', [rawRel(), curIsi, tr.type, r1(tr.rt)]);
     }
 
     function feedback(text, ms) {
@@ -1238,7 +1293,10 @@
       if (cancelOnset) { cancelOnset(); cancelOnset = null; }
       var s = seq[i];
       var ok = ci === s.inkIndex;
-      if (!isPractice) trials.push({ congruent: s.congruent, correct: ok, rt: rt });
+      if (!isPractice) {
+        trials.push({ congruent: s.congruent, correct: ok, rt: rt });
+        rawPush('color', [rawRel(), colors[s.wordIndex].id, colors[s.inkIndex].id, s.congruent ? 1 : 0, colors[ci] ? colors[ci].id : null, ok ? 1 : 0, r1(rt)]);
+      }
       i++;
       wordEl.classList.remove('on');
       keysEl.innerHTML = '';
@@ -1318,7 +1376,7 @@
     el('smPrompt').textContent = S.minus;
     var curEl = el('smCur'), inEl = el('smIn'), fbEl = el('smFb');
     var current = makeMathStart(cfg, rnd, isPractice);
-    var buf = '', entries = [], finished = false, clock = null, locked = false;
+    var buf = '', entries = [], finished = false, clock = null, locked = false, shownAt = now();
     var left = isPractice ? cfg.practiceTrials : Infinity;
 
     function draw() {
@@ -1341,7 +1399,9 @@
       if (finished || locked || !buf.length) return;
       var entered = parseInt(buf, 10);
       var expected = current - cfg.step;
-      entries.push({ expected: expected, entered: entered });
+      var mrt = now() - shownAt;
+      entries.push({ expected: expected, entered: entered, rt: mrt });
+      if (!isPractice) rawPush('math', [rawRel(), current, entered, entered === expected ? 1 : 0, r1(mrt)]);
       var ok = entered === expected;
       // 間違えても止めない。入力した数から、さらに3を引く連鎖として続ける
       current = entered;
@@ -1354,6 +1414,7 @@
         fbEl.textContent = '';
         if (current <= cfg.step) current = makeMathStart(cfg, rnd, isPractice);   // 底をついたら引き直す
         draw();
+        shownAt = now();
         left--;
         if (left <= 0) end();
       }, cfg.feedbackMs);
@@ -1424,6 +1485,7 @@
       date: session.dateStr,
       metrics: session.metrics,
       skipped: session.skipped.slice(),
+      raw: rawFinish(session.raw),
       note: ''
     };
     sessions.push(rec);
@@ -1467,7 +1529,9 @@
       prevIndices: prevIndices,
       prevTotal: prevTotal,
       sameSet: !!sameSet,
-      next: nextMeasure(dates.slice(0, idx + 1), DATA.schedule, sc.baselineWindowDays)
+      next: nextMeasure(dates.slice(0, idx + 1), DATA.schedule, sc.baselineWindowDays),
+      prevVas: idx > 0 && sessions[idx - 1].metrics ? sessions[idx - 1].metrics.vas || null : null,
+      baseVas: vasBaseRaw(sessions, flags)
     };
   }
 
@@ -1479,16 +1543,49 @@
     return '<span class="delta">' + esc(label) + '<b class="' + cls + ' tnum">' + sign + v + '</b></span>';
   }
 
+  /* コンディションの4項目を、つまみに置いた数字のまま並べる。per の無い記録は空 */
+  function vasRawList(m) {
+    var L = DATA.result.metricLabels, out = [];
+    if (!m || !m.per) return out;
+    var items = taskDef('vas').items;
+    for (var i = 0; i < items.length; i++) {
+      var p = m.per[items[i].id];
+      if (!p || typeof p.raw !== 'number' || isNaN(p.raw)) continue;
+      out.push({ id: items[i].id, label: L['vas_' + items[i].id] || items[i].label, raw: Math.round(p.raw) });
+    }
+    return out;
+  }
+  /* 基準にした回の、4項目それぞれの平均（項目ごと。4項目をまとめた平均ではない） */
+  function vasBaseRaw(sessions, flags) {
+    var sum = {}, n = {};
+    for (var i = 0; i < sessions.length; i++) {
+      if (!flags[i]) continue;
+      vasRawList(sessions[i].metrics ? sessions[i].metrics.vas : null).forEach(function (r) {
+        sum[r.id] = (sum[r.id] || 0) + r.raw; n[r.id] = (n[r.id] || 0) + 1;
+      });
+    }
+    var out = {};
+    for (var k in sum) out[k] = sum[k] / n[k];
+    return out;
+  }
+  function signed(v) { v = round1(v); return (v > 0 ? '+' : '') + v; }
+
   function rawLinesFor(taskId, m) {
     var L = DATA.result.metricLabels, U = DATA.result.units, out = [];
     if (!m) return out;
-    if (taskId === 'vas') out.push([L.vas_mean, m.mean + ' ' + U.points]);
+    if (taskId === 'vas') {
+      // 4項目は平均せず、それぞれの値をそのまま出す（2026-12-16 先生の指示）。
+      // 疲労感は逆転させず、つまみに置いた数字のまま（高いほど疲れている）。
+      vasRawList(m).forEach(function (r) { out.push([r.label, r.raw + ' ' + U.points]); });
+    }
     if (taskId === 'rt') {
       out.push([L.rt_median, m.median + ' ' + U.ms]);
       out.push([L.rt_lapses, m.lapses + ' ' + U.times]);
       out.push([L.rt_trials, m.valid + ' ' + U.times]);
     }
     if (taskId === 'color') {
+      if (m.congruentMedian !== null && m.congruentMedian !== undefined) out.push([L.color_cong_median, m.congruentMedian + ' ' + U.ms]);
+      out.push([L.color_incong_median, m.incongruentMedian + ' ' + U.ms]);
       if (m.interference !== null) out.push([L.color_interference, m.interference + ' ' + U.ms]);
       out.push([L.color_accuracy, Math.round(m.accuracy * 100) + ' ' + U.percent]);
       out.push([L.color_trials, m.trials + ' ' + U.times]);
@@ -1496,6 +1593,7 @@
     if (taskId === 'math') {
       out.push([L.math_correct, m.correct + ' ' + U.times]);
       out.push([L.math_errors, m.errors + ' ' + U.times]);
+      if (typeof m.rtMedian === 'number') out.push([L.math_rt_median, m.rtMedian + ' ' + U.ms]);
     }
     return out;
   }
@@ -1505,7 +1603,9 @@
      どの課題も「右ほど得意」に向きをそろえる（反応時間は小さいほど右）。 */
   function fbMetricValue(item, m) {
     if (!m) return null;
-    var v = m[item.metric];
+    var v = /^per\./.test(item.metric || '')
+      ? (m.per && m.per[item.metric.slice(4)] ? m.per[item.metric.slice(4)].raw : null)
+      : m[item.metric];
     if (typeof v !== 'number' || isNaN(v)) return null;
     if (item.metric === 'accuracy') v = Math.round(v * 100);
     return v;
@@ -1641,6 +1741,21 @@
       var m = rec.metrics ? rec.metrics[id] : null;
       var skipped = (rec.skipped || []).indexOf(id) >= 0 || !m;
       var ix = a.indices[id];
+      if (id === 'vas' && !skipped && vasRawList(m).length) {
+        // 4項目を1つの数にまとめない。項目ごとに、今日の値・前回から・基準から（点の差）
+        var prevMap = {};
+        vasRawList(a.prevVas).forEach(function (r) { prevMap[r.id] = r.raw; });
+        var vl = vasRawList(m).map(function (r) {
+          var cmp = [];
+          if (a.order !== 1 && typeof prevMap[r.id] === 'number') cmp.push(R.vsPrevLabel + ' ' + signed(r.raw - prevMap[r.id]));
+          if (a.order !== 1 && !a.isBaseline && typeof a.baseVas[r.id] === 'number') cmp.push(R.vsBaseLabel + ' ' + signed(r.raw - a.baseVas[r.id]));
+          return esc(r.label) + ' <b>' + esc(String(r.raw)) + '</b> ' + esc(DATA.result.units.points) +
+            (cmp.length ? '（' + esc(cmp.join('・')) + '）' : '');
+        });
+        html += '<div class="score-row"><div class="score-name">' + esc(def.name) + '</div></div>';
+        html += '<div class="score-raw tnum">' + vl.join('<br>') + '</div>';
+        return;
+      }
       html += '<div class="score-row' + (skipped ? ' skipped' : '') + '">';
       html += '<div class="score-name">' + esc(def.name) + '</div>';
       if (skipped) {
@@ -1765,6 +1880,11 @@
         var m = rec.metrics ? rec.metrics[id] : null;
         var skipped = (rec.skipped || []).indexOf(id) >= 0 || !m;
         if (skipped) { lines.push('  ' + taskDef(id).name + ': ' + R.skippedLabel); continue; }
+        if (id === 'vas') {
+          var vr = rawLinesFor(id, m).map(function (kv) { return kv[0] + ' ' + kv[1]; }).join(' / ');
+          lines.push('  ' + taskDef(id).name + ': ' + (vr || '—'));
+          continue;
+        }
         var v = (k === 0 || typeof ix[id] !== 'number') ? '—' : ix[id];
         var raw = rawLinesFor(id, m).map(function (kv) { return kv[0] + ' ' + kv[1]; }).join(' / ');
         lines.push('  ' + taskDef(id).name + ': ' + v + (raw ? '（' + raw + '）' : ''));
@@ -1773,6 +1893,12 @@
       lines.push('');
     }
     lines.push(DATA.medicalNote);
+    // 生データ（解析用）。1回分ずつ1行の JSON。古い記録には無い
+    var rawLines = [];
+    for (var q = 0; q < sessions.length; q++) {
+      if (sessions[q].raw) rawLines.push(JSON.stringify({ date: sessions[q].date, raw: sessions[q].raw }));
+    }
+    if (rawLines.length) { lines.push(''); lines.push(H.exportRawHeading || '生データ'); lines = lines.concat(rawLines); }
     return lines.join('\n');
   }
 
