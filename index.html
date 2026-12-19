@@ -6,186 +6,331 @@
 <!-- 起動前のプレースホルダ。実際のアプリ名は appName.title から入れ替える -->
 <title>Breath Code</title>
 <style>
+  /* =====================================================================
+     Breath Code ブレインチェック v2.4 の見た目（2026-12-05）
+     受講生ホーム（home-site/template_home.html）の配色にそろえた。
+       文字・見出し #14264a（紺）／強調 #1d4f91／地 #edf5ee／カード #fbfdfb／線 #c5d8c8
+     書体は BIZ UDPGothic を第一候補（入っていない端末ではヒラギノ等に落ちる）。本文18px。
+
+     ★ 測定中の画面について（ここは動かさない）
+       刺激と、反応を受け取る場所（反応スピードの枠と四角、色よみの文字と4つのボタン、
+       引き算の数字とテンキー、コンディションVASのつまみ、残り時間）は、
+       v2.3 と同じ寸法・同じ書体・同じ色のまま固定している（下の「測定の枠」区間）。
+       色は --m-* の変数に v2.3 の値を写して使う。ライト／ダークの切り替えも v2.3 と同じ条件。
+       測定中（body.in-task）は、上の見出しと課題名の寸法・本文の幅も v2.3 にそろえ、
+       刺激が画面のどこに出るかも変わらないようにしている。
+       JS の中の変数名（--teal / --teal-deep / --muted）は JS が直接参照しているので名前は残し、値だけ紺系に替えた。
+     ===================================================================== */
+
   :root {
-    --bg: #FAFBF9;
-    --bg-2: #F1F3EE;
-    --card: #FFFFFF;
-    --ink: #1F2B29;
-    --ink-soft: #45524F;
-    --muted: #7C8884;
-    --teal: #2E7D74;
-    --teal-deep: #1F5A53;
-    --amber: #B07C3F;
-    --gold: #C9A227;
-    --rule: #E3E7E2;
-    --warn: #B0432F;
-    --warn-bg: #FBECE8;
-    --ring-bg: #ECEFEA;
-    --shadow: 0 10px 40px rgba(31,43,41,.10);
+    /* --- 画面全体（紺と薄いグリーン） --- */
+    --bg: #edf5ee;
+    --bg-2: #e3eee5;
+    --card: #fbfdfb;
+    --ink: #14264a;
+    --ink-soft: #24365c;
+    --muted: #55607a;
+    --teal: #1d4f91;        /* 強調（名前は v2.3 のまま。JS が参照している） */
+    --teal-deep: #14264a;   /* 見出し */
+    --amber: #8a5a1c;       /* 「前回から」が下がったとき・基準の印。赤にはしない */
+    --gold: #1d4f91;
+    --rule: #c5d8c8;
+    --warn: #1d4f91;
+    --warn-bg: #dfe9f6;
+    --ring-bg: #dbe6de;
+    --band: #14264a;
+    --band-ink: #edf5ee;
+    --band-sub: #c9d2e6;
+    --btn-bg: #14264a;
+    --btn-ink: #fbfdfb;
+    --soft: #e3e8f2;
+    --shadow: 0 10px 40px rgba(20,38,74,.10);
+    --font-ui: "BIZ UDPGothic", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
+
+    /* --- 測定の枠（v2.3 の値をそのまま写す。変えない） --- */
+    --m-font: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif;
+    --m-bg: #FAFBF9;
+    --m-card: #FFFFFF;
+    --m-ink: #1F2B29;
+    --m-muted: #7C8884;
+    --m-teal: #2E7D74;
+    --m-teal-deep: #1F5A53;
+    --m-amber: #B07C3F;
+    --m-rule: #E3E7E2;
+    --m-warn: #B0432F;
+    --m-ring-bg: #ECEFEA;
   }
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
-      --bg: #12201D; --bg-2: #182722; --card: #1B2926;
-      --ink: #EAF0EC; --ink-soft: #C3CDC8; --muted: #8B9895;
-      --teal: #4FB3A6; --teal-deep: #2E7D74; --amber: #D9A868; --gold: #D8BE64;
-      --rule: #2A3733; --warn: #E2836B; --warn-bg: #2C201C;
-      --ring-bg: #1F2E2A; --shadow: 0 10px 40px rgba(0,0,0,.35);
+      --bg: #0e1a2c; --bg-2: #13223a; --card: #172741;
+      --ink: #e8eef8; --ink-soft: #c9d4e6; --muted: #9aa8c2;
+      --teal: #8fb6ea; --teal-deep: #dbe6f7; --amber: #e0b77a; --gold: #8fb6ea;
+      --rule: #2b3d5c; --warn: #8fb6ea; --warn-bg: #1b2f52; --ring-bg: #22324f;
+      --band: #1b2f52; --band-ink: #e8eef8; --band-sub: #b5c3dc;
+      --btn-bg: #8fb6ea; --btn-ink: #0e1a2c; --soft: #22324f;
+      --shadow: 0 10px 40px rgba(0,0,0,.35);
+      --m-bg: #12201D; --m-card: #1B2926; --m-ink: #EAF0EC; --m-muted: #8B9895;
+      --m-teal: #4FB3A6; --m-teal-deep: #2E7D74; --m-amber: #D9A868;
+      --m-rule: #2A3733; --m-warn: #E2836B; --m-ring-bg: #1F2E2A;
     }
   }
   :root[data-theme="dark"] {
-    --bg: #12201D; --bg-2: #182722; --card: #1B2926;
-    --ink: #EAF0EC; --ink-soft: #C3CDC8; --muted: #8B9895;
-    --teal: #4FB3A6; --teal-deep: #2E7D74; --amber: #D9A868; --gold: #D8BE64;
-    --rule: #2A3733; --warn: #E2836B; --warn-bg: #2C201C;
-    --ring-bg: #1F2E2A; --shadow: 0 10px 40px rgba(0,0,0,.35);
+    --bg: #0e1a2c; --bg-2: #13223a; --card: #172741;
+    --ink: #e8eef8; --ink-soft: #c9d4e6; --muted: #9aa8c2;
+    --teal: #8fb6ea; --teal-deep: #dbe6f7; --amber: #e0b77a; --gold: #8fb6ea;
+    --rule: #2b3d5c; --warn: #8fb6ea; --warn-bg: #1b2f52; --ring-bg: #22324f;
+    --band: #1b2f52; --band-ink: #e8eef8; --band-sub: #b5c3dc;
+    --btn-bg: #8fb6ea; --btn-ink: #0e1a2c; --soft: #22324f;
+    --shadow: 0 10px 40px rgba(0,0,0,.35);
+    --m-bg: #12201D; --m-card: #1B2926; --m-ink: #EAF0EC; --m-muted: #8B9895;
+    --m-teal: #4FB3A6; --m-teal-deep: #2E7D74; --m-amber: #D9A868;
+    --m-rule: #2A3733; --m-warn: #E2836B; --m-ring-bg: #1F2E2A;
   }
   :root[data-theme="light"] {
-    --bg: #FAFBF9; --bg-2: #F1F3EE; --card: #FFFFFF;
-    --ink: #1F2B29; --ink-soft: #45524F; --muted: #7C8884;
-    --teal: #2E7D74; --teal-deep: #1F5A53; --amber: #B07C3F; --gold: #C9A227;
-    --rule: #E3E7E2; --warn: #B0432F; --warn-bg: #FBECE8;
-    --ring-bg: #ECEFEA; --shadow: 0 10px 40px rgba(31,43,41,.10);
+    --bg: #edf5ee; --bg-2: #e3eee5; --card: #fbfdfb;
+    --ink: #14264a; --ink-soft: #24365c; --muted: #55607a;
+    --teal: #1d4f91; --teal-deep: #14264a; --amber: #8a5a1c; --gold: #1d4f91;
+    --rule: #c5d8c8; --warn: #1d4f91; --warn-bg: #dfe9f6; --ring-bg: #dbe6de;
+    --band: #14264a; --band-ink: #edf5ee; --band-sub: #c9d2e6;
+    --btn-bg: #14264a; --btn-ink: #fbfdfb; --soft: #e3e8f2;
+    --shadow: 0 10px 40px rgba(20,38,74,.10);
+    --m-bg: #FAFBF9; --m-card: #FFFFFF; --m-ink: #1F2B29; --m-muted: #7C8884;
+    --m-teal: #2E7D74; --m-teal-deep: #1F5A53; --m-amber: #B07C3F;
+    --m-rule: #E3E7E2; --m-warn: #B0432F; --m-ring-bg: #ECEFEA;
   }
 
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html, body { margin: 0; padding: 0; }
   body {
     background: var(--bg); color: var(--ink);
-    font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif;
+    font-family: var(--font-ui);
+    font-size: 18px;
     line-height: 1.8; -webkit-font-smoothing: antialiased;
-    max-width: 560px; margin: 0 auto; min-height: 100vh;
-    padding-bottom: 88px;
+    max-width: 640px; margin: 0 auto; min-height: 100vh;
+    padding-bottom: 104px;
   }
-  body.in-task { padding-bottom: 20px; }
+  /* 測定中は v2.3 と同じ幅・同じ地の文字の大きさ・同じ地の色に戻す
+     （刺激とボタンの大きさと位置を変えないため。地の色は、つまみの線や枠の見え方が v2.3 と同じになるように） */
+  body.in-task { max-width: 560px; padding-bottom: 20px; font-size: 16px; background: var(--m-bg); }
   .hidden { display: none !important; }
-  /* 数字はすべて等幅（tabular-nums） */
   .num, .tnum { font-variant-numeric: tabular-nums; font-feature-settings: "tnum" 1; }
 
-  header { padding: 20px 20px 8px; display: flex; align-items: center; justify-content: space-between; }
-  header .brand { font-size: 11px; letter-spacing: .06em; color: var(--teal); font-weight: 700; }
-  header .brand .ttl { display: block; font-size: 17px; color: var(--ink); letter-spacing: .02em; margin-top: 2px; font-weight: 700; }
-  header .brand .sub { display: block; font-size: 12px; color: var(--muted); font-weight: 400; margin-top: 2px; line-height: 1.6; }
-  header .theme { border: 1px solid var(--rule); background: var(--card); color: var(--ink-soft);
-    width: 38px; height: 38px; border-radius: 999px; font-size: 16px; cursor: pointer; flex-shrink: 0; }
+  button:focus-visible, textarea:focus-visible, input:focus-visible, [tabindex]:focus-visible {
+    outline: 4px solid var(--teal); outline-offset: 2px;
+  }
 
-  .btn { border: none; border-radius: 12px; padding: 13px 22px; font-size: 15px; font-weight: 700; cursor: pointer; letter-spacing: .02em; font-family: inherit; }
-  .btn-primary { background: var(--teal); color: #fff; }
-  .btn-ghost { background: var(--card); color: var(--ink-soft); border: 1px solid var(--rule); }
-  .btn-block { display: block; width: calc(100% - 40px); margin: 16px 20px; }
+  /* ===== 上の帯（紺） ===== */
+  header { margin: 16px 20px 0; padding: 16px 18px; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    background: var(--band); color: var(--band-ink); border-radius: 14px; }
+  header .brand { font-size: 13px; letter-spacing: .12em; color: var(--band-sub); font-weight: 700; line-height: 1.5; }
+  header .brand .ttl { display: block; font-size: 22px; color: var(--band-ink); letter-spacing: .02em; margin-top: 4px; font-weight: 700; line-height: 1.4; }
+  header .brand .sub { display: block; font-size: 15px; color: var(--band-sub); font-weight: 400; letter-spacing: 0; margin-top: 4px; line-height: 1.6; }
+  header .theme { border: 2px solid var(--band-sub); background: transparent; color: var(--band-ink);
+    width: 48px; height: 48px; border-radius: 999px; font-size: 18px; cursor: pointer; flex-shrink: 0; font-family: inherit; }
+
+  /* 測定中の上の見出しは、v2.3 と同じ寸法（刺激の位置を変えないため）。色だけ紺 */
+  body.in-task header { margin: 0; padding: 20px 20px 8px; background: none; border-radius: 0; color: var(--ink); gap: 0;
+    font-family: var(--m-font); }
+  body.in-task header .brand { font-size: 11px; letter-spacing: .06em; color: var(--teal); line-height: 1.8; }
+  body.in-task header .brand .ttl { font-size: 17px; color: var(--ink); margin-top: 2px; line-height: 1.8; }
+  body.in-task header .brand .sub { font-size: 12px; color: var(--muted); margin-top: 2px; line-height: 1.6; letter-spacing: .06em; }
+  /* v2.3 は 38×38 指定に min-height 44px が後から掛かって 38×44 になっていた。それに合わせる */
+  body.in-task header .theme { border: 1px solid var(--rule); background: var(--card); color: var(--ink-soft);
+    width: 38px; height: 38px; font-size: 16px; min-height: 44px; }
+
+  /* ===== ボタン（大きく押しやすく） ===== */
+  header .theme { min-height: 48px; }
+  .btn { border: 2px solid var(--btn-bg); border-radius: 12px; padding: 12px 22px; font-size: 18px; font-weight: 700; cursor: pointer;
+    letter-spacing: .02em; font-family: inherit; min-height: 56px; line-height: 1.5; }
+  .btn-primary { background: var(--btn-bg); color: var(--btn-ink); }
+  .btn-ghost { background: var(--card); color: var(--teal-deep); border-color: var(--teal-deep); }
+  .btn-block { display: block; width: calc(100% - 40px); margin: 18px 20px; }
   .btn:disabled { opacity: .45; cursor: default; }
 
-  .card { background: var(--card); border: 1px solid var(--rule); border-radius: 14px; padding: 18px 20px; margin: 16px 20px; }
-  .card h3 { font-size: 14px; font-weight: 800; color: var(--teal-deep); margin: 0 0 10px; letter-spacing: .02em; }
-  .card p { margin: 0 0 12px; font-size: 13.8px; line-height: 1.95; color: var(--ink-soft); }
+  /* ===== カードと文 ===== */
+  .card { background: var(--card); border: 1px solid var(--rule); border-radius: 14px; padding: 20px; margin: 16px 20px; }
+  .card h3 { font-size: 20px; font-weight: 700; color: var(--teal-deep); margin: 0 0 10px; letter-spacing: .02em; line-height: 1.5; }
+  .card p { margin: 0 0 12px; font-size: 17px; line-height: 1.85; color: var(--ink-soft); }
   .card p:last-child { margin-bottom: 0; }
-  .card ul { margin: 0; padding-left: 20px; }
-  .card li { font-size: 13.6px; line-height: 1.9; color: var(--ink-soft); margin-bottom: 9px; }
+  .card ul { margin: 0; padding-left: 22px; }
+  .card li { font-size: 17px; line-height: 1.85; color: var(--ink-soft); margin-bottom: 10px; }
   .card li:last-child { margin-bottom: 0; }
+  .card li::marker { color: var(--teal); }
 
-  .disclaimer { background: var(--warn-bg); border: 1px solid var(--warn); color: var(--ink);
-    border-radius: 12px; padding: 12px 16px; font-size: 13px; line-height: 1.75; margin: 16px 20px 0; font-weight: 700; }
-  .note { margin: 14px 20px 0; font-size: 12.5px; color: var(--muted); line-height: 1.85; }
-  .section-title { font-size: 12px; font-weight: 700; color: var(--teal); letter-spacing: .08em; margin: 24px 20px 0; }
+  /* 医療機器でない旨など。赤い警告ではなく、受講生ホームの「お知らせ」と同じ形 */
+  .disclaimer { background: var(--warn-bg); border: none; border-left: 6px solid var(--warn); color: var(--ink);
+    border-radius: 8px; padding: 14px 16px; font-size: 16px; line-height: 1.8; margin: 18px 20px 0; font-weight: 700; }
+  .note { margin: 14px 20px 0; font-size: 16px; color: var(--muted); line-height: 1.8; }
+  .section-title { font-size: 22px; font-weight: 700; color: var(--teal-deep); letter-spacing: .02em; margin: 26px 20px 0; line-height: 1.5; }
   .view.hidden { display: none; }
   .tab-panel { display: none; }
   .tab-panel.active { display: block; }
 
   /* ===== タブバー ===== */
-  .tabbar { position: fixed; left: 0; right: 0; bottom: 0; background: var(--card); border-top: 1px solid var(--rule);
-    display: flex; max-width: 560px; margin: 0 auto; z-index: 40; }
-  .tabbar button { flex: 1; background: none; border: none; color: var(--muted); font-size: 12px; font-weight: 700;
-    padding: 12px 4px calc(12px + env(safe-area-inset-bottom, 0px)); cursor: pointer; font-family: inherit; }
-  .tabbar button.on { color: var(--teal); }
+  .tabbar { position: fixed; left: 0; right: 0; bottom: 0; background: var(--card); border-top: 2px solid var(--rule);
+    display: flex; max-width: 640px; margin: 0 auto; z-index: 40; }
+  .tabbar button { flex: 1; background: none; border: none; color: var(--muted); font-size: 16px; font-weight: 700; line-height: 1.4;
+    min-height: 64px; padding: 12px 4px calc(12px + env(safe-area-inset-bottom, 0px)); cursor: pointer; font-family: inherit;
+    border-top: 4px solid transparent; margin-top: -2px; }
+  .tabbar button.on { color: var(--teal-deep); background: var(--soft); border-top-color: var(--teal-deep); }
 
-  /* ===== 課題の共通枠 ===== */
-  .task-head { padding: 18px 20px 0; }
+  /* ===== 課題の共通枠（測定中に出る見出し。寸法は v2.3 のまま） ===== */
+  .task-head { padding: 18px 20px 0; font-family: var(--m-font); }
   .task-step { font-size: 11px; letter-spacing: .12em; color: var(--teal); font-weight: 700; }
-  .task-name { font-size: 22px; font-weight: 800; margin: 4px 0 0; }
-  .task-phase { font-size: 12px; color: var(--amber); font-weight: 700; letter-spacing: .06em; margin-top: 2px; }
-  .task-remaining { font-size: 13px; color: var(--muted); text-align: center; margin: 10px 0 0; min-height: 20px; }
+  .task-name { font-size: 22px; font-weight: 800; margin: 4px 0 0; color: var(--ink); }
+  .task-phase { font-size: 12px; color: var(--teal); font-weight: 700; letter-spacing: .06em; margin-top: 2px; }
   .task-lines { padding: 0 20px; }
-  .task-lines p { font-size: 14.2px; line-height: 1.95; color: var(--ink-soft); margin: 12px 0 0; }
-  .countdown { text-align: center; font-size: 72px; font-weight: 800; color: var(--teal); padding: 80px 0; }
+  .task-lines p { font-size: 17px; line-height: 1.85; color: var(--ink-soft); margin: 12px 0 0; }
+  .countdown { text-align: center; font-size: 72px; font-weight: 800; color: var(--teal); padding: 80px 0; font-family: var(--m-font); }
+  #viewTask .card p { font-size: 17px; }
+  #viewTask .note { font-size: 16px; }
+  .practice-word { margin: 10px 0 0; font-size: 18px; line-height: 1.7; color: var(--teal); font-weight: 700; }
 
-  /* ===== 1 コンディションVAS ===== */
-  .vas-item { margin: 22px 20px 0; }
+  /* =====================================================================
+     測定の枠（ここから下の「測定の枠ここまで」までは v2.3 の規則を写したもの。
+     色は --m-*、書体は --m-font、地の大きさは 16px に固定。変えない）
+     ===================================================================== */
+  .task-remaining { font-size: 13px; color: var(--m-muted); text-align: center; margin: 10px 0 0; min-height: 20px;
+    font-family: var(--m-font); line-height: 1.8; }
+
+  /* 1 コンディションVAS（つまみと両端の言葉） */
+  .vas-item { margin: 22px 20px 0; font-family: var(--m-font); font-size: 16px; line-height: 1.8; color: var(--m-ink); }
   .vas-label { font-size: 15px; font-weight: 700; display: flex; justify-content: space-between; align-items: baseline; }
-  .vas-value { font-size: 17px; color: var(--teal); font-weight: 800; }
-  .vas-ends { display: flex; justify-content: space-between; font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+  .vas-value { font-size: 17px; color: var(--m-teal); font-weight: 800; }
+  .vas-ends { display: flex; justify-content: space-between; font-size: 11.5px; color: var(--m-muted); margin-top: 2px; }
   input[type="range"] { -webkit-appearance: none; appearance: none; width: 100%; height: 30px; background: none; margin: 4px 0 0; }
-  input[type="range"]::-webkit-slider-runnable-track { height: 6px; border-radius: 999px; background: var(--ring-bg); }
+  input[type="range"]::-webkit-slider-runnable-track { height: 6px; border-radius: 999px; background: var(--m-ring-bg); }
   input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 28px; height: 28px; border-radius: 50%;
-    background: var(--teal); border: 3px solid var(--card); box-shadow: 0 1px 6px rgba(0,0,0,.2); margin-top: -11px; }
-  input[type="range"]::-moz-range-track { height: 6px; border-radius: 999px; background: var(--ring-bg); }
-  input[type="range"]::-moz-range-thumb { width: 24px; height: 24px; border-radius: 50%; background: var(--teal); border: 3px solid var(--card); }
-  .vas-item.untouched input[type="range"]::-webkit-slider-thumb { background: var(--muted); }
-  .vas-item.untouched input[type="range"]::-moz-range-thumb { background: var(--muted); }
+    background: var(--m-teal); border: 3px solid var(--m-card); box-shadow: 0 1px 6px rgba(0,0,0,.2); margin-top: -11px; }
+  input[type="range"]::-moz-range-track { height: 6px; border-radius: 999px; background: var(--m-ring-bg); }
+  input[type="range"]::-moz-range-thumb { width: 24px; height: 24px; border-radius: 50%; background: var(--m-teal); border: 3px solid var(--m-card); }
+  .vas-item.untouched input[type="range"]::-webkit-slider-thumb { background: var(--m-muted); }
+  .vas-item.untouched input[type="range"]::-moz-range-thumb { background: var(--m-muted); }
 
-  /* ===== 2 反応スピード ===== */
+  /* 2 反応スピード */
   .rt-stage { position: relative; margin: 16px 20px 0; height: 300px; border-radius: 16px;
-    background: var(--card); border: 1px solid var(--rule); display: flex; align-items: center; justify-content: center;
-    cursor: pointer; user-select: none; touch-action: manipulation; overflow: hidden; }
-  .rt-stage .rt-hint { color: var(--muted); font-size: 15px; font-weight: 700; letter-spacing: .1em; }
-  .rt-box { display: none; width: 190px; height: 130px; border-radius: 14px; background: var(--teal); color: #fff;
+    background: var(--m-card); border: 1px solid var(--m-rule); display: flex; align-items: center; justify-content: center;
+    cursor: pointer; user-select: none; touch-action: manipulation; overflow: hidden;
+    font-family: var(--m-font); font-size: 16px; line-height: 1.8; color: var(--m-ink); }
+  .rt-stage .rt-hint { color: var(--m-muted); font-size: 15px; font-weight: 700; letter-spacing: .1em; }
+  .rt-box { display: none; width: 190px; height: 130px; border-radius: 14px; background: var(--m-teal); color: #fff;
     align-items: center; justify-content: center; font-size: 34px; font-weight: 800; }
   .rt-stage.on .rt-hint { display: none; }
   .rt-stage.on .rt-box { display: flex; }
   .rt-stage.fb .rt-hint { display: none; }
-  .rt-fb { display: none; font-size: 20px; font-weight: 800; color: var(--amber); text-align: center; line-height: 1.6; }
+  .rt-fb { display: none; font-size: 20px; font-weight: 800; color: var(--m-amber); text-align: center; line-height: 1.6; }
   .rt-stage.fb .rt-fb { display: block; }
   .rt-stage.fb .rt-box { display: none; }
-  .rt-fb .rt-fb-ms { display: block; font-size: 32px; color: var(--teal-deep); }
+  .rt-fb .rt-fb-ms { display: block; font-size: 32px; color: var(--m-teal-deep); }
 
-  /* ===== 3 色よみチャレンジ ===== */
-  .cw-stage { margin: 16px 20px 0; height: 170px; border-radius: 16px; background: var(--card); border: 1px solid var(--rule);
-    display: flex; align-items: center; justify-content: center; }
+  /* 3 色よみチャレンジ（文字の色は JS がデータの ink から直接入れる） */
+  .cw-stage { margin: 16px 20px 0; height: 170px; border-radius: 16px; background: var(--m-card); border: 1px solid var(--m-rule);
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--m-font); font-size: 16px; line-height: 1.8; color: var(--m-ink); }
   .cw-word { font-size: 52px; font-weight: 800; letter-spacing: .08em; opacity: 0; }
   .cw-word.on { opacity: 1; }
   .cw-fb { font-size: 44px; font-weight: 800; }
-  .cw-fb.ok { color: var(--teal); }
-  .cw-fb.ng { color: var(--warn); }
-  .cw-keys { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 14px 20px 0; }
-  .cw-keys button { border: 1px solid var(--rule); background: var(--card); color: var(--ink); border-radius: 12px;
-    padding: 20px 6px; font-size: 18px; font-weight: 800; cursor: pointer; font-family: inherit; touch-action: manipulation; }
-  .cw-keys button:active { background: var(--ring-bg); }
+  .cw-fb.ok { color: var(--m-teal); }
+  .cw-fb.ng { color: var(--m-warn); }
+  .cw-keys { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 14px 20px 0; font-size: 16px; line-height: 1.8;
+    font-family: var(--m-font); color: var(--m-ink); }
+  .cw-keys button { border: 1px solid var(--m-rule); background: var(--m-card); color: var(--m-ink); border-radius: 12px;
+    padding: 20px 6px; font-size: 18px; font-weight: 800; cursor: pointer; font-family: var(--m-font); line-height: normal;
+    touch-action: manipulation; letter-spacing: normal; }
+  .cw-keys button:active { background: var(--m-ring-bg); }
 
-  /* ===== 4 引き算マラソン ===== */
-  .sm-stage { margin: 16px 20px 0; padding: 18px 20px; border-radius: 16px; background: var(--card); border: 1px solid var(--rule); text-align: center; }
-  .sm-prompt { font-size: 15px; color: var(--muted); }
-  .sm-current { font-size: 40px; font-weight: 800; color: var(--ink); line-height: 1.2; }
-  .sm-input { font-size: 34px; font-weight: 800; color: var(--teal); min-height: 48px; letter-spacing: .08em; }
-  .sm-input .caret { color: var(--muted); font-weight: 400; }
+  /* 4 引き算マラソン */
+  .sm-stage { margin: 16px 20px 0; padding: 18px 20px; border-radius: 16px; background: var(--m-card); border: 1px solid var(--m-rule);
+    text-align: center; font-family: var(--m-font); font-size: 16px; line-height: 1.8; color: var(--m-ink); }
+  .sm-prompt { font-size: 15px; color: var(--m-muted); }
+  .sm-current { font-size: 40px; font-weight: 800; color: var(--m-ink); line-height: 1.2; }
+  .sm-input { font-size: 34px; font-weight: 800; color: var(--m-teal); min-height: 48px; letter-spacing: .08em; }
+  .sm-input .caret { color: var(--m-muted); font-weight: 400; }
   .sm-fb { min-height: 24px; font-size: 20px; font-weight: 800; }
-  .sm-fb.ok { color: var(--teal); }
-  .sm-fb.ng { color: var(--warn); }
-  .sm-keys { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; margin: 14px 20px 0; }
-  .sm-keys button { border: 1px solid var(--rule); background: var(--card); color: var(--ink); border-radius: 12px;
-    padding: 16px 0; font-size: 22px; font-weight: 800; cursor: pointer; font-family: inherit;
-    font-variant-numeric: tabular-nums; touch-action: manipulation; }
+  .sm-fb.ok { color: var(--m-teal); }
+  .sm-fb.ng { color: var(--m-warn); }
+  .sm-keys { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; margin: 14px 20px 0; font-size: 16px; line-height: 1.8;
+    font-family: var(--m-font); color: var(--m-ink); }
+  .sm-keys button { border: 1px solid var(--m-rule); background: var(--m-card); color: var(--m-ink); border-radius: 12px;
+    padding: 16px 0; font-size: 22px; font-weight: 800; cursor: pointer; font-family: var(--m-font); line-height: normal;
+    font-variant-numeric: tabular-nums; touch-action: manipulation; letter-spacing: normal; }
   .sm-keys button.wide { grid-column: span 1; font-size: 15px; }
-  .sm-keys button:active { background: var(--ring-bg); }
+  .sm-keys button:active { background: var(--m-ring-bg); }
+  /* ===================== 測定の枠ここまで ===================== */
+
+  /* 測定中の「やめる」。刺激の下に出るので目立たせすぎない。押せる高さは44px */
+  .quit-link { display: block; margin: 22px auto 8px; background: none; border: none; color: var(--muted);
+    font-size: 15px; cursor: pointer; font-family: inherit; text-decoration: underline; text-underline-offset: 4px;
+    min-height: 44px; padding: 10px 16px; }
 
   /* ===== 結果 ===== */
-  .total-wrap { text-align: center; margin: 18px 20px 0; padding: 22px 20px; background: var(--card);
-    border: 1px solid var(--rule); border-radius: 16px; }
-  .total-label { font-size: 12px; letter-spacing: .1em; color: var(--teal); font-weight: 700; }
-  .total-num { font-size: 60px; font-weight: 800; color: var(--ink); line-height: 1.1; }
-  .total-base { font-size: 20px; font-weight: 800; color: var(--teal-deep); line-height: 1.4; }
-  .delta-row { display: flex; justify-content: center; gap: 18px; margin-top: 6px; flex-wrap: wrap; }
-  .delta { font-size: 13px; color: var(--muted); }
-  .delta b { font-size: 16px; margin-left: 4px; }
+  .total-wrap { text-align: center; margin: 18px 20px 0; padding: 24px 20px; background: var(--card);
+    border: 2px solid var(--teal-deep); border-radius: 16px; }
+  .total-label { font-size: 16px; letter-spacing: .08em; color: var(--teal); font-weight: 700; }
+  .total-num { font-size: 64px; font-weight: 800; color: var(--teal-deep); line-height: 1.1; }
+  .total-base { font-size: 28px; font-weight: 800; color: var(--teal-deep); line-height: 1.4; }
+  .delta-row { display: flex; justify-content: center; gap: 10px 22px; margin-top: 10px; flex-wrap: wrap; }
+  .delta { font-size: 16px; color: var(--muted); }
+  .delta b { font-size: 20px; margin-left: 6px; }
   .delta b.up { color: var(--teal); }
   .delta b.down { color: var(--amber); }
   .delta b.flat { color: var(--muted); }
 
-  .score-row { display: flex; align-items: center; gap: 12px; margin-top: 14px; }
+  .score-row { display: flex; align-items: center; gap: 12px; margin-top: 18px; }
   .score-row:first-of-type { margin-top: 0; }
-  .score-name { flex: 0 0 96px; font-size: 13px; font-weight: 700; color: var(--ink); line-height: 1.4; }
-  .score-bar { flex: 1; height: 10px; border-radius: 999px; background: var(--ring-bg); position: relative; overflow: hidden; }
+  .score-name { flex: 0 0 112px; font-size: 16px; font-weight: 700; color: var(--ink); line-height: 1.4; }
+  .score-bar { flex: 1; height: 12px; border-radius: 999px; background: var(--ring-bg); position: relative; overflow: hidden; }
   .score-bar i { position: absolute; top: 0; bottom: 0; background: var(--teal); border-radius: 999px; }
-  .score-bar .base-mark { position: absolute; top: -3px; bottom: -3px; width: 2px; background: var(--muted); opacity: .7; }
-  .score-val { flex: 0 0 62px; text-align: right; font-size: 16px; font-weight: 800; color: var(--ink); }
-  .score-val small { display: block; font-size: 11.5px; font-weight: 700; color: var(--muted); }
+  .score-bar .base-mark { position: absolute; top: -3px; bottom: -3px; width: 2px; background: var(--teal-deep); opacity: .7; }
+  .score-val { flex: 0 0 66px; text-align: right; font-size: 20px; font-weight: 800; color: var(--ink); line-height: 1.3; }
+  .score-val small { display: block; font-size: 13px; font-weight: 700; color: var(--muted); }
+  .score-raw { margin: 6px 0 0 124px; font-size: 14.5px; color: var(--muted); line-height: 1.8; }
+  .score-row.skipped .score-val { color: var(--muted); font-size: 15px; font-weight: 700; }
+
+  .kv { display: flex; justify-content: space-between; gap: 12px; font-size: 16px; color: var(--ink-soft);
+    padding: 8px 0; border-bottom: 1px dashed var(--rule); }
+  .kv:last-child { border-bottom: none; }
+  .kv b { font-weight: 800; color: var(--ink); }
+
+  .next-date { font-size: 24px; font-weight: 800; color: var(--teal-deep); }
+  .past-note { margin: 10px 0 14px; padding: 12px 14px; border-left: 4px solid var(--teal);
+    background: var(--soft); border-radius: 0 10px 10px 0;
+    font-size: 17px; line-height: 1.8; color: var(--ink); }
+  .past-note cite { display: block; margin-top: 7px; font-style: normal; font-size: 14px; color: var(--muted); }
+  textarea { width: 100%; border: 2px solid var(--rule); border-radius: 12px; padding: 12px; font-size: 17px;
+    color: var(--ink); background: var(--card); font-family: inherit; line-height: 1.8; min-height: 110px; resize: vertical; }
+
+  /* ===== これまで ===== */
+  .chart { margin: 16px 20px 0; background: var(--card); border: 1px solid var(--rule); border-radius: 14px; padding: 14px; }
+  .chart svg { display: block; width: 100%; height: 160px; }
+  /* 書き留めたことの一覧（v2.3 では左右の余白がなく画面の端についていた） */
+  #histNotes { padding: 0 20px; }
+  #histNotes .section-title { margin-left: 0; margin-right: 0; }
+  #histNotes .note { margin-right: 0; }
+  .hist-item { margin: 12px 20px 0; padding: 16px 18px; background: var(--card); border: 1px solid var(--rule); border-radius: 14px; min-height: 56px; }
+  .hist-top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+  .hist-date { font-size: 17px; font-weight: 700; color: var(--ink); }
+  .hist-total { font-size: 22px; font-weight: 800; color: var(--teal-deep); }
+  .hist-tag { font-size: 14px; font-weight: 700; color: var(--teal); border: 1px solid var(--teal); border-radius: 999px; padding: 1px 10px; }
+  .hist-note { font-size: 15.5px; color: var(--muted); line-height: 1.8; margin-top: 6px; white-space: pre-wrap; }
+  .empty-note { color: var(--muted); font-size: 16px; text-align: center; padding: 26px 20px; }
+  .danger-link { display: block; width: calc(100% - 40px); margin: 28px 20px 34px; background: none;
+    border: 1px solid var(--rule); color: var(--muted); padding: 12px 14px; border-radius: 12px; font-size: 15px;
+    cursor: pointer; text-align: center; font-family: inherit; min-height: 48px; }
+
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+
+  /* スマホの細い幅では、生の数値を課題名の下まで広げる */
+  @media (max-width: 440px) {
+    .score-name { flex-basis: 96px; }
+    .score-raw { margin-left: 0; }
+    header .brand .ttl { font-size: 20px; }
+  }
+  /* パソコンの広い画面では、左右に少し余白をとる */
+  @media (min-width: 700px) {
+    body:not(.in-task) { padding-top: 12px; }
+  }
+  /* 2026-12-16 やめるを右上へ・目安の図と解説（v2.3 と同じ） */
   .fb-card h3, .fb-explain h3 { margin-bottom: 6px; }
   .fb-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; font-size: 12px; color: var(--muted); margin: 8px 0 4px; }
   .fb-key { display: inline-block; width: 14px; height: 10px; border-radius: 3px; margin-left: 6px; }
@@ -213,48 +358,26 @@
   .fb-papers-h { font-size: 12.5px; color: var(--muted); margin: 8px 0 2px; }
   .fb-papers { margin: 0; padding-left: 1.2em; font-size: 12.5px; line-height: 1.75; color: var(--ink-soft); word-break: break-all; }
   .fb-papers a { color: var(--teal-deep); }
-  .score-raw { margin: 6px 0 0 108px; font-size: 12px; color: var(--muted); line-height: 1.8; }
-  .score-row.skipped .score-val { color: var(--muted); font-size: 12.5px; font-weight: 700; }
-
-  .kv { display: flex; justify-content: space-between; gap: 12px; font-size: 13.2px; color: var(--ink-soft);
-    padding: 7px 0; border-bottom: 1px dashed var(--rule); }
-  .kv:last-child { border-bottom: none; }
-  .kv b { font-weight: 800; color: var(--ink); }
-
-  .next-date { font-size: 22px; font-weight: 800; color: var(--teal-deep); }
-  .practice-word { margin: 9px 0 0; font-size: 15.5px; line-height: 1.7; color: var(--teal-deep); }
-  .past-note { margin: 10px 0 14px; padding: 11px 13px; border-left: 3px solid var(--teal);
-    background: var(--card-alt, rgba(46,125,116,.06)); border-radius: 0 10px 10px 0;
-    font-size: 15px; line-height: 1.75; }
-  .past-note cite { display: block; margin-top: 7px; font-style: normal;
-    font-size: 12px; color: var(--muted); }
-  textarea { width: 100%; border: 1px solid var(--rule); border-radius: 10px; padding: 11px; font-size: 14px;
-    color: var(--ink); background: var(--bg); font-family: inherit; line-height: 1.8; min-height: 92px; resize: vertical; }
-
-  /* ===== これまで ===== */
-  .chart { margin: 16px 20px 0; background: var(--card); border: 1px solid var(--rule); border-radius: 14px; padding: 14px; }
-  .chart svg { display: block; width: 100%; height: 150px; }
-  .hist-item { margin: 12px 20px 0; padding: 14px 16px; background: var(--card); border: 1px solid var(--rule); border-radius: 12px; }
-  .hist-top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
-  .hist-date { font-size: 13.5px; font-weight: 700; color: var(--ink); }
-  .hist-total { font-size: 18px; font-weight: 800; color: var(--teal-deep); }
-  .hist-tag { font-size: 11px; font-weight: 700; color: var(--amber); border: 1px solid var(--amber); border-radius: 999px; padding: 1px 8px; }
-  .hist-note { font-size: 12.5px; color: var(--muted); line-height: 1.8; margin-top: 6px; white-space: pre-wrap; }
-  .empty-note { color: var(--muted); font-size: 12.5px; text-align: center; padding: 26px 0; }
-  .danger-link { display: block; width: calc(100% - 40px); margin: 26px 20px 34px; background: none;
-    border: 1px solid var(--rule); color: var(--muted); padding: 10px 0; border-radius: 10px; font-size: 12.5px;
-    cursor: pointer; text-align: center; font-family: inherit; }
   .task-head { position: relative; }
   .quit-top { position: absolute; top: 12px; right: 14px; margin: 0 !important; padding: 6px 10px !important; }
-  .quit-link { display: block; margin: 22px auto 8px; background: none; border: none; color: var(--muted);
-    font-size: 12.5px; cursor: pointer; font-family: inherit; text-decoration: underline; text-underline-offset: 3px; }
+  /* テスト版（2026-12-18） */
+  .tr-card { display: block; width: calc(100% - 40px); margin: 12px 20px; padding: 16px 18px; text-align: left;
+    background: var(--card); border: 1px solid var(--rule); border-radius: 14px; font-family: inherit; color: var(--ink); cursor: pointer; }
+  .tr-card b { display: block; font-size: 18px; margin-bottom: 4px; }
+  .tr-card span { display: block; font-size: 14px; color: var(--ink-soft); line-height: 1.7; }
+  .tr-card em { display: block; font-style: normal; font-size: 13px; color: var(--muted); margin-top: 6px; }
+  .tr-card:active { border-color: var(--teal); }
+  .tr-elapsed { display: flex; justify-content: space-between; align-items: baseline; margin-top: 14px; }
+  .tr-elapsed b { font-size: 28px; }
+  .tr-task { font-weight: 700; margin: 0 0 8px; }
+  .tr-table { width: 100%; border-collapse: collapse; margin: 6px 0 12px; font-size: 15px; }
+  .tr-table th, .tr-table td { padding: 8px 4px; border-bottom: 1px solid var(--rule); text-align: right; }
+  .tr-table th:first-child { text-align: left; font-weight: 700; font-size: 13px; }
+  .tr-table tr:first-child th { font-size: 13px; color: var(--muted); }
+  .tr-up { color: var(--teal-deep); font-weight: 700; }
+  .tr-down { color: var(--muted); }
+  .tr-unit { font-weight: 400; color: var(--muted); }
 
-  @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
-
-  /* ---- usability-review 2026-09-05: 本文15px以上・タップ領域44px以上・ラベル結合 ---- */
-  .card p, .card li, .task-lines p, .note, .ob-text { font-size: 15px; line-height: 1.75; }
-  .theme, .link-btn, .danger-link, .btn { min-height: 44px; }
-  .link-btn, .danger-link { padding: 12px 14px; display: inline-block; }
 </style>
 </head>
 <body>
@@ -352,7 +475,7 @@
 </nav>
 
 <!-- BEGIN EMBEDDED DATA (embed_data.py が自動生成。手で編集しない) -->
-<script id="bcEmbeddedData" type="application/json">{"version":"1.0","appName":{"title":"Breath Code ブレインチェック","subtitle":"いまの頭の働きを測って、前のあなたと見くらべる"},"disclaimer":"これは医療機器ではありません。診断のための道具でもありません。ここで出る数字は、同じ端末で同じ人が測ったときに、前回とどう違うかを見るためのものです。","medicalNote":"気になる状態が続くときや、暮らしに差し支えているときは、医療機関に相談してみてください。この結果を、いま受けている治療の判断に使わないでください。","deviceNote":"反応の速さを測る部分には、端末とブラウザによる誤差が20〜50ミリ秒ほど乗ります。違う端末で測った回どうしは、比べないほうがいいと思います。","cadenceNote":"これは、毎日つける1分の記録とは別のものです。毎日の記録は毎日、ブレインチェックは節目に。次に測る日は、終わったときに画面に出ます。","flowOrder":["intro","vas","rt","color","math","result"],"intro":{"title":"はじめに","paragraphs":["4つの課題を続けて行います。全部で8分ほどです。","測っているのは、いまの頭の働きです。上手い下手を見るものではありません。同じやり方で何度か測ると、自分の中の変わり方が見えてきます。","他の人の点数とは比べません。年齢ごとの平均も出しません。比べる相手は、前に測ったあなただけです。"],"checklist":["静かなところで、座って行ってみてください。","通知が鳴らないようにしておくと、途中で切れずに済みます。","コーヒーやお酒のとり方、前の晩に寝た時間でも結果は動きます。できるだけ毎回、近い時間帯に測ってみてください。","途中でやめても大丈夫です。やめた回の記録は残りません。"],"startLabel":"はじめる"},"tasks":[{"id":"vas","name":"コンディションVAS","order":1,"approxSec":40,"intro":["いまの感じを、4本のつまみで表してみてください。","正解はありません。考え込まずに、置いてみてください。","4本とも動かすと、次に進めます。"],"items":[{"id":"clarity","label":"頭のスッキリ感","low":"もやがかかっている","high":"澄んでいる","reverse":false},{"id":"focus","label":"集中できる感じ","low":"気が散る","high":"入り込める","reverse":false},{"id":"calm","label":"落ち着き","low":"そわそわする","high":"静かでいられる","reverse":false},{"id":"fatigue","label":"疲労感","low":"疲れていない","high":"とても疲れている","reverse":true}],"introWord":"だいたいこのぐらいかな〜で大丈夫！","untouchedLabel":"—","hint":"つまみを動かすと、数字が出ます。"},{"id":"rt","name":"反応スピード","order":2,"approxSec":180,"intro":["四角が出たら、できるだけ早く画面をタップしてみてください。","四角が出るまでの間隔はばらばらです。出る前に押すと、その回は数えません。","3分あります。長く感じるかもしれません。どれくらい集中が続くかを、そこで見ています。"],"practiceDone":"ついつい気を抜いちゃいますよね","practiceLead":"まず3回、練習します。","config":{"durationSec":180,"isiMinMs":2000,"isiMaxMs":10000,"practiceTrials":3,"practiceIsiMinMs":1500,"practiceIsiMaxMs":3500,"timeoutMs":3000,"feedbackMs":900},"strings":{"wait":"待つ","tapNow":"いま","falseStart":"早すぎました","timeout":"見のがしました","unit":"ミリ秒"}},{"id":"color","name":"色よみチャレンジ","order":3,"approxSec":120,"intro":["画面に、色のついた文字が出ます。","書いてある言葉ではなく、文字の色を選んでみてください。","たとえば「あお」と書いてある文字が赤なら、選ぶのは「あか」です。","2分あります。速さと正しさの、どちらも見ています。"],"practiceDone":"おっとっと！文字に引っ張られないようにね","practiceLead":"まず6回、練習します。合っているかどうかが出ます。","skipNote":"色の見え方に違いがある方は、この課題だけ飛ばして構いません。飛ばしても、残りの3つで記録は残ります。","skipLabel":"この課題を飛ばす","colors":[{"id":"red","word":"あか","ink":{"light":"#C0392B","dark":"#E8695A"}},{"id":"blue","word":"あお","ink":{"light":"#2D6CB5","dark":"#7BB0E4"}},{"id":"green","word":"みどり","ink":{"light":"#2E7D4F","dark":"#5FC08A"}},{"id":"yellow","word":"きいろ","ink":{"light":"#A2790C","dark":"#E0B84A"}}],"config":{"durationSec":120,"practiceTrials":6,"congruentRatio":0.5,"maxRunSameType":3,"blankMs":300,"feedbackMs":550,"minValidMs":200,"maxValidMs":5000,"poolTrials":240},"strings":{"correct":"○","wrong":"×","practiceHint":"文字の色を選びます。"}},{"id":"math","name":"引き算マラソン","order":4,"approxSec":120,"intro":["出てきた数から、3を引き続けてみてください。","答えを入れると、次はその答えから3を引きます。","2分あります。間違えても止まりません。そのまま続けてみてください。"],"practiceDone":"途中でわからなくなりがち…がんばれ！","practiceLead":"まず4回、練習します。","config":{"durationSec":120,"step":3,"startMin":800,"startMax":999,"practiceTrials":4,"practiceStartMin":300,"practiceStartMax":499,"feedbackMs":450},"strings":{"minus":"から3を引くと","clear":"消す","enter":"決定","correct":"○","wrong":"×"}}],"scoring":{"weights":{"vas":0.2,"rt":0.3,"color":0.25,"math":0.25},"baseValue":100,"clamp":{"min":40,"max":200},"baselineWindowDays":7,"rt":{"lapseMs":500,"minValidMs":100,"maxValidMs":3000,"lapsePenalty":1.0},"color":{"errorPenalty":2.0},"internalNote":"反応スピードの指数は 中央反応時間×(1+遅れの割合) の逆比。色よみは 不一致の中央反応時間×(1+2×誤りの割合) の逆比（干渉量そのものは0に近づくと比が暴れるので指数には使わず、生の数値として別に出す）。引き算は正答数の比。コンディションVASは逆転項目を反転したうえでの平均の比。"},"schedule":{"points":[{"day":0,"label":"初回"},{"day":21,"label":"21日目"},{"day":90,"label":"90日目"},{"day":180,"label":"180日目"}],"secondBaselineDay":3,"secondBaselineLabel":"基準づくりの2回目","secondBaselineOptionalHeading":"もう一度測れる方へ（任意です）","secondBaselineOptionalNote":"{date}ごろまでにもう一度測ると、基準がすこし確かになります。1回目と2回目の差には、やり方に慣れた分がかなり混ざるからです。測らなくても大丈夫です。そのまま次の節目に進んでください。","afterLastLabel":"そのあとは、およそ90日ごとに","afterLastIntervalDays":90,"nextFormat":"{date}（{label}）","nextNote":"その日ちょうどでなくても大丈夫です。2〜3日の前後は、気にしなくて構いません。"},"result":{"firstHeading":"これはあなたの出発点です","firstBody":["良い悪いはありません。ここからの変わり方を見ていきます。","今日の数字は、そのまま基準（100）になります。"],"secondBaselineHeading":"基準が、これで確かになりました","secondBaselineBody":["1回目との差は、その多くが「やり方に慣れたこと」から来ます。ですから、この2回の平均をあなたの基準にします。","今日の数字も、その基準と見くらべたものです。"],"singleBaselineNote":"基準は1回ぶんです。この数字には、やり方に慣れた分がいくらか混ざっています。回を重ねるほど、その分は薄まっていきます。","changeHeading":"前のあなたと、くらべると","changeBody":["100が、あなたの基準です。100より大きければ、基準のときより速い、あるいは多い、ということになります。","1回の数字には、その日の眠り方や時間帯の分も混ざっています。1回で決めずに、何回か並べて見てみてください。"],"totalLabel":"総合","baseLabel":"基準","vsBaseLabel":"はじめから","vsPrevLabel":"前回から","rawHeading":"今日の中身","nextHeading":"次に測る日","reflection":{"heading":"どの場面で使えましたか","questionFirst":"次に測るまでのあいだに、呼吸を使えた場面があれば、あとでここに書き留めてみてください。","questionLater":"この期間、どの場面で呼吸を使えましたか。","placeholder":"たとえば、会議の前／寝つけない夜／子どもと話しているとき","optionalLabel":"任意です。空のままでも保存できます。","saveLabel":"書き留める","savedLabel":"書き留めました","previousHeading":"前に、こう書いていらっしゃいました","previousBridge":"あれから、どうでしたか。"},"metricLabels":{"vas_clarity":"頭のスッキリ感","vas_focus":"集中できる感じ","vas_calm":"落ち着き","vas_fatigue":"疲労感（高いほど疲れている）","rt_median":"反応の速さ（中央値）","rt_lapses":"遅れた回","rt_trials":"測れた回","color_cong_median":"反応の速さ（色と言葉が同じとき）","color_incong_median":"反応の速さ（色と言葉が食い違うとき）","color_interference":"色と言葉が食い違ったときの遅れ","color_accuracy":"正しく選べた割合","color_trials":"答えた回","math_correct":"正しく引けた回","math_errors":"ずれた回","math_rt_median":"1問に答えるまでの時間（中央値）"},"units":{"ms":"ミリ秒","times":"回","percent":"%","points":"点"},"skippedLabel":"飛ばしました","totalUnavailable":["今日は総合の数字を出せませんでした。課題ごとの変化は、下に出ています。"],"totalDifferentSet":["今日は、基準のときと課題の組み合わせが違います。総合は、両方にそろっている課題だけで出しています。","厳密には同じものさしではありません。課題ごとの変化のほうを、先に見てみてください。"]},"history":{"title":"これまで","empty":"まだ、記録はありません。1回目を測ると、ここに残っていきます。","chartLabel":"総合","columns":{"date":"日","total":"総合","note":"書き留めたこと"},"notesHeading":"これまでに書き留めたこと","notesNote":"測るたびに書き留めた言葉が、上から順に並びます。","deleteLabel":"記録を全部消す","deleteConfirm":"これまでの記録を全部消します。元には戻せません。よろしいですか。","exportLabel":"記録を書き出す","exportHeading":"書き出し","exportNote":"これまでの記録を、そのまま文字にしたものです。コピーするか、ファイルに保存して、お手元に置いておけます。どこにも送られません。送り先を決めるのは、いつもあなたです。","exportCopyLabel":"コピーする","exportCopiedLabel":"コピーしました","exportSaveLabel":"ファイルに保存する","exportCloseLabel":"閉じる","exportFileName":"brain-check","exportRawHeading":"生データ（あとで調べるための素の記録。1行が1回分）"},"more":{"title":"この測定について","sections":[{"id":"what","heading":"何を測っているか","lines":["4つの課題は、それぞれ違うところを見ています。いまの感じ方、集中がどれくらい続くか、余計なものを抑える力、頭の中に数を置いたまま作業する力です。","サプリメントの研究で使われてきた課題と、同じ土俵の課題を選んでいます。呼吸の変化を、同じものさしに乗せて見るためです。"]},{"id":"howoften","heading":"どれくらいの間隔で測るか","lines":["初回・21日目・90日目・180日目を目安にしています。","初回から3日以内にもう一度測れると、基準がすこし確かになります。1回目と2回目の差には、やり方に慣れた分がかなり混ざるからです。","これは、毎日つける1分の記録とは別のものです。毎日の記録は毎日、ブレインチェックは節目に。次に測る日は、終わったときに画面に出ます。"]},{"id":"limits","heading":"この数字にできないこと","lines":["これは医療機器ではありません。診断のための道具でもありません。ここで出る数字は、同じ端末で同じ人が測ったときに、前回とどう違うかを見るためのものです。","反応の速さを測る部分には、端末とブラウザによる誤差が20〜50ミリ秒ほど乗ります。違う端末で測った回どうしは、比べないほうがいいと思います。","その日の眠り方、時間帯、飲みもの、体調で数字は動きます。1回の上下で判断しないほうが、たぶん安全です。","気になる状態が続くときや、暮らしに差し支えているときは、医療機関に相談してみてください。この結果を、いま受けている治療の判断に使わないでください。"]},{"id":"privacy","heading":"記録の置き場所","lines":["記録は、お使いの端末の中にだけ残ります。どこにも送られません。ブラウザのデータを消すと、記録も一緒に消えます。"]}]},"feedback":{"showChart":false,"heading":"今日の中身を、目安と並べると","intro":[],"legend":["ゆっくりめ・少なめ","目安どおり","速め・多め"],"strongHeading":"得意なところ","growHeading":"伸びしろ","noneLine":"とくにありません","refNote":"","explainHeading":"4つの課題が見ているもの","papersLabel":"下になっている研究","items":[{"task":"vas","title":"コンディションVAS","short":"コンディション","what":["いまの頭のスッキリ感、集中できる感じ、落ち着き、疲れを、自分の感覚でつまみに置きます。","数字は、そのときの自分の状態の目もりです。同じ人が同じつまみで答えるから、前の回と比べられます。","4つは1つにまとめず、項目ごとに出します。疲労感は、数字が高いほど疲れていることを表します。"],"papers":[{"cite":"Bond & Lader (1974) British Journal of Medical Psychology 47:211-218","doi":"10.1111/j.2044-8341.1974.tb02285.x"}]},{"task":"rt","title":"反応スピード","short":"反応スピード","what":["合図が出たら、どれだけ速く押せるかを測ります。合図の間隔がばらばらなので、気を抜いた瞬間が「遅れ」として出ます。","眠気や疲れがあると、遅れが出やすい課題です。3分のあいだ、集中がどれくらい続くかを見ています。"],"papers":[{"cite":"Basner, Mollicone & Dinges (2011) Acta Astronautica","doi":"10.1016/j.actaastro.2011.07.015"}]},{"task":"color","title":"色よみチャレンジ","short":"色よみ","what":["文字の意味につられずに、色だけを答えられるかを測ります。","「あお」と書いた赤い文字のように、意味と色が食い違うと、人はどうしても少し遅れます。その遅れ方と、正しく選べた割合を見ています。"],"papers":[{"cite":"Hedge, Powell & Sumner (2018) Behavior Research Methods","doi":"10.3758/s13428-017-0935-1"}]},{"task":"math","title":"引き算マラソン","short":"引き算","what":["頭の中に数を置いたまま、3ずつ引き続けられるかを測ります。","覚えておくことと、計算することを同時に続ける課題です。2分のあいだに、正しく引けた回とずれた回を数えています。"],"papers":[{"cite":"Kennedy & Scholey (2004) Appetite","doi":"10.1016/j.appet.2004.03.001"}]}]},"uiStrings":{"btn_next":"次へ","btn_back":"戻る","btn_start":"はじめる","btn_reload":"もう一度読み込む","btn_quit":"やめる","btn_close":"閉じる","theme_toggle":"表示を切り替える","unit_sec":"秒","unit_min":"分","confirm_quit":"ここでやめると、今日の記録は残りません。やめますか。","tab_measure":"測る","tab_history":"これまで","tab_more":"この測定について","intro_prep_heading":"はじめる前に","intro_time_format":"{count}つの課題・およそ{minutes}分","task_step_format":"{index} / {total}","task_practice_label":"練習","task_real_label":"本番","btn_practice_start":"練習をはじめる","btn_real_start":"本番をはじめる","task_practice_done":"練習はここまでです。","task_done":"終わりました。","btn_task_next":"次の課題へ","btn_to_result":"結果を見る","task_remaining":"のこり {sec} 秒","task_countdown":"はじまります","result_heading":"結果","result_saved":"この回を記録しました。","btn_result_history":"これまでの記録を見る","btn_result_again":"もう一度測る","history_count_format":"{count}回","history_baseline_tag":"基準","err_data_title":"データを読み込めませんでした","err_data_body":"画面に出す文言と、スコアの決まりごとが確認できませんでした。読み込み直してみてください。"}}</script>
+<script id="bcEmbeddedData" type="application/json">{"version": "1.0", "appName": {"title": "ブレインチェック 体験版", "subtitle": "呼吸の前と後で、頭の働きを見くらべる"}, "disclaimer": "これは医療機器ではありません。診断のための道具でもありません。ここで出る数字は、同じ端末で同じ人が測ったときに、前回とどう違うかを見るためのものです。", "medicalNote": "気になる状態が続くときや、暮らしに差し支えているときは、医療機関に相談してみてください。この結果を、いま受けている治療の判断に使わないでください。", "deviceNote": "反応の速さを測る部分には、端末とブラウザによる誤差が20〜50ミリ秒ほど乗ります。違う端末で測った回どうしは、比べないほうがいいと思います。", "cadenceNote": "これは、毎日つける1分の記録とは別のものです。毎日の記録は毎日、ブレインチェックは節目に。次に測る日は、終わったときに画面に出ます。", "flowOrder": ["intro", "vas", "rt", "color", "math", "result"], "intro": {"title": "はじめに", "paragraphs": ["4つの課題を続けて行います。全部で8分ほどです。", "測っているのは、いまの頭の働きです。上手い下手を見るものではありません。同じやり方で何度か測ると、自分の中の変わり方が見えてきます。", "他の人の点数とは比べません。年齢ごとの平均も出しません。比べるのは、前に測ったときのあなたの数字です。"], "checklist": ["静かなところで、座って行ってみてください。", "通知が鳴らないようにしておくと、途中で切れずに済みます。", "コーヒーやお酒のとり方、前の晩に寝た時間でも結果は動きます。できるだけ毎回、近い時間帯に測ってみてください。", "途中でやめても大丈夫です。やめた回の記録は残りません。"], "startLabel": "はじめる"}, "tasks": [{"id": "vas", "name": "コンディションVAS", "order": 1, "approxSec": 40, "intro": ["いまの感じを、4本のつまみで表してみてください。", "正解はありません。考え込まずに、置いてみてください。", "4本とも動かすと、次に進めます。"], "items": [{"id": "clarity", "label": "頭のスッキリ感", "low": "もやがかかっている", "high": "澄んでいる", "reverse": false}, {"id": "focus", "label": "集中できる感じ", "low": "気が散る", "high": "入り込める", "reverse": false}, {"id": "calm", "label": "落ち着き", "low": "そわそわする", "high": "静かでいられる", "reverse": false}, {"id": "fatigue", "label": "疲労感", "low": "疲れていない", "high": "とても疲れている", "reverse": true}], "introWord": "だいたいこのぐらいかな〜で大丈夫！", "untouchedLabel": "—", "hint": "つまみを動かすと、数字が出ます。"}, {"id": "rt", "name": "反応スピード", "order": 2, "approxSec": 180, "intro": ["四角が出たら、できるだけ早く画面をタップしてみてください。", "四角が出るまでの間隔はばらばらです。出る前に押すと、その回は数えません。", "3分あります。長く感じるかもしれません。どれくらい集中が続くかを、そこで見ています。"], "practiceDone": "ついつい気を抜いちゃいますよね", "practiceLead": "まず3回、練習します。", "config": {"durationSec": 180, "isiMinMs": 2000, "isiMaxMs": 10000, "practiceTrials": 3, "practiceIsiMinMs": 1500, "practiceIsiMaxMs": 3500, "timeoutMs": 3000, "feedbackMs": 900}, "strings": {"wait": "待つ", "tapNow": "いま", "falseStart": "早すぎました", "timeout": "見のがしました", "unit": "ミリ秒"}}, {"id": "color", "name": "色よみチャレンジ", "order": 3, "approxSec": 120, "intro": ["画面に、色のついた文字が出ます。", "書いてある言葉ではなく、文字の色を選んでみてください。", "たとえば「あお」と書いてある文字が赤なら、選ぶのは「あか」です。", "2分あります。速さと正しさの、どちらも見ています。"], "practiceDone": "おっとっと！文字に引っ張られないようにね", "practiceLead": "まず6回、練習します。合っているかどうかが出ます。", "skipNote": "色の見え方に違いがある方は、この課題は飛ばして構いません。飛ばしても、残りの3つで記録は残ります。", "skipLabel": "この課題を飛ばす", "colors": [{"id": "red", "word": "あか", "ink": {"light": "#C0392B", "dark": "#E8695A"}}, {"id": "blue", "word": "あお", "ink": {"light": "#2D6CB5", "dark": "#7BB0E4"}}, {"id": "green", "word": "みどり", "ink": {"light": "#2E7D4F", "dark": "#5FC08A"}}, {"id": "yellow", "word": "きいろ", "ink": {"light": "#A2790C", "dark": "#E0B84A"}}], "config": {"durationSec": 120, "practiceTrials": 6, "congruentRatio": 0.5, "maxRunSameType": 3, "blankMs": 300, "feedbackMs": 550, "minValidMs": 200, "maxValidMs": 5000, "poolTrials": 240}, "strings": {"correct": "○", "wrong": "×", "practiceHint": "文字の色を選びます。"}}, {"id": "math", "name": "引き算マラソン", "order": 4, "approxSec": 120, "intro": ["出てきた数から、3を引き続けてみてください。", "答えを入れると、次はその答えから3を引きます。", "2分あります。間違えても止まりません。そのまま続けてみてください。"], "practiceDone": "途中でわからなくなりがち…がんばれ！", "practiceLead": "まず4回、練習します。", "config": {"durationSec": 120, "step": 3, "startMin": 800, "startMax": 999, "practiceTrials": 4, "practiceStartMin": 300, "practiceStartMax": 499, "feedbackMs": 450}, "strings": {"minus": "から3を引くと", "clear": "消す", "enter": "決定", "correct": "○", "wrong": "×"}}], "scoring": {"weights": {"vas": 0.2, "rt": 0.3, "color": 0.25, "math": 0.25}, "baseValue": 100, "clamp": {"min": 40, "max": 200}, "baselineWindowDays": 7, "rt": {"lapseMs": 500, "minValidMs": 100, "maxValidMs": 3000, "lapsePenalty": 1.0}, "color": {"errorPenalty": 2.0}, "internalNote": "反応スピードの指数は 中央反応時間×(1+遅れの割合) の逆比。色よみは 不一致の中央反応時間×(1+2×誤りの割合) の逆比（干渉量そのものは0に近づくと比が暴れるので指数には使わず、生の数値として別に出す）。引き算は正答数の比。コンディションVASは逆転項目を反転したうえでの平均の比。"}, "schedule": {"points": [{"day": 0, "label": "初回"}, {"day": 21, "label": "21日目"}, {"day": 90, "label": "90日目"}, {"day": 180, "label": "180日目"}], "secondBaselineDay": 3, "secondBaselineLabel": "基準づくりの2回目", "secondBaselineOptionalHeading": "もう一度測れる方へ（任意です）", "secondBaselineOptionalNote": "{date}ごろまでにもう一度測ると、基準がすこし確かになります。1回目と2回目の差には、やり方に慣れた分がかなり混ざるからです。測らなくても大丈夫です。そのまま次の節目に進んでください。", "afterLastLabel": "そのあとは、およそ90日ごとに", "afterLastIntervalDays": 90, "nextFormat": "{date}（{label}）", "nextNote": "その日ちょうどでなくても大丈夫です。2〜3日の前後は、気にしなくて構いません。"}, "result": {"firstHeading": "これはあなたの出発点です", "firstBody": ["良い悪いはありません。ここからの変わり方を見ていきます。", "今日の数字は、そのまま基準（100）になります。"], "secondBaselineHeading": "基準が、これで確かになりました", "secondBaselineBody": ["1回目との差は、その多くが「やり方に慣れたこと」から来ます。ですから、この2回の平均をあなたの基準にします。", "今日の数字も、その基準と見くらべたものです。"], "singleBaselineNote": "基準は1回ぶんです。この数字には、やり方に慣れた分がいくらか混ざっています。回を重ねるほど、その分は薄まっていきます。", "changeHeading": "前のあなたと、くらべると", "changeBody": ["100が、あなたの基準です。100より大きければ、基準のときより速い、あるいは多い、ということになります。", "1回の数字には、その日の眠り方や時間帯の分も混ざっています。1回で決めずに、何回か並べて見てみてください。"], "totalLabel": "総合", "baseLabel": "基準", "vsBaseLabel": "はじめから", "vsPrevLabel": "前回から", "rawHeading": "今日の中身", "nextHeading": "次に測る日", "reflection": {"heading": "どの場面で使えましたか", "questionFirst": "次に測るまでのあいだに、呼吸を使えた場面があれば、あとでここに書き留めてみてください。", "questionLater": "この期間、どの場面で呼吸を使えましたか。", "placeholder": "たとえば、会議の前／寝つけない夜／子どもと話しているとき", "optionalLabel": "任意です。空のままでも保存できます。", "saveLabel": "書き留める", "savedLabel": "書き留めました", "previousHeading": "前に、こう書いていらっしゃいました", "previousBridge": "あれから、どうでしたか。"}, "metricLabels": {"vas_clarity": "頭のスッキリ感", "vas_focus": "集中できる感じ", "vas_calm": "落ち着き", "vas_fatigue": "疲労感（高いほど疲れている）", "rt_median": "反応の速さ（中央値）", "rt_lapses": "遅れた回", "rt_trials": "測れた回", "color_cong_median": "反応の速さ（色と言葉が同じとき）", "color_incong_median": "反応の速さ（色と言葉が食い違うとき）", "color_interference": "色と言葉が食い違ったときの遅れ", "color_accuracy": "正しく選べた割合", "color_trials": "答えた回", "math_correct": "正しく引けた回", "math_errors": "ずれた回", "math_rt_median": "1問に答えるまでの時間（中央値）"}, "units": {"ms": "ミリ秒", "times": "回", "percent": "%", "points": "点"}, "skippedLabel": "飛ばしました", "totalUnavailable": ["今日は総合の数字を出せませんでした。課題ごとの変化は、下に出ています。"], "totalDifferentSet": ["今日は、基準のときと課題の組み合わせが違います。総合は、両方にそろっている課題だけで出しています。", "厳密には同じものさしではありません。課題ごとの変化のほうを、先に見てみてください。"]}, "history": {"title": "これまで", "empty": "まだ、記録はありません。1回目を測ると、ここに残っていきます。", "chartLabel": "総合", "columns": {"date": "日", "total": "総合", "note": "書き留めたこと"}, "notesHeading": "これまでに書き留めたこと", "notesNote": "測るたびに書き留めた言葉が、上から順に並びます。", "deleteLabel": "記録を全部消す", "deleteConfirm": "これまでの記録を全部消します。元には戻せません。よろしいですか。", "exportLabel": "記録を書き出す", "exportHeading": "書き出し", "exportNote": "これまでの記録を、そのまま文字にしたものです。コピーするか、ファイルに保存して、お手元に置いておけます。このアプリからは、どこにも送られません。", "exportCopyLabel": "コピーする", "exportCopiedLabel": "コピーしました", "exportSaveLabel": "ファイルに保存する", "exportCloseLabel": "閉じる", "exportFileName": "brain-check", "exportRawHeading": "生データ（あとで調べるための素の記録。1行が1回分）"}, "more": {"title": "この測定について", "sections": [{"id": "what", "heading": "何を測っているか", "lines": ["4つの課題は、それぞれ違うところを見ています。いまの感じ方、集中がどれくらい続くか、余計なものを抑える力、頭の中に数を置いたまま作業する力です。", "サプリメントの研究で使われてきた課題と、同じ土俵の課題を選んでいます。呼吸の変化を、同じものさしに乗せて見るためです。"]}, {"id": "howoften", "heading": "どれくらいの間隔で測るか", "lines": ["初回・21日目・90日目・180日目を目安にしています。", "初回から3日以内にもう一度測れると、基準がすこし確かになります。1回目と2回目の差には、やり方に慣れた分がかなり混ざるからです。", "これは、毎日つける1分の記録とは別のものです。毎日の記録は毎日、ブレインチェックは節目に。次に測る日は、終わったときに画面に出ます。"]}, {"id": "limits", "heading": "この数字にできないこと", "lines": ["これは医療機器ではありません。診断のための道具でもありません。ここで出る数字は、同じ端末で同じ人が測ったときに、前回とどう違うかを見るためのものです。", "反応の速さを測る部分には、端末とブラウザによる誤差が20〜50ミリ秒ほど乗ります。違う端末で測った回どうしは、比べないほうがいいと思います。", "その日の眠り方、時間帯、飲みもの、体調で数字は動きます。1回の上下で判断しないほうが、たぶん安全です。", "気になる状態が続くときや、暮らしに差し支えているときは、医療機関に相談してみてください。この結果を、いま受けている治療の判断に使わないでください。"]}, {"id": "privacy", "heading": "記録の置き場所", "lines": ["記録は、お使いの端末の中に残ります。どこにも送られません。ブラウザのデータを消すと、記録も一緒に消えます。"]}]}, "feedback": {"showChart": false, "heading": "今日の中身を、目安と並べると", "intro": [], "legend": ["ゆっくりめ・少なめ", "目安どおり", "速め・多め"], "strongHeading": "得意なところ", "growHeading": "伸びしろ", "noneLine": "とくにありません", "refNote": "", "explainHeading": "4つの課題が見ているもの", "papersLabel": "下になっている研究", "items": [{"task": "vas", "title": "コンディションVAS", "short": "コンディション", "what": ["いまの頭のスッキリ感、集中できる感じ、落ち着き、疲れを、自分の感覚でつまみに置きます。", "数字は、そのときの自分の状態の目もりです。同じ人が同じつまみで答えるから、前の回と比べられます。", "4つは1つにまとめず、項目ごとに出します。疲労感は、数字が高いほど疲れていることを表します。"], "papers": [{"cite": "Bond & Lader (1974) British Journal of Medical Psychology 47:211-218", "doi": "10.1111/j.2044-8341.1974.tb02285.x"}]}, {"task": "rt", "title": "反応スピード", "short": "反応スピード", "what": ["合図が出たら、どれだけ速く押せるかを測ります。合図の間隔がばらばらなので、気を抜いた瞬間が「遅れ」として出ます。", "眠気や疲れがあると、遅れが出やすい課題です。3分のあいだ、集中がどれくらい続くかを見ています。"], "papers": [{"cite": "Basner, Mollicone & Dinges (2011) Acta Astronautica", "doi": "10.1016/j.actaastro.2011.07.015"}]}, {"task": "color", "title": "色よみチャレンジ", "short": "色よみ", "what": ["文字の意味につられずに、色だけを答えられるかを測ります。", "「あお」と書いた赤い文字のように、意味と色が食い違うと、人はどうしても少し遅れます。その遅れ方と、正しく選べた割合を見ています。"], "papers": [{"cite": "Hedge, Powell & Sumner (2018) Behavior Research Methods", "doi": "10.3758/s13428-017-0935-1"}]}, {"task": "math", "title": "引き算マラソン", "short": "引き算", "what": ["頭の中に数を置いたまま、3ずつ引き続けられるかを測ります。", "覚えておくことと、計算することを同時に続ける課題です。2分のあいだに、正しく引けた回とずれた回を数えています。"], "papers": [{"cite": "Kennedy & Scholey (2004) Appetite", "doi": "10.1016/j.appet.2004.03.001"}]}]}, "uiStrings": {"btn_next": "次へ", "btn_back": "戻る", "btn_start": "はじめる", "btn_reload": "もう一度読み込む", "btn_quit": "やめる", "btn_close": "閉じる", "theme_toggle": "表示を切り替える", "unit_sec": "秒", "unit_min": "分", "confirm_quit": "ここでやめると、今日の記録は残りません。やめますか。", "tab_measure": "測る", "tab_history": "これまで", "tab_more": "この測定について", "intro_prep_heading": "はじめる前に", "intro_time_format": "{count}つの課題・およそ{minutes}分", "task_step_format": "{index} / {total}", "task_practice_label": "練習", "task_real_label": "本番", "btn_practice_start": "練習をはじめる", "btn_real_start": "本番をはじめる", "task_practice_done": "練習はここまでです。", "task_done": "終わりました。", "btn_task_next": "次の課題へ", "btn_to_result": "結果を見る", "task_remaining": "のこり {sec} 秒", "task_countdown": "はじまります", "result_heading": "結果", "result_saved": "この回を記録しました。", "btn_result_history": "これまでの記録を見る", "btn_result_again": "もう一度測る", "history_count_format": "{count}回", "history_baseline_tag": "基準", "err_data_title": "データを読み込めませんでした", "err_data_body": "画面に出す文言と、スコアの決まりごとが確認できませんでした。読み込み直してみてください。"}, "trial": {"title": "ブレインチェック 体験版", "subtitle": "呼吸の前と後で、頭の働きを見くらべる", "chooseHeading": "測る課題を、1つ選んでください", "chooseNote": "選んだ課題を、呼吸法の前と後に1回ずつ測ります。それぞれ、短い練習のあとに本番です。", "cards": {"vas": "いまの頭のスッキリ感・集中・落ち着き・疲れを、つまみで表します", "rt": "合図が出たら、すぐに押します。集中がどれくらい続くかを見ます", "color": "文字の意味につられずに、色だけを答えます", "math": "頭の中で、3ずつ引き続けます"}, "minutes": {"vas": "約1分", "rt": "約4分", "color": "約3分", "math": "約3分"}, "breathHeading": "「前」を測りました", "breathBody": ["いまから呼吸法をします。案内に合わせて、ゆっくり行ってください。", "終わったら、下のボタンで「後」を測ります。"], "breathElapsed": "呼吸法をはじめてから", "afterBtn": "「後」を測る", "resultHeading": "呼吸の前と後", "colBefore": "前", "colAfter": "後", "colDiff": "差", "regionHeading": "この課題と脳", "caution": ["2回目は、やり方に慣れたぶんだけでも、少し良くなります。前と後の差には、その分も入っています。", "1回の差で決めずに、日をかえて何度か試してみてください。"], "again": "別の課題で試す", "expireNote": "この記録は、この端末に1日だけ残り、そのあと消えます。どこにも送られません。", "previous": "前回の続き", "resume": "「後」を測る", "discard": "最初から", "regions": {"vas": null, "rt": {"lines": ["合図にすばやく反応し続けるような課題では、前頭前野・頭頂葉・視床など、注意を保つ回路がよく働くことが分かっています。", "この点数が、脳のどこかの良し悪しを表すわけではありません。"], "papers": [{"cite": "Langner & Eickhoff (2013) Psychological Bulletin", "doi": "10.1037/a0030694"}]}, "color": {"lines": ["文字の意味と色が食い違うような課題では、前帯状皮質や背外側前頭前野など、食い違いに気づいて抑える回路がよく働くことが分かっています。", "この点数が、脳のどこかの良し悪しを表すわけではありません。"], "papers": [{"cite": "Xu, Xu & Yang (2016) Frontiers in Behavioral Neuroscience", "doi": "10.3389/fnbeh.2016.00220"}]}, "math": {"lines": ["暗算で引き算を続けているときは、前頭前野と頭頂葉がよく働くことが報告されています。数字を頭に置いたまま計算するための回路と考えられています。", "この点数が、脳のどこかの良し悪しを表すわけではありません。"], "papers": [{"cite": "Kazui, Kitagaki & Mori (2000) Psychiatry and Clinical Neurosciences", "doi": "10.1046/j.1440-1819.2000.00739.x"}]}}}}</script>
 <!-- END EMBEDDED DATA -->
 <script>
 (function () {
@@ -364,8 +487,8 @@
 
   var TASK_ORDER = ['vas', 'rt', 'color', 'math'];
 
-  var SESSIONS_KEY = 'bc_brain_sessions';
-  var STATE_KEY = 'bc_brain_state';
+  var SESSIONS_KEY = 'bc_trial_sessions';
+  var STATE_KEY = 'bc_trial_state';
   var MAX_SESSIONS = 60;
 
   /* 画面に絶対に出さない語。
@@ -1479,6 +1602,7 @@
      ====================================================== */
   function finishSession() {
     stopTask();
+    if (window.__trialFinish) { window.__trialFinish(session); return; }
     var sessions = loadSessions();
     var rec = {
       ts: Date.now(),
@@ -2277,6 +2401,169 @@
       guardForbiddenText(document.body);
     });
   }
+
+  /* ======================================================
+     テスト版（体験版）の流れ（2026-12-18 先生の決定）。build_trial.py が起動の直前に差し込む。
+     課題を1つ選ぶ → 前（練習＋本番）→ 呼吸法 → 後（練習＋本番）→ 前と後を並べる。
+     記録はこの端末に1日だけ。どこにも送らない。測り方と採点は本体のものをそのまま使う。
+     ====================================================== */
+  var TRIAL_KEY = 'bc_trial_run';
+  var TRIAL_TTL = 24 * 3600 * 1000;
+  // 良くなった向き（true = 大きいほど良い）
+  var BETTER_UP = { vas_mean: true, rt_median: false, rt_lapses: false, color_interference: false,
+    color_accuracy: true, math_correct: true, math_errors: false };
+
+  function trialLoad() {
+    try {
+      var st = JSON.parse(localStorage.getItem(TRIAL_KEY) || 'null');
+      if (st && Date.now() - st.ts > TRIAL_TTL) { localStorage.removeItem(TRIAL_KEY); return null; }
+      return st;
+    } catch (e) { return null; }
+  }
+  function trialSave(st) { try { localStorage.setItem(TRIAL_KEY, JSON.stringify(st)); } catch (e) {} }
+  function trialClear() {
+    try { localStorage.removeItem(TRIAL_KEY); localStorage.removeItem(SESSIONS_KEY); } catch (e) {}
+  }
+  // 1日を過ぎた本体の記録も消す（テスト版では使わないが、念のため残さない）
+  (function purge() {
+    try {
+      var all = JSON.parse(localStorage.getItem(SESSIONS_KEY) || '[]');
+      if (all.length) localStorage.setItem(SESSIONS_KEY, '[]');
+    } catch (e) {}
+  })();
+
+  function trialStart(task) {
+    var st = { ts: Date.now(), task: task, pre: null, post: null };
+    trialSave(st);
+    TASK_ORDER = [task];
+    startSession();
+  }
+
+  function trialPost() {
+    var st = trialLoad();
+    if (!st) { setTab('tab-measure'); return; }
+    TASK_ORDER = [st.task];
+    startSession();
+  }
+
+  window.__trialFinish = function (sess) {
+    var st = trialLoad();
+    session = null;
+    if (!st) { setTab('tab-measure'); return; }
+    var rec = { ts: Date.now(), metrics: sess.metrics[st.task] || null };
+    if (!st.pre) { st.pre = rec; trialSave(st); trialBreath(); }
+    else { st.post = rec; trialSave(st); trialResult(); }
+  };
+
+  var breathTimer = null;
+  function trialBreath() {
+    var T = DATA.trial;
+    showView('viewResult');
+    el('resDisclaimer').textContent = '';
+    el('resBody').innerHTML = '<div class="card"><h3>' + esc(T.breathHeading) + '</h3>' + paras(T.breathBody) +
+      '</div>' +
+      '<button class="btn btn-primary btn-block" id="trAfter" type="button">' + esc(T.afterBtn) + '</button>';
+    el('trAfter').onclick = trialPost;
+  }
+
+  function metricVal(id, m) {
+    if (!m) return null;
+    switch (id) {
+      case 'vas_mean': return m.mean;
+      case 'rt_median': return m.median;
+      case 'rt_lapses': return m.lapses;
+      case 'color_interference': return m.interference;
+      case 'color_accuracy': return typeof m.accuracy === 'number' ? Math.round(m.accuracy * 100) : null;
+      case 'math_correct': return m.correct;
+      case 'math_errors': return m.errors;
+    }
+    return null;
+  }
+  var TRIAL_METRICS = {
+    vas: [['vas_mean', 'points']],
+    rt: [['rt_median', 'ms'], ['rt_lapses', 'times']],
+    color: [['color_accuracy', 'percent'], ['color_interference', 'ms']],
+    math: [['math_correct', 'times'], ['math_errors', 'times']],
+  };
+
+  function trialResult() {
+    var st = trialLoad();
+    if (!st || !st.pre || !st.post) { setTab('tab-measure'); return; }
+    var T = DATA.trial, R = DATA.result, def = taskDef(st.task);
+    showView('viewResult');
+    el('resDisclaimer').textContent = DATA.disclaimer;
+    var rows = '';
+    TRIAL_METRICS[st.task].forEach(function (mm) {
+      var k = mm[0], u = R.units[mm[1]];
+      var a = metricVal(k, st.pre.metrics), b = metricVal(k, st.post.metrics);
+      var d = '', cls = '';
+      if (typeof a === 'number' && typeof b === 'number') {
+        var diff = Math.round((b - a) * 10) / 10;
+        d = (diff > 0 ? '+' : '') + diff;
+        if (diff !== 0) cls = ((diff > 0) === BETTER_UP[k]) ? 'tr-up' : 'tr-down';
+      }
+      rows += '<tr><th>' + esc(R.metricLabels[k]) + '<small class="tr-unit">（' + esc(u) + '）</small></th><td class="tnum">' + (a === null ? '—' : esc(String(a))) +
+        '</td><td class="tnum">' + (b === null ? '—' : esc(String(b))) + '</td><td class="tnum ' + cls + '">' +
+        esc(d) + '</td></tr>';
+    });
+    var html = '<div class="card"><h3>' + esc(T.resultHeading) + '</h3><p class="tr-task">' + esc(def.name) + '</p>' +
+      '<table class="tr-table"><tr><th></th><th>' + esc(T.colBefore) + '</th><th>' + esc(T.colAfter) +
+      '</th><th>' + esc(T.colDiff) + '</th></tr>' + rows + '</table>' + paras(T.caution) + '</div>';
+    var reg = T.regions && T.regions[st.task];
+    if (reg) {
+      html += '<div class="card"><h3>' + esc(T.regionHeading) + '</h3>' + paras(reg.lines) +
+        (reg.papers && reg.papers.length ? '<ul class="fb-papers">' + reg.papers.map(function (p) {
+          return '<li>' + esc(p.cite) + (p.doi ? ' <a href="https://doi.org/' + esc(p.doi) + '" target="_blank" rel="noopener">doi:' + esc(p.doi) + '</a>' : '') + '</li>';
+        }).join('') + '</ul>' : '') + '</div>';
+    }
+    html += '<p class="note">' + esc(T.expireNote) + '</p>' +
+      '<p class="note">' + esc(DATA.medicalNote) + '</p>' +
+      '<button class="btn btn-primary btn-block" id="trAgain" type="button" style="margin-bottom:34px">' + esc(T.again) + '</button>';
+    el('resBody').innerHTML = html;
+    el('trAgain').onclick = function () { trialClear(); setTab('tab-measure'); };
+  }
+
+  function renderChooser() {
+    var T = DATA.trial, panel = el('tab-measure');
+    var st = trialLoad();
+    var h = '<div class="disclaimer">' + esc(DATA.disclaimer) + '</div>';
+    if (st && st.pre && !st.post) {
+      h += '<div class="card"><h3>' + esc(T.previous) + '</h3><p>' + esc(taskDef(st.task).name) + '</p>' +
+        '<button class="btn btn-primary btn-block" id="trResume" type="button">' + esc(T.resume) + '</button>' +
+        '<button class="btn btn-ghost btn-block" id="trDiscard" type="button">' + esc(T.discard) + '</button></div>';
+    } else if (st && st.post) {
+      h += '<div class="card"><h3>' + esc(T.resultHeading) + '</h3><p>' + esc(taskDef(st.task).name) + '</p>' +
+        '<button class="btn btn-primary btn-block" id="trShow" type="button">' + esc(T.resultHeading) + '</button>' +
+        '<button class="btn btn-ghost btn-block" id="trDiscard" type="button">' + esc(T.again) + '</button></div>';
+    }
+    h += '<div class="section-title">' + esc(T.chooseHeading) + '</div><p class="note">' + esc(T.chooseNote) + '</p>';
+    ['vas', 'rt', 'color', 'math'].forEach(function (id) {
+      h += '<button class="tr-card" type="button" data-task="' + id + '"><b>' + esc(taskDef(id).name) +
+        '</b><span>' + esc(T.cards[id]) + '</span><em class="tnum">' + esc(T.minutes[id]) + '×2</em></button>';
+    });
+    h += '<p class="note">' + esc(DATA.medicalNote) + '</p>';
+    panel.innerHTML = h;
+    Array.prototype.forEach.call(panel.querySelectorAll('.tr-card'), function (b) {
+      b.onclick = function () { trialStart(b.getAttribute('data-task')); };
+    });
+    if (el('trResume')) el('trResume').onclick = trialPost;
+    if (el('trShow')) el('trShow').onclick = trialResult;
+    if (el('trDiscard')) el('trDiscard').onclick = function () { trialClear(); renderChooser(); };
+  }
+
+  // 測る画面に戻るたびに選ぶ画面を描き直す。「これまで」のタブは使わない
+  var baseSetTab = setTab;
+  setTab = function (id) {
+    if (id === 'tab-history') id = 'tab-measure';
+    baseSetTab(id);
+    if (id === 'tab-measure') renderChooser();
+  };
+  var baseBuildStatic = buildStatic;
+  buildStatic = function () {
+    baseBuildStatic();
+    var hb = document.querySelector('#tabbar [data-tab="tab-history"]');
+    if (hb) hb.style.display = 'none';
+  };
 
   boot();
 })();
