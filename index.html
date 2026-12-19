@@ -377,6 +377,18 @@
   .tr-up { color: var(--teal-deep); font-weight: 700; }
   .tr-down { color: var(--muted); }
   .tr-unit { font-weight: 400; color: var(--muted); }
+  .tr-sub { font-size: 13px; font-weight: 700; color: var(--teal-deep); margin: 14px 0 0; }
+  .tr-list td, .tr-list th { font-size: 13.5px; }
+  .tr-today { display: flex; justify-content: space-between; align-items: center; }
+  .tr-today b { margin: 0; font-size: 16px; }
+  .tr-today em { margin: 0; }
+  .tr-legend { margin: 12px 0 6px; padding-left: 1.4em; font-size: 14.5px; line-height: 1.6; }
+  .tr-legend li { margin-bottom: 10px; }
+  .tr-legend small { margin-left: 6px; color: var(--muted); font-size: 12px; }
+  .tr-dot { display: inline-block; width: 11px; height: 11px; border-radius: 50%; margin-right: 6px; vertical-align: 0; }
+  .tr-legend-sub { font-size: 13px; color: var(--ink-soft); }
+  .tr-legend-tasks { font-size: 12.5px; color: var(--teal-deep); font-weight: 700; }
+  .tr-map th, .tr-map td { text-align: left !important; font-size: 13.5px; }
 
 </style>
 </head>
@@ -475,7 +487,7 @@
 </nav>
 
 <!-- BEGIN EMBEDDED DATA (embed_data.py が自動生成。手で編集しない) -->
-<script id="bcEmbeddedData" type="application/json">{"version": "1.0", "appName": {"title": "ブレインチェック 体験版", "subtitle": "呼吸の前と後で、頭の働きを見くらべる"}, "disclaimer": "これは医療機器ではありません。診断のための道具でもありません。ここで出る数字は、同じ端末で同じ人が測ったときに、前回とどう違うかを見るためのものです。", "medicalNote": "気になる状態が続くときや、暮らしに差し支えているときは、医療機関に相談してみてください。この結果を、いま受けている治療の判断に使わないでください。", "deviceNote": "反応の速さを測る部分には、端末とブラウザによる誤差が20〜50ミリ秒ほど乗ります。違う端末で測った回どうしは、比べないほうがいいと思います。", "cadenceNote": "これは、毎日つける1分の記録とは別のものです。毎日の記録は毎日、ブレインチェックは節目に。次に測る日は、終わったときに画面に出ます。", "flowOrder": ["intro", "vas", "rt", "color", "math", "result"], "intro": {"title": "はじめに", "paragraphs": ["4つの課題を続けて行います。全部で8分ほどです。", "測っているのは、いまの頭の働きです。上手い下手を見るものではありません。同じやり方で何度か測ると、自分の中の変わり方が見えてきます。", "他の人の点数とは比べません。年齢ごとの平均も出しません。比べるのは、前に測ったときのあなたの数字です。"], "checklist": ["静かなところで、座って行ってみてください。", "通知が鳴らないようにしておくと、途中で切れずに済みます。", "コーヒーやお酒のとり方、前の晩に寝た時間でも結果は動きます。できるだけ毎回、近い時間帯に測ってみてください。", "途中でやめても大丈夫です。やめた回の記録は残りません。"], "startLabel": "はじめる"}, "tasks": [{"id": "vas", "name": "コンディションVAS", "order": 1, "approxSec": 40, "intro": ["いまの感じを、4本のつまみで表してみてください。", "正解はありません。考え込まずに、置いてみてください。", "4本とも動かすと、次に進めます。"], "items": [{"id": "clarity", "label": "頭のスッキリ感", "low": "もやがかかっている", "high": "澄んでいる", "reverse": false}, {"id": "focus", "label": "集中できる感じ", "low": "気が散る", "high": "入り込める", "reverse": false}, {"id": "calm", "label": "落ち着き", "low": "そわそわする", "high": "静かでいられる", "reverse": false}, {"id": "fatigue", "label": "疲労感", "low": "疲れていない", "high": "とても疲れている", "reverse": true}], "introWord": "だいたいこのぐらいかな〜で大丈夫！", "untouchedLabel": "—", "hint": "つまみを動かすと、数字が出ます。"}, {"id": "rt", "name": "反応スピード", "order": 2, "approxSec": 180, "intro": ["四角が出たら、できるだけ早く画面をタップしてみてください。", "四角が出るまでの間隔はばらばらです。出る前に押すと、その回は数えません。", "3分あります。長く感じるかもしれません。どれくらい集中が続くかを、そこで見ています。"], "practiceDone": "ついつい気を抜いちゃいますよね", "practiceLead": "まず3回、練習します。", "config": {"durationSec": 180, "isiMinMs": 2000, "isiMaxMs": 10000, "practiceTrials": 3, "practiceIsiMinMs": 1500, "practiceIsiMaxMs": 3500, "timeoutMs": 3000, "feedbackMs": 900}, "strings": {"wait": "待つ", "tapNow": "いま", "falseStart": "早すぎました", "timeout": "見のがしました", "unit": "ミリ秒"}}, {"id": "color", "name": "色よみチャレンジ", "order": 3, "approxSec": 120, "intro": ["画面に、色のついた文字が出ます。", "書いてある言葉ではなく、文字の色を選んでみてください。", "たとえば「あお」と書いてある文字が赤なら、選ぶのは「あか」です。", "2分あります。速さと正しさの、どちらも見ています。"], "practiceDone": "おっとっと！文字に引っ張られないようにね", "practiceLead": "まず6回、練習します。合っているかどうかが出ます。", "skipNote": "色の見え方に違いがある方は、この課題は飛ばして構いません。飛ばしても、残りの3つで記録は残ります。", "skipLabel": "この課題を飛ばす", "colors": [{"id": "red", "word": "あか", "ink": {"light": "#C0392B", "dark": "#E8695A"}}, {"id": "blue", "word": "あお", "ink": {"light": "#2D6CB5", "dark": "#7BB0E4"}}, {"id": "green", "word": "みどり", "ink": {"light": "#2E7D4F", "dark": "#5FC08A"}}, {"id": "yellow", "word": "きいろ", "ink": {"light": "#A2790C", "dark": "#E0B84A"}}], "config": {"durationSec": 120, "practiceTrials": 6, "congruentRatio": 0.5, "maxRunSameType": 3, "blankMs": 300, "feedbackMs": 550, "minValidMs": 200, "maxValidMs": 5000, "poolTrials": 240}, "strings": {"correct": "○", "wrong": "×", "practiceHint": "文字の色を選びます。"}}, {"id": "math", "name": "引き算マラソン", "order": 4, "approxSec": 120, "intro": ["出てきた数から、3を引き続けてみてください。", "答えを入れると、次はその答えから3を引きます。", "2分あります。間違えても止まりません。そのまま続けてみてください。"], "practiceDone": "途中でわからなくなりがち…がんばれ！", "practiceLead": "まず4回、練習します。", "config": {"durationSec": 120, "step": 3, "startMin": 800, "startMax": 999, "practiceTrials": 4, "practiceStartMin": 300, "practiceStartMax": 499, "feedbackMs": 450}, "strings": {"minus": "から3を引くと", "clear": "消す", "enter": "決定", "correct": "○", "wrong": "×"}}], "scoring": {"weights": {"vas": 0.2, "rt": 0.3, "color": 0.25, "math": 0.25}, "baseValue": 100, "clamp": {"min": 40, "max": 200}, "baselineWindowDays": 7, "rt": {"lapseMs": 500, "minValidMs": 100, "maxValidMs": 3000, "lapsePenalty": 1.0}, "color": {"errorPenalty": 2.0}, "internalNote": "反応スピードの指数は 中央反応時間×(1+遅れの割合) の逆比。色よみは 不一致の中央反応時間×(1+2×誤りの割合) の逆比（干渉量そのものは0に近づくと比が暴れるので指数には使わず、生の数値として別に出す）。引き算は正答数の比。コンディションVASは逆転項目を反転したうえでの平均の比。"}, "schedule": {"points": [{"day": 0, "label": "初回"}, {"day": 21, "label": "21日目"}, {"day": 90, "label": "90日目"}, {"day": 180, "label": "180日目"}], "secondBaselineDay": 3, "secondBaselineLabel": "基準づくりの2回目", "secondBaselineOptionalHeading": "もう一度測れる方へ（任意です）", "secondBaselineOptionalNote": "{date}ごろまでにもう一度測ると、基準がすこし確かになります。1回目と2回目の差には、やり方に慣れた分がかなり混ざるからです。測らなくても大丈夫です。そのまま次の節目に進んでください。", "afterLastLabel": "そのあとは、およそ90日ごとに", "afterLastIntervalDays": 90, "nextFormat": "{date}（{label}）", "nextNote": "その日ちょうどでなくても大丈夫です。2〜3日の前後は、気にしなくて構いません。"}, "result": {"firstHeading": "これはあなたの出発点です", "firstBody": ["良い悪いはありません。ここからの変わり方を見ていきます。", "今日の数字は、そのまま基準（100）になります。"], "secondBaselineHeading": "基準が、これで確かになりました", "secondBaselineBody": ["1回目との差は、その多くが「やり方に慣れたこと」から来ます。ですから、この2回の平均をあなたの基準にします。", "今日の数字も、その基準と見くらべたものです。"], "singleBaselineNote": "基準は1回ぶんです。この数字には、やり方に慣れた分がいくらか混ざっています。回を重ねるほど、その分は薄まっていきます。", "changeHeading": "前のあなたと、くらべると", "changeBody": ["100が、あなたの基準です。100より大きければ、基準のときより速い、あるいは多い、ということになります。", "1回の数字には、その日の眠り方や時間帯の分も混ざっています。1回で決めずに、何回か並べて見てみてください。"], "totalLabel": "総合", "baseLabel": "基準", "vsBaseLabel": "はじめから", "vsPrevLabel": "前回から", "rawHeading": "今日の中身", "nextHeading": "次に測る日", "reflection": {"heading": "どの場面で使えましたか", "questionFirst": "次に測るまでのあいだに、呼吸を使えた場面があれば、あとでここに書き留めてみてください。", "questionLater": "この期間、どの場面で呼吸を使えましたか。", "placeholder": "たとえば、会議の前／寝つけない夜／子どもと話しているとき", "optionalLabel": "任意です。空のままでも保存できます。", "saveLabel": "書き留める", "savedLabel": "書き留めました", "previousHeading": "前に、こう書いていらっしゃいました", "previousBridge": "あれから、どうでしたか。"}, "metricLabels": {"vas_clarity": "頭のスッキリ感", "vas_focus": "集中できる感じ", "vas_calm": "落ち着き", "vas_fatigue": "疲労感（高いほど疲れている）", "rt_median": "反応の速さ（中央値）", "rt_lapses": "遅れた回", "rt_trials": "測れた回", "color_cong_median": "反応の速さ（色と言葉が同じとき）", "color_incong_median": "反応の速さ（色と言葉が食い違うとき）", "color_interference": "色と言葉が食い違ったときの遅れ", "color_accuracy": "正しく選べた割合", "color_trials": "答えた回", "math_correct": "正しく引けた回", "math_errors": "ずれた回", "math_rt_median": "1問に答えるまでの時間（中央値）"}, "units": {"ms": "ミリ秒", "times": "回", "percent": "%", "points": "点"}, "skippedLabel": "飛ばしました", "totalUnavailable": ["今日は総合の数字を出せませんでした。課題ごとの変化は、下に出ています。"], "totalDifferentSet": ["今日は、基準のときと課題の組み合わせが違います。総合は、両方にそろっている課題だけで出しています。", "厳密には同じものさしではありません。課題ごとの変化のほうを、先に見てみてください。"]}, "history": {"title": "これまで", "empty": "まだ、記録はありません。1回目を測ると、ここに残っていきます。", "chartLabel": "総合", "columns": {"date": "日", "total": "総合", "note": "書き留めたこと"}, "notesHeading": "これまでに書き留めたこと", "notesNote": "測るたびに書き留めた言葉が、上から順に並びます。", "deleteLabel": "記録を全部消す", "deleteConfirm": "これまでの記録を全部消します。元には戻せません。よろしいですか。", "exportLabel": "記録を書き出す", "exportHeading": "書き出し", "exportNote": "これまでの記録を、そのまま文字にしたものです。コピーするか、ファイルに保存して、お手元に置いておけます。このアプリからは、どこにも送られません。", "exportCopyLabel": "コピーする", "exportCopiedLabel": "コピーしました", "exportSaveLabel": "ファイルに保存する", "exportCloseLabel": "閉じる", "exportFileName": "brain-check", "exportRawHeading": "生データ（あとで調べるための素の記録。1行が1回分）"}, "more": {"title": "この測定について", "sections": [{"id": "what", "heading": "何を測っているか", "lines": ["4つの課題は、それぞれ違うところを見ています。いまの感じ方、集中がどれくらい続くか、余計なものを抑える力、頭の中に数を置いたまま作業する力です。", "サプリメントの研究で使われてきた課題と、同じ土俵の課題を選んでいます。呼吸の変化を、同じものさしに乗せて見るためです。"]}, {"id": "howoften", "heading": "どれくらいの間隔で測るか", "lines": ["初回・21日目・90日目・180日目を目安にしています。", "初回から3日以内にもう一度測れると、基準がすこし確かになります。1回目と2回目の差には、やり方に慣れた分がかなり混ざるからです。", "これは、毎日つける1分の記録とは別のものです。毎日の記録は毎日、ブレインチェックは節目に。次に測る日は、終わったときに画面に出ます。"]}, {"id": "limits", "heading": "この数字にできないこと", "lines": ["これは医療機器ではありません。診断のための道具でもありません。ここで出る数字は、同じ端末で同じ人が測ったときに、前回とどう違うかを見るためのものです。", "反応の速さを測る部分には、端末とブラウザによる誤差が20〜50ミリ秒ほど乗ります。違う端末で測った回どうしは、比べないほうがいいと思います。", "その日の眠り方、時間帯、飲みもの、体調で数字は動きます。1回の上下で判断しないほうが、たぶん安全です。", "気になる状態が続くときや、暮らしに差し支えているときは、医療機関に相談してみてください。この結果を、いま受けている治療の判断に使わないでください。"]}, {"id": "privacy", "heading": "記録の置き場所", "lines": ["記録は、お使いの端末の中に残ります。どこにも送られません。ブラウザのデータを消すと、記録も一緒に消えます。"]}]}, "feedback": {"showChart": false, "heading": "今日の中身を、目安と並べると", "intro": [], "legend": ["ゆっくりめ・少なめ", "目安どおり", "速め・多め"], "strongHeading": "得意なところ", "growHeading": "伸びしろ", "noneLine": "とくにありません", "refNote": "", "explainHeading": "4つの課題が見ているもの", "papersLabel": "下になっている研究", "items": [{"task": "vas", "title": "コンディションVAS", "short": "コンディション", "what": ["いまの頭のスッキリ感、集中できる感じ、落ち着き、疲れを、自分の感覚でつまみに置きます。", "数字は、そのときの自分の状態の目もりです。同じ人が同じつまみで答えるから、前の回と比べられます。", "4つは1つにまとめず、項目ごとに出します。疲労感は、数字が高いほど疲れていることを表します。"], "papers": [{"cite": "Bond & Lader (1974) British Journal of Medical Psychology 47:211-218", "doi": "10.1111/j.2044-8341.1974.tb02285.x"}]}, {"task": "rt", "title": "反応スピード", "short": "反応スピード", "what": ["合図が出たら、どれだけ速く押せるかを測ります。合図の間隔がばらばらなので、気を抜いた瞬間が「遅れ」として出ます。", "眠気や疲れがあると、遅れが出やすい課題です。3分のあいだ、集中がどれくらい続くかを見ています。"], "papers": [{"cite": "Basner, Mollicone & Dinges (2011) Acta Astronautica", "doi": "10.1016/j.actaastro.2011.07.015"}]}, {"task": "color", "title": "色よみチャレンジ", "short": "色よみ", "what": ["文字の意味につられずに、色だけを答えられるかを測ります。", "「あお」と書いた赤い文字のように、意味と色が食い違うと、人はどうしても少し遅れます。その遅れ方と、正しく選べた割合を見ています。"], "papers": [{"cite": "Hedge, Powell & Sumner (2018) Behavior Research Methods", "doi": "10.3758/s13428-017-0935-1"}]}, {"task": "math", "title": "引き算マラソン", "short": "引き算", "what": ["頭の中に数を置いたまま、3ずつ引き続けられるかを測ります。", "覚えておくことと、計算することを同時に続ける課題です。2分のあいだに、正しく引けた回とずれた回を数えています。"], "papers": [{"cite": "Kennedy & Scholey (2004) Appetite", "doi": "10.1016/j.appet.2004.03.001"}]}]}, "uiStrings": {"btn_next": "次へ", "btn_back": "戻る", "btn_start": "はじめる", "btn_reload": "もう一度読み込む", "btn_quit": "やめる", "btn_close": "閉じる", "theme_toggle": "表示を切り替える", "unit_sec": "秒", "unit_min": "分", "confirm_quit": "ここでやめると、今日の記録は残りません。やめますか。", "tab_measure": "測る", "tab_history": "これまで", "tab_more": "この測定について", "intro_prep_heading": "はじめる前に", "intro_time_format": "{count}つの課題・およそ{minutes}分", "task_step_format": "{index} / {total}", "task_practice_label": "練習", "task_real_label": "本番", "btn_practice_start": "練習をはじめる", "btn_real_start": "本番をはじめる", "task_practice_done": "練習はここまでです。", "task_done": "終わりました。", "btn_task_next": "次の課題へ", "btn_to_result": "結果を見る", "task_remaining": "のこり {sec} 秒", "task_countdown": "はじまります", "result_heading": "結果", "result_saved": "この回を記録しました。", "btn_result_history": "これまでの記録を見る", "btn_result_again": "もう一度測る", "history_count_format": "{count}回", "history_baseline_tag": "基準", "err_data_title": "データを読み込めませんでした", "err_data_body": "画面に出す文言と、スコアの決まりごとが確認できませんでした。読み込み直してみてください。"}, "trial": {"title": "ブレインチェック 体験版", "subtitle": "呼吸の前と後で、頭の働きを見くらべる", "chooseHeading": "測る課題を、1つ選んでください", "chooseNote": "選んだ課題を、呼吸法の前と後に1回ずつ測ります。それぞれ、短い練習のあとに本番です。", "cards": {"vas": "いまの頭のスッキリ感・集中・落ち着き・疲れを、つまみで表します", "rt": "合図が出たら、すぐに押します。集中がどれくらい続くかを見ます", "color": "文字の意味につられずに、色だけを答えます", "math": "頭の中で、3ずつ引き続けます"}, "minutes": {"vas": "約1分", "rt": "約4分", "color": "約3分", "math": "約3分"}, "breathHeading": "「前」を測りました", "breathBody": ["いまから呼吸法をします。案内に合わせて、ゆっくり行ってください。", "終わったら、下のボタンで「後」を測ります。"], "breathElapsed": "呼吸法をはじめてから", "afterBtn": "「後」を測る", "resultHeading": "呼吸の前と後", "colBefore": "前", "colAfter": "後", "colDiff": "差", "regionHeading": "この課題と脳", "caution": ["2回目は、やり方に慣れたぶんだけでも、少し良くなります。前と後の差には、その分も入っています。", "1回の差で決めずに、日をかえて何度か試してみてください。"], "again": "別の課題で試す", "expireNote": "この記録は、この端末に1日だけ残り、そのあと消えます。どこにも送られません。", "previous": "前回の続き", "resume": "「後」を測る", "discard": "最初から", "regions": {"vas": null, "rt": {"lines": ["合図にすばやく反応し続けるような課題では、前頭前野・頭頂葉・視床など、注意を保つ回路がよく働くことが分かっています。", "この点数が、脳のどこかの良し悪しを表すわけではありません。"], "papers": [{"cite": "Langner & Eickhoff (2013) Psychological Bulletin", "doi": "10.1037/a0030694"}]}, "color": {"lines": ["文字の意味と色が食い違うような課題では、前帯状皮質や背外側前頭前野など、食い違いに気づいて抑える回路がよく働くことが分かっています。", "この点数が、脳のどこかの良し悪しを表すわけではありません。"], "papers": [{"cite": "Xu, Xu & Yang (2016) Frontiers in Behavioral Neuroscience", "doi": "10.3389/fnbeh.2016.00220"}]}, "math": {"lines": ["暗算で引き算を続けているときは、前頭前野と頭頂葉がよく働くことが報告されています。数字を頭に置いたまま計算するための回路と考えられています。", "この点数が、脳のどこかの良し悪しを表すわけではありません。"], "papers": [{"cite": "Kazui, Kitagaki & Mori (2000) Psychiatry and Clinical Neurosciences", "doi": "10.1046/j.1440-1819.2000.00739.x"}]}}}}</script>
+<script id="bcEmbeddedData" type="application/json">{"version": "1.0", "appName": {"title": "ブレインチェック 体験版", "subtitle": "いまの頭の働きを、その場で測る"}, "disclaimer": "これは医療機器ではありません。診断のための道具でもありません。ここで出る数字は、同じ端末で同じ人が測ったときに、前回とどう違うかを見るためのものです。", "medicalNote": "気になる状態が続くときや、暮らしに差し支えているときは、医療機関に相談してみてください。この結果を、いま受けている治療の判断に使わないでください。", "deviceNote": "反応の速さを測る部分には、端末とブラウザによる誤差が20〜50ミリ秒ほど乗ります。違う端末で測った回どうしは、比べないほうがいいと思います。", "cadenceNote": "これは、毎日つける1分の記録とは別のものです。毎日の記録は毎日、ブレインチェックは節目に。次に測る日は、終わったときに画面に出ます。", "flowOrder": ["intro", "vas", "rt", "color", "math", "result"], "intro": {"title": "はじめに", "paragraphs": ["4つの課題を続けて行います。全部で8分ほどです。", "測っているのは、いまの頭の働きです。上手い下手を見るものではありません。同じやり方で何度か測ると、自分の中の変わり方が見えてきます。", "他の人の点数とは比べません。年齢ごとの平均も出しません。比べるのは、前に測ったときのあなたの数字です。"], "checklist": ["静かなところで、座って行ってみてください。", "通知が鳴らないようにしておくと、途中で切れずに済みます。", "コーヒーやお酒のとり方、前の晩に寝た時間でも結果は動きます。できるだけ毎回、近い時間帯に測ってみてください。", "途中でやめても大丈夫です。やめた回の記録は残りません。"], "startLabel": "はじめる"}, "tasks": [{"id": "vas", "name": "コンディションVAS", "order": 1, "approxSec": 40, "intro": ["いまの感じを、4本のつまみで表してみてください。", "正解はありません。考え込まずに、置いてみてください。", "4本とも動かすと、次に進めます。"], "items": [{"id": "clarity", "label": "頭のスッキリ感", "low": "もやがかかっている", "high": "澄んでいる", "reverse": false}, {"id": "focus", "label": "集中できる感じ", "low": "気が散る", "high": "入り込める", "reverse": false}, {"id": "calm", "label": "落ち着き", "low": "そわそわする", "high": "静かでいられる", "reverse": false}, {"id": "fatigue", "label": "疲労感", "low": "疲れていない", "high": "とても疲れている", "reverse": true}], "introWord": "だいたいこのぐらいかな〜で大丈夫！", "untouchedLabel": "—", "hint": "つまみを動かすと、数字が出ます。"}, {"id": "rt", "name": "反応スピード", "order": 2, "approxSec": 180, "intro": ["四角が出たら、できるだけ早く画面をタップしてみてください。", "四角が出るまでの間隔はばらばらです。出る前に押すと、その回は数えません。", "3分あります。長く感じるかもしれません。どれくらい集中が続くかを、そこで見ています。"], "practiceDone": "ついつい気を抜いちゃいますよね", "practiceLead": "まず3回、練習します。", "config": {"durationSec": 180, "isiMinMs": 2000, "isiMaxMs": 10000, "practiceTrials": 3, "practiceIsiMinMs": 1500, "practiceIsiMaxMs": 3500, "timeoutMs": 3000, "feedbackMs": 900}, "strings": {"wait": "待つ", "tapNow": "いま", "falseStart": "早すぎました", "timeout": "見のがしました", "unit": "ミリ秒"}}, {"id": "color", "name": "色よみチャレンジ", "order": 3, "approxSec": 120, "intro": ["画面に、色のついた文字が出ます。", "書いてある言葉ではなく、文字の色を選んでみてください。", "たとえば「あお」と書いてある文字が赤なら、選ぶのは「あか」です。", "2分あります。速さと正しさの、どちらも見ています。"], "practiceDone": "おっとっと！文字に引っ張られないようにね", "practiceLead": "まず6回、練習します。合っているかどうかが出ます。", "skipNote": "色の見え方に違いがある方は、この課題は飛ばして構いません。飛ばしても、残りの3つで記録は残ります。", "skipLabel": "この課題を飛ばす", "colors": [{"id": "red", "word": "あか", "ink": {"light": "#C0392B", "dark": "#E8695A"}}, {"id": "blue", "word": "あお", "ink": {"light": "#2D6CB5", "dark": "#7BB0E4"}}, {"id": "green", "word": "みどり", "ink": {"light": "#2E7D4F", "dark": "#5FC08A"}}, {"id": "yellow", "word": "きいろ", "ink": {"light": "#A2790C", "dark": "#E0B84A"}}], "config": {"durationSec": 120, "practiceTrials": 6, "congruentRatio": 0.5, "maxRunSameType": 3, "blankMs": 300, "feedbackMs": 550, "minValidMs": 200, "maxValidMs": 5000, "poolTrials": 240}, "strings": {"correct": "○", "wrong": "×", "practiceHint": "文字の色を選びます。"}}, {"id": "math", "name": "引き算マラソン", "order": 4, "approxSec": 120, "intro": ["出てきた数から、3を引き続けてみてください。", "答えを入れると、次はその答えから3を引きます。", "2分あります。間違えても止まりません。そのまま続けてみてください。"], "practiceDone": "途中でわからなくなりがち…がんばれ！", "practiceLead": "まず4回、練習します。", "config": {"durationSec": 120, "step": 3, "startMin": 800, "startMax": 999, "practiceTrials": 4, "practiceStartMin": 300, "practiceStartMax": 499, "feedbackMs": 450}, "strings": {"minus": "から3を引くと", "clear": "消す", "enter": "決定", "correct": "○", "wrong": "×"}}], "scoring": {"weights": {"vas": 0.2, "rt": 0.3, "color": 0.25, "math": 0.25}, "baseValue": 100, "clamp": {"min": 40, "max": 200}, "baselineWindowDays": 7, "rt": {"lapseMs": 500, "minValidMs": 100, "maxValidMs": 3000, "lapsePenalty": 1.0}, "color": {"errorPenalty": 2.0}, "internalNote": "反応スピードの指数は 中央反応時間×(1+遅れの割合) の逆比。色よみは 不一致の中央反応時間×(1+2×誤りの割合) の逆比（干渉量そのものは0に近づくと比が暴れるので指数には使わず、生の数値として別に出す）。引き算は正答数の比。コンディションVASは逆転項目を反転したうえでの平均の比。"}, "schedule": {"points": [{"day": 0, "label": "初回"}, {"day": 21, "label": "21日目"}, {"day": 90, "label": "90日目"}, {"day": 180, "label": "180日目"}], "secondBaselineDay": 3, "secondBaselineLabel": "基準づくりの2回目", "secondBaselineOptionalHeading": "もう一度測れる方へ（任意です）", "secondBaselineOptionalNote": "{date}ごろまでにもう一度測ると、基準がすこし確かになります。1回目と2回目の差には、やり方に慣れた分がかなり混ざるからです。測らなくても大丈夫です。そのまま次の節目に進んでください。", "afterLastLabel": "そのあとは、およそ90日ごとに", "afterLastIntervalDays": 90, "nextFormat": "{date}（{label}）", "nextNote": "その日ちょうどでなくても大丈夫です。2〜3日の前後は、気にしなくて構いません。"}, "result": {"firstHeading": "これはあなたの出発点です", "firstBody": ["良い悪いはありません。ここからの変わり方を見ていきます。", "今日の数字は、そのまま基準（100）になります。"], "secondBaselineHeading": "基準が、これで確かになりました", "secondBaselineBody": ["1回目との差は、その多くが「やり方に慣れたこと」から来ます。ですから、この2回の平均をあなたの基準にします。", "今日の数字も、その基準と見くらべたものです。"], "singleBaselineNote": "基準は1回ぶんです。この数字には、やり方に慣れた分がいくらか混ざっています。回を重ねるほど、その分は薄まっていきます。", "changeHeading": "前のあなたと、くらべると", "changeBody": ["100が、あなたの基準です。100より大きければ、基準のときより速い、あるいは多い、ということになります。", "1回の数字には、その日の眠り方や時間帯の分も混ざっています。1回で決めずに、何回か並べて見てみてください。"], "totalLabel": "総合", "baseLabel": "基準", "vsBaseLabel": "はじめから", "vsPrevLabel": "前回から", "rawHeading": "今日の中身", "nextHeading": "次に測る日", "reflection": {"heading": "どの場面で使えましたか", "questionFirst": "次に測るまでのあいだに、呼吸を使えた場面があれば、あとでここに書き留めてみてください。", "questionLater": "この期間、どの場面で呼吸を使えましたか。", "placeholder": "たとえば、会議の前／寝つけない夜／子どもと話しているとき", "optionalLabel": "任意です。空のままでも保存できます。", "saveLabel": "書き留める", "savedLabel": "書き留めました", "previousHeading": "前に、こう書いていらっしゃいました", "previousBridge": "あれから、どうでしたか。"}, "metricLabels": {"vas_clarity": "頭のスッキリ感", "vas_focus": "集中できる感じ", "vas_calm": "落ち着き", "vas_fatigue": "疲労感（高いほど疲れている）", "rt_median": "反応の速さ（中央値）", "rt_lapses": "遅れた回", "rt_trials": "測れた回", "color_cong_median": "反応の速さ（色と言葉が同じとき）", "color_incong_median": "反応の速さ（色と言葉が食い違うとき）", "color_interference": "色と言葉が食い違ったときの遅れ", "color_accuracy": "正しく選べた割合", "color_trials": "答えた回", "math_correct": "正しく引けた回", "math_errors": "ずれた回", "math_rt_median": "1問に答えるまでの時間（中央値）"}, "units": {"ms": "ミリ秒", "times": "回", "percent": "%", "points": "点"}, "skippedLabel": "飛ばしました", "totalUnavailable": ["今日は総合の数字を出せませんでした。課題ごとの変化は、下に出ています。"], "totalDifferentSet": ["今日は、基準のときと課題の組み合わせが違います。総合は、両方にそろっている課題だけで出しています。", "厳密には同じものさしではありません。課題ごとの変化のほうを、先に見てみてください。"]}, "history": {"title": "これまで", "empty": "まだ、記録はありません。1回目を測ると、ここに残っていきます。", "chartLabel": "総合", "columns": {"date": "日", "total": "総合", "note": "書き留めたこと"}, "notesHeading": "これまでに書き留めたこと", "notesNote": "測るたびに書き留めた言葉が、上から順に並びます。", "deleteLabel": "記録を全部消す", "deleteConfirm": "これまでの記録を全部消します。元には戻せません。よろしいですか。", "exportLabel": "記録を書き出す", "exportHeading": "書き出し", "exportNote": "これまでの記録を、そのまま文字にしたものです。コピーするか、ファイルに保存して、お手元に置いておけます。このアプリからは、どこにも送られません。", "exportCopyLabel": "コピーする", "exportCopiedLabel": "コピーしました", "exportSaveLabel": "ファイルに保存する", "exportCloseLabel": "閉じる", "exportFileName": "brain-check", "exportRawHeading": "生データ（あとで調べるための素の記録。1行が1回分）"}, "more": {"title": "この測定について", "sections": [{"id": "what", "heading": "何を測っているか", "lines": ["4つの課題は、それぞれ違うところを見ています。いまの感じ方、集中がどれくらい続くか、余計なものを抑える力、頭の中に数を置いたまま作業する力です。", "サプリメントの研究で使われてきた課題と、同じ土俵の課題を選んでいます。呼吸の変化を、同じものさしに乗せて見るためです。"]}, {"id": "howoften", "heading": "どれくらいの間隔で測るか", "lines": ["初回・21日目・90日目・180日目を目安にしています。", "初回から3日以内にもう一度測れると、基準がすこし確かになります。1回目と2回目の差には、やり方に慣れた分がかなり混ざるからです。", "これは、毎日つける1分の記録とは別のものです。毎日の記録は毎日、ブレインチェックは節目に。次に測る日は、終わったときに画面に出ます。"]}, {"id": "limits", "heading": "この数字にできないこと", "lines": ["これは医療機器ではありません。診断のための道具でもありません。ここで出る数字は、同じ端末で同じ人が測ったときに、前回とどう違うかを見るためのものです。", "反応の速さを測る部分には、端末とブラウザによる誤差が20〜50ミリ秒ほど乗ります。違う端末で測った回どうしは、比べないほうがいいと思います。", "その日の眠り方、時間帯、飲みもの、体調で数字は動きます。1回の上下で判断しないほうが、たぶん安全です。", "気になる状態が続くときや、暮らしに差し支えているときは、医療機関に相談してみてください。この結果を、いま受けている治療の判断に使わないでください。"]}, {"id": "privacy", "heading": "記録の置き場所", "lines": ["記録は、お使いの端末の中に残ります。どこにも送られません。ブラウザのデータを消すと、記録も一緒に消えます。"]}]}, "feedback": {"showChart": false, "heading": "今日の中身を、目安と並べると", "intro": [], "legend": ["ゆっくりめ・少なめ", "目安どおり", "速め・多め"], "strongHeading": "得意なところ", "growHeading": "伸びしろ", "noneLine": "とくにありません", "refNote": "", "explainHeading": "4つの課題が見ているもの", "papersLabel": "下になっている研究", "items": [{"task": "vas", "title": "コンディションVAS", "short": "コンディション", "what": ["いまの頭のスッキリ感、集中できる感じ、落ち着き、疲れを、自分の感覚でつまみに置きます。", "数字は、そのときの自分の状態の目もりです。同じ人が同じつまみで答えるから、前の回と比べられます。", "4つは1つにまとめず、項目ごとに出します。疲労感は、数字が高いほど疲れていることを表します。"], "papers": [{"cite": "Bond & Lader (1974) British Journal of Medical Psychology 47:211-218", "doi": "10.1111/j.2044-8341.1974.tb02285.x"}]}, {"task": "rt", "title": "反応スピード", "short": "反応スピード", "what": ["合図が出たら、どれだけ速く押せるかを測ります。合図の間隔がばらばらなので、気を抜いた瞬間が「遅れ」として出ます。", "眠気や疲れがあると、遅れが出やすい課題です。3分のあいだ、集中がどれくらい続くかを見ています。"], "papers": [{"cite": "Basner, Mollicone & Dinges (2011) Acta Astronautica", "doi": "10.1016/j.actaastro.2011.07.015"}]}, {"task": "color", "title": "色よみチャレンジ", "short": "色よみ", "what": ["文字の意味につられずに、色だけを答えられるかを測ります。", "「あお」と書いた赤い文字のように、意味と色が食い違うと、人はどうしても少し遅れます。その遅れ方と、正しく選べた割合を見ています。"], "papers": [{"cite": "Hedge, Powell & Sumner (2018) Behavior Research Methods", "doi": "10.3758/s13428-017-0935-1"}]}, {"task": "math", "title": "引き算マラソン", "short": "引き算", "what": ["頭の中に数を置いたまま、3ずつ引き続けられるかを測ります。", "覚えておくことと、計算することを同時に続ける課題です。2分のあいだに、正しく引けた回とずれた回を数えています。"], "papers": [{"cite": "Kennedy & Scholey (2004) Appetite", "doi": "10.1016/j.appet.2004.03.001"}]}]}, "uiStrings": {"btn_next": "次へ", "btn_back": "戻る", "btn_start": "はじめる", "btn_reload": "もう一度読み込む", "btn_quit": "やめる", "btn_close": "閉じる", "theme_toggle": "表示を切り替える", "unit_sec": "秒", "unit_min": "分", "confirm_quit": "ここでやめると、今日の記録は残りません。やめますか。", "tab_measure": "測る", "tab_history": "これまで", "tab_more": "この測定について", "intro_prep_heading": "はじめる前に", "intro_time_format": "{count}つの課題・およそ{minutes}分", "task_step_format": "{index} / {total}", "task_practice_label": "練習", "task_real_label": "本番", "btn_practice_start": "練習をはじめる", "btn_real_start": "本番をはじめる", "task_practice_done": "練習はここまでです。", "task_done": "終わりました。", "btn_task_next": "次の課題へ", "btn_to_result": "結果を見る", "task_remaining": "のこり {sec} 秒", "task_countdown": "はじまります", "result_heading": "結果", "result_saved": "この回を記録しました。", "btn_result_history": "これまでの記録を見る", "btn_result_again": "もう一度測る", "history_count_format": "{count}回", "history_baseline_tag": "基準", "err_data_title": "データを読み込めませんでした", "err_data_body": "画面に出す文言と、スコアの決まりごとが確認できませんでした。読み込み直してみてください。"}, "trial": {"title": "ブレインチェック 体験版", "subtitle": "いまの頭の働きを、その場で測る", "chooseHeading": "測る課題を、1つ選んでください", "chooseNote": "短い練習のあとに、本番を1回測ります。", "cards": {"vas": "いまの頭のスッキリ感・集中・落ち着き・疲れを、つまみで表します", "rt": "合図が出たら、すぐに押します。集中がどれくらい続くかを見ます", "color": "文字の意味につられずに、色だけを答えます", "math": "頭の中で、3ずつ引き続けます"}, "minutes": {"vas": "約1分", "rt": "約4分", "color": "約3分", "math": "約3分"}, "todayHeading": "今日の記録", "timesFormat": "{count}回", "resultHeading": "今日の結果", "firstLast": "今日の最初と最後", "colFirst": "最初", "colLast": "最後", "colDiff": "変化", "onlyOne": "もう一度測ると、今日の最初と最後の変化が出ます。", "listHeading": "今日測った回", "regionHeading": "この課題と脳", "caution": ["2回目からは、やり方に慣れたぶんだけでも、少し良くなります。変化には、その分も入っています。"], "again": "測る課題を選ぶ", "expireNote": "記録はこの端末に今日の分だけ残り、日付が変わると消えます。どこにも送られません。", "regions": {"vas": null, "rt": {"lines": ["合図にすばやく反応し続けるような課題では、前頭前野・頭頂葉・視床など、注意を保つ回路がよく働くことが分かっています。", "この点数が、脳のどこかの良し悪しを表すわけではありません。"], "papers": [{"cite": "Langner & Eickhoff (2013) Psychological Bulletin", "doi": "10.1037/a0030694"}]}, "color": {"lines": ["文字の意味と色が食い違うような課題では、前帯状皮質や背外側前頭前野など、食い違いに気づいて抑える回路がよく働くことが分かっています。", "この点数が、脳のどこかの良し悪しを表すわけではありません。"], "papers": [{"cite": "Xu, Xu & Yang (2016) Frontiers in Behavioral Neuroscience", "doi": "10.3389/fnbeh.2016.00220"}]}, "math": {"lines": ["暗算で引き算を続けているときは、前頭前野と頭頂葉がよく働くことが報告されています。数字を頭に置いたまま計算するための回路と考えられています。", "この点数が、脳のどこかの良し悪しを表すわけではありません。"], "papers": [{"cite": "Kazui, Kitagaki & Mori (2000) Psychiatry and Clinical Neurosciences", "doi": "10.1046/j.1440-1819.2000.00739.x"}]}}, "brainMap": {"heading": "4つの課題と、よく働く脳の場所", "note": "脳を左横から見た模式図です（左が顔の側）。点線は、表面からは見えない脳の内側・奥にある場所です。", "frontLabel": "顔の側", "backLabel": "後頭部の側", "deepLabel": "内側・奥", "colTask": "課題", "colRegion": "よく働く場所", "regions": [{"name": "前頭前野", "role": "考える・注意を向ける・計画する", "tasks": "反応スピード・引き算マラソン", "x": 78, "y": 112, "rx": 36, "ry": 40, "lx": 62, "ly": 140, "color": "#5B8DB8", "deep": false}, {"name": "背外側前頭前野", "role": "頭の中に情報を置いて、使い分ける", "tasks": "色よみチャレンジ", "x": 105, "y": 64, "rx": 30, "ry": 18, "lx": 98, "ly": 52, "color": "#2E7D74", "deep": false}, {"name": "前帯状皮質", "role": "食い違いに気づいて、抑える", "tasks": "色よみチャレンジ", "x": 150, "y": 92, "rx": 34, "ry": 12, "lx": 150, "ly": 92, "color": "#C0392B", "deep": true}, {"name": "頭頂葉", "role": "注意の向きを保つ・数を扱う", "tasks": "反応スピード・引き算マラソン", "x": 222, "y": 66, "rx": 44, "ry": 28, "lx": 232, "ly": 58, "color": "#A2790C", "deep": false}, {"name": "視床", "role": "目覚めを保ち、情報を中継する", "tasks": "反応スピード", "x": 178, "y": 124, "rx": 17, "ry": 12, "lx": 178, "ly": 124, "color": "#7D5BA6", "deep": true}], "byTask": [["反応スピード", "前頭前野・頭頂葉・視床（注意を保つ回路）"], ["色よみチャレンジ", "前帯状皮質・背外側前頭前野（食い違いに気づいて抑える回路）"], ["引き算マラソン", "前頭前野・頭頂葉（数を頭に置いて計算する回路）"], ["コンディションVAS", "自分の感じ方を答える課題なので、場所は示していません"]], "after": ["どれも、その課題をしているときによく働くことが分かっている場所です。点数が、その場所の良し悪しを表すわけではありません。", "根拠: 反応スピード Langner & Eickhoff (2013)、色よみ Xu, Xu & Yang (2016)、引き算 Kazui, Kitagaki & Mori (2000)。"]}}}</script>
 <!-- END EMBEDDED DATA -->
 <script>
 (function () {
@@ -2403,68 +2415,50 @@
   }
 
   /* ======================================================
-     テスト版（体験版）の流れ（2026-12-18 先生の決定）。build_trial.py が起動の直前に差し込む。
-     課題を1つ選ぶ → 前（練習＋本番）→ 呼吸法 → 後（練習＋本番）→ 前と後を並べる。
-     記録はこの端末に1日だけ。どこにも送らない。測り方と採点は本体のものをそのまま使う。
+     体験版の流れ（2026-12-18 先生の決定）。build_trial.py が起動の直前に差し込む。
+     課題を1つ選んで1回測る。何度でも測れる（先生が呼吸法を教え、もう一度測る）。
+     その日の記録を時刻つきで並べ、課題ごとに「今日の最初と最後」の変化を出す。
+     記録はこの端末に今日の分だけ。日付が変わると消える。どこにも送らない。
+     測り方と採点は本体のものをそのまま使う。
      ====================================================== */
-  var TRIAL_KEY = 'bc_trial_run';
-  var TRIAL_TTL = 24 * 3600 * 1000;
+  var TRIAL_KEY = 'bc_trial_log';
   // 良くなった向き（true = 大きいほど良い）
   var BETTER_UP = { vas_mean: true, rt_median: false, rt_lapses: false, color_interference: false,
     color_accuracy: true, math_correct: true, math_errors: false };
+  var TRIAL_METRICS = {
+    vas: [['vas_mean', 'points']],
+    rt: [['rt_median', 'ms'], ['rt_lapses', 'times']],
+    color: [['color_accuracy', 'percent'], ['color_interference', 'ms']],
+    math: [['math_correct', 'times'], ['math_errors', 'times']],
+  };
 
   function trialLoad() {
     try {
-      var st = JSON.parse(localStorage.getItem(TRIAL_KEY) || 'null');
-      if (st && Date.now() - st.ts > TRIAL_TTL) { localStorage.removeItem(TRIAL_KEY); return null; }
-      return st;
-    } catch (e) { return null; }
+      var all = JSON.parse(localStorage.getItem(TRIAL_KEY) || '[]');
+      var today = todayStr();
+      var keep = all.filter(function (r) { return r && r.date === today; });
+      if (keep.length !== all.length) localStorage.setItem(TRIAL_KEY, JSON.stringify(keep));
+      return keep;
+    } catch (e) { return []; }
   }
-  function trialSave(st) { try { localStorage.setItem(TRIAL_KEY, JSON.stringify(st)); } catch (e) {} }
-  function trialClear() {
-    try { localStorage.removeItem(TRIAL_KEY); localStorage.removeItem(SESSIONS_KEY); } catch (e) {}
-  }
-  // 1日を過ぎた本体の記録も消す（テスト版では使わないが、念のため残さない）
-  (function purge() {
-    try {
-      var all = JSON.parse(localStorage.getItem(SESSIONS_KEY) || '[]');
-      if (all.length) localStorage.setItem(SESSIONS_KEY, '[]');
-    } catch (e) {}
-  })();
+  function trialSave(list) { try { localStorage.setItem(TRIAL_KEY, JSON.stringify(list)); } catch (e) {} }
+  // 本体の記録は体験版では使わない。残さない
+  try { localStorage.removeItem(SESSIONS_KEY); localStorage.removeItem('bc_trial_run'); } catch (e) {}
 
   function trialStart(task) {
-    var st = { ts: Date.now(), task: task, pre: null, post: null };
-    trialSave(st);
     TASK_ORDER = [task];
     startSession();
   }
 
-  function trialPost() {
-    var st = trialLoad();
-    if (!st) { setTab('tab-measure'); return; }
-    TASK_ORDER = [st.task];
-    startSession();
-  }
-
   window.__trialFinish = function (sess) {
-    var st = trialLoad();
+    var task = TASK_ORDER[0];
     session = null;
-    if (!st) { setTab('tab-measure'); return; }
-    var rec = { ts: Date.now(), metrics: sess.metrics[st.task] || null };
-    if (!st.pre) { st.pre = rec; trialSave(st); trialBreath(); }
-    else { st.post = rec; trialSave(st); trialResult(); }
+    var list = trialLoad();
+    list.push({ ts: Date.now(), date: todayStr(), task: task, metrics: sess.metrics[task] || null });
+    trialSave(list);
+    try { localStorage.removeItem(SESSIONS_KEY); } catch (e) {}
+    trialResult(task);
   };
-
-  var breathTimer = null;
-  function trialBreath() {
-    var T = DATA.trial;
-    showView('viewResult');
-    el('resDisclaimer').textContent = '';
-    el('resBody').innerHTML = '<div class="card"><h3>' + esc(T.breathHeading) + '</h3>' + paras(T.breathBody) +
-      '</div>' +
-      '<button class="btn btn-primary btn-block" id="trAfter" type="button">' + esc(T.afterBtn) + '</button>';
-    el('trAfter').onclick = trialPost;
-  }
 
   function metricVal(id, m) {
     if (!m) return null;
@@ -2479,37 +2473,54 @@
     }
     return null;
   }
-  var TRIAL_METRICS = {
-    vas: [['vas_mean', 'points']],
-    rt: [['rt_median', 'ms'], ['rt_lapses', 'times']],
-    color: [['color_accuracy', 'percent'], ['color_interference', 'ms']],
-    math: [['math_correct', 'times'], ['math_errors', 'times']],
-  };
+  function hhmm(ts) {
+    var d = new Date(ts);
+    return d.getHours() + ':' + ('0' + d.getMinutes()).slice(-2);
+  }
+  function vs(v) { return v === null || v === undefined ? '—' : esc(String(v)); }
 
-  function trialResult() {
-    var st = trialLoad();
-    if (!st || !st.pre || !st.post) { setTab('tab-measure'); return; }
-    var T = DATA.trial, R = DATA.result, def = taskDef(st.task);
+  function trialResult(task) {
+    var T = DATA.trial, R = DATA.result, def = taskDef(task);
+    var runs = trialLoad().filter(function (r) { return r.task === task; });
     showView('viewResult');
     el('resDisclaimer').textContent = DATA.disclaimer;
-    var rows = '';
-    TRIAL_METRICS[st.task].forEach(function (mm) {
-      var k = mm[0], u = R.units[mm[1]];
-      var a = metricVal(k, st.pre.metrics), b = metricVal(k, st.post.metrics);
-      var d = '', cls = '';
-      if (typeof a === 'number' && typeof b === 'number') {
-        var diff = Math.round((b - a) * 10) / 10;
-        d = (diff > 0 ? '+' : '') + diff;
-        if (diff !== 0) cls = ((diff > 0) === BETTER_UP[k]) ? 'tr-up' : 'tr-down';
-      }
-      rows += '<tr><th>' + esc(R.metricLabels[k]) + '<small class="tr-unit">（' + esc(u) + '）</small></th><td class="tnum">' + (a === null ? '—' : esc(String(a))) +
-        '</td><td class="tnum">' + (b === null ? '—' : esc(String(b))) + '</td><td class="tnum ' + cls + '">' +
-        esc(d) + '</td></tr>';
+    var mets = TRIAL_METRICS[task];
+    var html = '<div class="card"><h3>' + esc(T.resultHeading) + '</h3><p class="tr-task">' + esc(def.name) + '</p>';
+
+    // 今日の最初と最後
+    if (runs.length >= 2) {
+      var a0 = runs[0], z = runs[runs.length - 1];
+      var rows = '';
+      mets.forEach(function (mm) {
+        var k = mm[0], u = R.units[mm[1]];
+        var a = metricVal(k, a0.metrics), b = metricVal(k, z.metrics);
+        var d = '', cls = '';
+        if (typeof a === 'number' && typeof b === 'number') {
+          var diff = Math.round((b - a) * 10) / 10;
+          d = (diff > 0 ? '+' : '') + diff;
+          if (diff !== 0) cls = ((diff > 0) === BETTER_UP[k]) ? 'tr-up' : 'tr-down';
+        }
+        rows += '<tr><th>' + esc(R.metricLabels[k]) + '<small class="tr-unit">（' + esc(u) + '）</small></th><td class="tnum">' +
+          vs(a) + '</td><td class="tnum">' + vs(b) + '</td><td class="tnum ' + cls + '">' + esc(d) + '</td></tr>';
+      });
+      html += '<p class="tr-sub">' + esc(T.firstLast) + '</p>' +
+        '<table class="tr-table"><tr><th></th><th>' + esc(T.colFirst) + '<br><small class="tnum">' + hhmm(a0.ts) + '</small></th><th>' +
+        esc(T.colLast) + '<br><small class="tnum">' + hhmm(z.ts) + '</small></th><th>' + esc(T.colDiff) + '</th></tr>' + rows + '</table>' +
+        paras(T.caution);
+    } else {
+      html += '<p>' + esc(T.onlyOne) + '</p>';
+    }
+
+    // 今日測った回（時刻つき）
+    html += '<p class="tr-sub">' + esc(T.listHeading) + '</p><table class="tr-table tr-list"><tr><th></th>' +
+      mets.map(function (mm) { return '<th>' + esc(R.metricLabels[mm[0]]) + '</th>'; }).join('') + '</tr>';
+    runs.forEach(function (r, i) {
+      html += '<tr><th class="tnum">' + (i + 1) + '回目　' + hhmm(r.ts) + '</th>' +
+        mets.map(function (mm) { return '<td class="tnum">' + vs(metricVal(mm[0], r.metrics)) + '</td>'; }).join('') + '</tr>';
     });
-    var html = '<div class="card"><h3>' + esc(T.resultHeading) + '</h3><p class="tr-task">' + esc(def.name) + '</p>' +
-      '<table class="tr-table"><tr><th></th><th>' + esc(T.colBefore) + '</th><th>' + esc(T.colAfter) +
-      '</th><th>' + esc(T.colDiff) + '</th></tr>' + rows + '</table>' + paras(T.caution) + '</div>';
-    var reg = T.regions && T.regions[st.task];
+    html += '</table></div>';
+
+    var reg = T.regions && T.regions[task];
     if (reg) {
       html += '<div class="card"><h3>' + esc(T.regionHeading) + '</h3>' + paras(reg.lines) +
         (reg.papers && reg.papers.length ? '<ul class="fb-papers">' + reg.papers.map(function (p) {
@@ -2520,35 +2531,35 @@
       '<p class="note">' + esc(DATA.medicalNote) + '</p>' +
       '<button class="btn btn-primary btn-block" id="trAgain" type="button" style="margin-bottom:34px">' + esc(T.again) + '</button>';
     el('resBody').innerHTML = html;
-    el('trAgain').onclick = function () { trialClear(); setTab('tab-measure'); };
+    el('trAgain').onclick = function () { setTab('tab-measure'); };
   }
 
   function renderChooser() {
     var T = DATA.trial, panel = el('tab-measure');
-    var st = trialLoad();
+    var list = trialLoad();
     var h = '<div class="disclaimer">' + esc(DATA.disclaimer) + '</div>';
-    if (st && st.pre && !st.post) {
-      h += '<div class="card"><h3>' + esc(T.previous) + '</h3><p>' + esc(taskDef(st.task).name) + '</p>' +
-        '<button class="btn btn-primary btn-block" id="trResume" type="button">' + esc(T.resume) + '</button>' +
-        '<button class="btn btn-ghost btn-block" id="trDiscard" type="button">' + esc(T.discard) + '</button></div>';
-    } else if (st && st.post) {
-      h += '<div class="card"><h3>' + esc(T.resultHeading) + '</h3><p>' + esc(taskDef(st.task).name) + '</p>' +
-        '<button class="btn btn-primary btn-block" id="trShow" type="button">' + esc(T.resultHeading) + '</button>' +
-        '<button class="btn btn-ghost btn-block" id="trDiscard" type="button">' + esc(T.again) + '</button></div>';
-    }
     h += '<div class="section-title">' + esc(T.chooseHeading) + '</div><p class="note">' + esc(T.chooseNote) + '</p>';
     ['vas', 'rt', 'color', 'math'].forEach(function (id) {
       h += '<button class="tr-card" type="button" data-task="' + id + '"><b>' + esc(taskDef(id).name) +
-        '</b><span>' + esc(T.cards[id]) + '</span><em class="tnum">' + esc(T.minutes[id]) + '×2</em></button>';
+        '</b><span>' + esc(T.cards[id]) + '</span><em class="tnum">' + esc(T.minutes[id]) + '</em></button>';
     });
+    var done = ['vas', 'rt', 'color', 'math'].filter(function (id) { return list.some(function (r) { return r.task === id; }); });
+    if (done.length) {
+      h += '<div class="section-title">' + esc(T.todayHeading) + '</div>';
+      done.forEach(function (id) {
+        var n = list.filter(function (r) { return r.task === id; }).length;
+        h += '<button class="tr-card tr-today" type="button" data-show="' + id + '"><b>' + esc(taskDef(id).name) +
+          '</b><em class="tnum">' + esc(fmt(T.timesFormat, { count: n })) + '</em></button>';
+      });
+    }
     h += '<p class="note">' + esc(DATA.medicalNote) + '</p>';
     panel.innerHTML = h;
-    Array.prototype.forEach.call(panel.querySelectorAll('.tr-card'), function (b) {
+    Array.prototype.forEach.call(panel.querySelectorAll('[data-task]'), function (b) {
       b.onclick = function () { trialStart(b.getAttribute('data-task')); };
     });
-    if (el('trResume')) el('trResume').onclick = trialPost;
-    if (el('trShow')) el('trShow').onclick = trialResult;
-    if (el('trDiscard')) el('trDiscard').onclick = function () { trialClear(); renderChooser(); };
+    Array.prototype.forEach.call(panel.querySelectorAll('[data-show]'), function (b) {
+      b.onclick = function () { trialResult(b.getAttribute('data-show')); };
+    });
   }
 
   // 測る画面に戻るたびに選ぶ画面を描き直す。「これまで」のタブは使わない
@@ -2563,6 +2574,41 @@
     baseBuildStatic();
     var hb = document.querySelector('#tabbar [data-tab="tab-history"]');
     if (hb) hb.style.display = 'none';
+  };
+
+  /* --- この測定について: 脳の地図（模式図。2026-12-18 先生「脳の場所と地図、どの課題がどの部位と関係あるか」）
+     部位と課題の対応は paper-verifier 12/18 の確認（Langner & Eickhoff 2013・Xu 2016・Kazui 2000）。位置はおおよそ */
+  function brainMapHtml() {
+    var M = DATA.trial.brainMap;
+    if (!M) return '';
+    var shapes = M.regions.map(function (r, i) {
+      var dash = r.deep ? ' stroke-dasharray="5 4" fill-opacity="0.35"' : ' fill-opacity="0.55"';
+      return '<ellipse cx="' + r.x + '" cy="' + r.y + '" rx="' + r.rx + '" ry="' + r.ry + '" fill="' + r.color +
+        '" stroke="' + r.color + '" stroke-width="2"' + dash + '/>' +
+        '<circle cx="' + r.lx + '" cy="' + r.ly + '" r="11" fill="#fff" stroke="' + r.color + '" stroke-width="2"/>' +
+        '<text x="' + r.lx + '" y="' + (r.ly + 4.5) + '" text-anchor="middle" font-size="13" font-weight="700" fill="#1F2B29">' + (i + 1) + '</text>';
+    }).join('');
+    var svg = '<svg viewBox="0 0 320 230" width="100%" role="img" aria-label="' + esc(M.heading) + '">' +
+      '<path d="M40 128 C 30 80 70 30 140 26 C 210 20 285 45 295 105 C 302 150 270 172 235 176 C 225 196 205 206 188 196 C 170 188 160 182 140 182 C 100 184 50 170 40 128 Z" fill="#F3F1EC" stroke="#8B9895" stroke-width="2"/>' +
+      '<path d="M120 190 C 130 205 150 214 165 210" fill="none" stroke="#8B9895" stroke-width="2"/>' +
+      shapes +
+      '<text x="30" y="222" font-size="11" fill="#6B7775">' + esc(M.frontLabel) + '</text>' +
+      '<text x="290" y="222" font-size="11" fill="#6B7775" text-anchor="end">' + esc(M.backLabel) + '</text></svg>';
+    var legend = '<ol class="tr-legend">' + M.regions.map(function (r) {
+      return '<li><span class="tr-dot" style="background:' + r.color + '"></span><b>' + esc(r.name) + '</b>' +
+        (r.deep ? '<small>' + esc(M.deepLabel) + '</small>' : '') + '<br><span class="tr-legend-sub">' + esc(r.role) + '</span>' +
+        '<br><span class="tr-legend-tasks">' + esc(r.tasks) + '</span></li>';
+    }).join('') + '</ol>';
+    var table = '<table class="tr-table tr-map"><tr><th>' + esc(M.colTask) + '</th><th>' + esc(M.colRegion) + '</th></tr>' +
+      M.byTask.map(function (b) { return '<tr><th>' + esc(b[0]) + '</th><td>' + esc(b[1]) + '</td></tr>'; }).join('') + '</table>';
+    return '<div class="card"><h3>' + esc(M.heading) + '</h3>' + svg + '<p class="note" style="margin:4px 0 0">' + esc(M.note) + '</p>' +
+      legend + table + paras(M.after) + '</div>';
+  }
+  var baseBuildStatic2 = buildStatic;
+  buildStatic = function () {
+    baseBuildStatic2();
+    var ms = el('moreSections');
+    if (ms) ms.insertAdjacentHTML('afterbegin', brainMapHtml());
   };
 
   boot();
